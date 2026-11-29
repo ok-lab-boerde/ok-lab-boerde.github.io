@@ -25,20 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vp-3003600@ok-lab-boerde.github.io
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Rogätzer Adventsmarkt
-LOCATION:Marktplatz am Klutturm\, Rogätz
-URL:https://www.elbe-heide.de/veranstaltungen/3003600/2026/11/28/rogaetzer-
- adventsmarkt
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/3003600/2026/11/28/rogaetzer-adventsmarkt
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-3002729@ok-lab-boerde.github.io
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Lebendiger Adventskalender am Tintenfass
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
