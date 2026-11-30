@@ -8,8 +8,8 @@
 <url><loc>https://oklab-boerde.de/veranstaltungen/</loc></url>
 <url><loc>https://oklab-boerde.de/zeitschichten/</loc></url>
 <url><loc>https://oklab-boerde.de/duerre/</loc></url>
-<url><loc>https://oklab-boerde.de/quiz/</loc></url>
 <url><loc>https://oklab-boerde.de/wahlen/</loc></url>
+<url><loc>https://oklab-boerde.de/quiz/</loc></url>
 <url><loc>https://oklab-boerde.de/wahlen/altenhausen/</loc></url>
 <url><loc>https://oklab-boerde.de/wahlen/am-grossen-bruch/</loc></url>
 <url><loc>https://oklab-boerde.de/wahlen/angern/</loc></url>
@@ -170,6 +170,7 @@
 <url><loc>https://oklab-boerde.de/betriebe/barleben/kreativplantage/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/barleben/kreissparkasse-boerde/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/barleben/lidl/</loc></url>
+<url><loc>https://oklab-boerde.de/betriebe/barleben/linker-technology-gmbh/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/barleben/loewen-city-apotheke/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/barleben/loewen-apotheke/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/barleben/magdeburger-tueren-fenster-welt/</loc></url>
@@ -324,7 +325,7 @@
 <url><loc>https://oklab-boerde.de/betriebe/flechtingen/steinecke/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/flechtingen/saegewerk-behnsdorf/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/flechtingen/volksbank-sb-center-flechtingen/</loc></url>
-<url><loc>https://oklab-boerde.de/betriebe/groeningen/aldi-nord/</loc></url>
+<url><loc>https://oklab-boerde.de/betriebe/groeningen/aldi/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/groeningen/allianz-versicherung-rico-trapp/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/groeningen/augenoptik-rund-ums-auge/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/groeningen/backhaus-siemer/</loc></url>
@@ -1010,6 +1011,7 @@
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/mot-gmbh-sanitaetshaus/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/mvz-boerde/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/nah-gut-homeyer/</loc></url>
+<url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/nah-gut-leuschner/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/nah-und-gut/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/natursteincentrum-oschersleben/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/neindorfer-krug/</loc></url>
@@ -1020,7 +1022,6 @@
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/nissan/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/nkd/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/novaclean-gebaeudeservice-gmbh/</loc></url>
-<url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/np/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/osc-gaststaette/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/oschersleber-metall-und-zaunbau-kircher/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/ostalgie-kantine-klubhaus-der-werktaetigen-ernst-thaelmann/</loc></url>
@@ -1049,6 +1050,7 @@
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/schloss-hornhausen/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/schluesseldienst-terciak/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/schubert-motors/</loc></url>
+<url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/schaefer-s/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/seiler-fussgesundheit/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/service-und-dienstleistungsbuero-jens-arndt/</loc></url>
 <url><loc>https://oklab-boerde.de/betriebe/oschersleben-bode/smo-sondermaschinenoschersleben/</loc></url>
