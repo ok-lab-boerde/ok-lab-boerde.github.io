@@ -25,122 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vp-2990928@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261130
-SUMMARY:Weihnachtsmarkt der Gemeinde Ummendorf
-LOCATION:Gemeinde Ummendorf
-URL:https://www.obere-aller.de/veranstaltungen/2990928/2026/11/28/weihnacht
- smarkt-der-gemeinde-ummendorf
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
- altungen/2990928/2026/11/28/weihnachtsmarkt-der-gemeinde-ummendorf
-END:VEVENT
-BEGIN:VEVENT
-UID:lk-weihnachtsmarkt-in-ummendorf@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261128T110000
-DTEND;TZID=Europe/Berlin:20261129T170000
-SUMMARY:Weihnachtsmarkt in Ummendorf
-LOCATION:Börde-Museum Burg Ummendorf\, Meyendorffstr. 4 39365 Gemeinde Umm
- endorf
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- weihnachtsmarkt-in-ummendorf
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/weihnachtsmarkt-in-ummendorf
-END:VEVENT
-BEGIN:VEVENT
-UID:lk-weihnachtsmarkt-an-der-burgruine@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261128T180000
-DTEND;TZID=Europe/Berlin:20261129T120000
-SUMMARY:Weihnachtsmarkt an der Burgruine
-LOCATION:An der Burgruine\, Gutshof 4 39356 Weferlingen\, Flecken / Einheit
- sgemeinde Oebisfelde-Weferlingen\, Stadt
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- weihnachtsmarkt-an-der-burgruine
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/weihnachtsmarkt-an-der-burgruine
-END:VEVENT
-BEGIN:VEVENT
-UID:lk-bigband-konzert@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261128T193000
-DTEND;TZID=Europe/Berlin:20261129T230000
-SUMMARY:Bigband Konzert
-LOCATION:Hotel uns Restaurant La Porte\, Im Wald 3 39517 Bertingen / Gemein
- de Angern
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- bigband-konzert
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/bigband-konzert
-END:VEVENT
-BEGIN:VEVENT
-UID:vp-2877987@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:Weihnachtsmarkt
-LOCATION:Förderverein "Gersdorfer Kessel/Niedere Börde" e.V.\, Gersdorf
-URL:https://www.niedere-boerde.de/veranstaltungen/2877987/2026/11/29/weihna
- chtsmarkt
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
- nstaltungen/2877987/2026/11/29/weihnachtsmarkt
-END:VEVENT
-BEGIN:VEVENT
-UID:vp-2797294@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261129T103000
-SUMMARY:Der gestiefelte Kater Tickets? Klicken Sie hier -- Märchenkomödie
-  von Sigrid Vorpahl nach Grimm
-LOCATION:Holzhaustheater Zielitz e.V.
-URL:https://www.elbe-heide.de/veranstaltungen/2797294/2026/11/29/der-gestie
- felte-kater-tickets-klicken-sie-hier-maerchenkomoedie-von-sigrid-vorpahl-n
- ach-grimm
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2797294/2026/11/29/der-gestiefelte-kater-tickets-klicken-sie-hier-
- maerchenkomoedie-von-sigrid-vorpahl-nach-grimm
-END:VEVENT
-BEGIN:VEVENT
-UID:vp-2815789@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261129T140000
-SUMMARY:Adventsmarkt
-LOCATION:Rund um die Kirche Samswegen
-URL:https://www.niedere-boerde.de/veranstaltungen/2815789/2026/11/29/advent
- smarkt
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
- nstaltungen/2815789/2026/11/29/adventsmarkt
-END:VEVENT
-BEGIN:VEVENT
-UID:lk-weihnachtskonzert-der-kreismusikschule-boerde-haus-wolmirstedt@ok-la
- b-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261129T160000
-DTEND;TZID=Europe/Berlin:20261129T170000
-SUMMARY:"Weihnachtskonzert" der Kreismusikschule Börde -Haus Wolmirstedt-
-LOCATION:St. Katharinen-Kirche Wolmirstedt\, Kirchplatz 6 39326 Einheitsgem
- einde Wolmirstedt\, Stadt
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- weihnachtskonzert-der-kreismusikschule-boerde-haus-wolmirstedt
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/weihnachtskonzert-der-kreismusikschul
- e-boerde-haus-wolmirstedt
-END:VEVENT
-BEGIN:VEVENT
-UID:vp-2985246@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261129T170000
-SUMMARY:Lebendiger Adventskalender
-LOCATION:Ortsfeuerwehr Schricke
-URL:https://www.elbe-heide.de/veranstaltungen/2985246/2026/11/29/lebendiger
- -adventskalender
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2985246/2026/11/29/lebendiger-adventskalender
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-3013295@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261201T150000
 SUMMARY:Weihnachtswichtelwerkstatt für Kinder ab 5 Jahre
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -152,7 +38,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3013296@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261202T150000
 SUMMARY:Weihnachtswichtelwerkstatt für Kinder ab 5 Jahre
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -164,10 +50,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:si-5042@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261202T180000
 SUMMARY:Sitzung: Ortschaftsrat Stadt Wanzleben
-LOCATION:Stadt Wanzleben\, Rathauskeller\, Markt 1-2
+LOCATION:Stadt Wanzleben\, Rathauskeller\, Markt 1-2\, Wanzleben-Börde
 URL:https://ratsinfo.kitu-genossenschaft.de/wzl_bi/si0057.asp?__ksinr=5042
 DESCRIPTION:Quelle: Ratsinfo Wanzleben-Börde – https://ratsinfo.kitu-gen
  ossenschaft.de/wzl_bi/si0057.asp?__ksinr=5042
@@ -175,18 +61,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-03t18-00-lebendiger-adventskallender-im-b-rgerhaus-in-klein-
  wanzleben@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261203T180000
 DTEND;TZID=Europe/Berlin:20261203T200000
 SUMMARY:Lebendiger Adventskallender im Bürgerhaus in Klein Wanzleben
-LOCATION:Zuckerdorf Klein Wanzleben
+LOCATION:Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-nachts-durchs-museum-1@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261204T170000
 DTEND;TZID=Europe/Berlin:20261204T190000
 SUMMARY:Nachts durchs Museum
@@ -199,7 +85,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2987362@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261204T180000
 SUMMARY:Vortrag in Bildern: Vom ersten Marathon bis nach New York – mit 8
  0 Jahren noch am Start
@@ -213,7 +99,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2968471@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:Rassegeflügelausstellung
@@ -225,7 +111,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsmarkt-auf-schloss-hundisburg-6@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T110000
 DTEND;TZID=Europe/Berlin:20261205T180000
 SUMMARY:Weihnachtsmarkt auf Schloss Hundisburg
@@ -239,21 +125,21 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-05t13-00-weihnachtsmarkt-eggenstedt@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T130000
 DTEND;TZID=Europe/Berlin:20261205T200000
 SUMMARY:Weihnachtsmarkt Eggenstedt
-LOCATION:Feuerwehrgelände\, Eggenstedt
+LOCATION:Feuerwehrgelände\, Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3008386@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T143000
 SUMMARY:Weihnachtsmarkt
-LOCATION:Heimat- und Kulturverein Dahlenwarsleben
+LOCATION:Heimat- und Kulturverein Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3008386/2026/12/05/weihna
  chtsmarkt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -261,10 +147,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851370@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 SUMMARY:Adventsmarkt
-LOCATION:Domäne\, Groß Ammensleben
+LOCATION:Domäne\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851370/2026/12/05/advent
  smarkt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -273,21 +159,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-05t15-00-christkindmarkt-klein-germersleben-an-der-kirche@ok
  -lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 DTEND;TZID=Europe/Berlin:20261205T220000
 SUMMARY:Christkindmarkt Klein Germersleben an der Kirche
-LOCATION:Klein Germersleben
+LOCATION:Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2968467@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 SUMMARY:Rentnerweihnachtsfeier des Harbker SV Turbine e. V.
-LOCATION:Harbker SV Turbine e.V.\, Harbke
+LOCATION:Harbker SV Turbine e.V.
 URL:https://www.obere-aller.de/veranstaltungen/2968467/2026/12/05/rentnerwe
  ihnachtsfeier-des-harbker-sv-turbine-e.-v
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
@@ -296,7 +182,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-sternenmarkt-mit-eisbahn@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 DTEND;TZID=Europe/Berlin:20261219T200000
 SUMMARY:Sternenmarkt mit Eisbahn
@@ -309,7 +195,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtskonzert-der-kreismusikschule-boerde-haus-wolmirstedt-1@ok-
  lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T160000
 DTEND;TZID=Europe/Berlin:20261205T170000
 SUMMARY:"Weihnachtskonzert" der Kreismusikschule Börde -Haus Wolmirstedt-
@@ -323,10 +209,10 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003409@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T180000
 SUMMARY:Weihnachtsfeier - SV Gutenswegen/Kl. Ammensleben
-LOCATION:Villa Riecke\, Gutenswegen
+LOCATION:Villa Riecke\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003409/2026/12/05/weihna
  chtsfeier-sv-gutenswegen-kl.-ammensleben
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -335,7 +221,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2904879@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T103000
 SUMMARY:AUSVERKAUFT! - 7 Geißlein allein zu Haus -- Tickets? Klicken Sie h
  ier -- Märchenspiel von Sigrid Vorpahl nach Grimm
@@ -349,7 +235,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsmarkt-auf-schloss-hundisburg-3@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T110000
 DTEND;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Weihnachtsmarkt auf Schloss Hundisburg
@@ -363,7 +249,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsmatinee-2@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T110000
 DTEND;TZID=Europe/Berlin:20261206T120000
 SUMMARY:Weihnachtsmatinee
@@ -376,7 +262,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-adventszauber-im-museum@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T140000
 DTEND;TZID=Europe/Berlin:20261206T170000
 SUMMARY:Adventszauber im Museum
@@ -390,18 +276,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-06t14-00-weihnachtsmarkt-sg-empor-kl-wanzleben@ok-lab-boerde
  .github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T140000
 DTEND;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Weihnachtsmarkt SG Empor Kl. Wanzleben
-LOCATION:Sportplatz\, Zuckerdorf Klein Wanzleben
+LOCATION:Sportplatz\, Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002729@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Lebendiger Adventskalender am Tintenfass
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
@@ -412,7 +298,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2864373@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Nikolaus
@@ -423,7 +309,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2921561@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261207T170000
 SUMMARY:Bürgermeister-Sprechstunde
 LOCATION:Büro des Bürgermeisters in Zielitz\, Ramstedter Straße 26 (2. O
@@ -436,7 +322,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-beratersprechtag-fuer-unternehmen-gemeinsam-mit-der-investitionsbank
  -sachsen-anhalt-900-bis-1200-uhr@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261208T090000
 DTEND;TZID=Europe/Berlin:20261208T120000
 SUMMARY:Beratersprechtag für Unternehmen  - gemeinsam mit der Investitions
@@ -452,7 +338,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2797298@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261208T103000
 SUMMARY:7 Geißlein allein zu Haus -- Nur für Schulklassen -- Anmeldung bi
  s 15.10.2026 unter info@holzhaustheater.de -- Märchenspiel von Sigrid Vor
@@ -468,7 +354,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2996363@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261208T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -479,7 +365,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-kulturcafe-9@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261209T140000
 DTEND;TZID=Europe/Berlin:20261209T160000
 SUMMARY:Kulturcafé
@@ -492,10 +378,10 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851371@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261210T150000
 SUMMARY:Seniorenweihnachtsfeier
-LOCATION:Karnevalsvereinshaus\, Gutenswegen
+LOCATION:Karnevalsvereinshaus\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851371/2026/12/10/senior
  enweihnachtsfeier
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -503,7 +389,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-lesung-aus-dornige-wege@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261210T190000
 DTEND;TZID=Europe/Berlin:20261210T210000
 SUMMARY:Lesung aus "Dornige Wege"
@@ -517,7 +403,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-von-wolmirstedt-bis-ans-kaspische-meer-ein-weltbuerger-kehrt-zurueck
  @ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261210T190000
 DTEND;TZID=Europe/Berlin:20261210T213000
 SUMMARY:Von Wolmirstedt bis ans Kaspische Meer: Ein Weltbürger kehrt zurü
@@ -532,7 +418,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-nachts-durchs-museum@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261211T170000
 DTEND;TZID=Europe/Berlin:20261211T190000
 SUMMARY:Nachts durchs Museum
@@ -544,12 +430,24 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
  leben/veranstaltungen/details/termin/nachts-durchs-museum
 END:VEVENT
 BEGIN:VEVENT
+UID:wz-2026-12-12-gl-hweinabend-der-sg-klein-rodensleben-e-v-@ok-lab-boerde
+ .github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Glühweinabend der SG Klein Rodensleben e.V.
+LOCATION:Rodenslebener Straße 23\, Wanzleben-Börde
+URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
+DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
+ .de/de/aktuelles/veranstaltungen.html
+END:VEVENT
+BEGIN:VEVENT
 UID:vp-2867868@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Sportlerball
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2867868/2026/12/12/sportl
  erball
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -557,11 +455,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003596@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Weihnachtsmarkt Heinrichsberg
-LOCATION:Dorfgemeinschaftshaus Heinrichsberg
+LOCATION:Dorfgemeinschaftshaus Heinrichsberg\, Loitsche-Heinrichsberg
 URL:https://www.elbe-heide.de/veranstaltungen/3003596/2026/12/12/weihnachts
  markt-heinrichsberg
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
@@ -569,7 +467,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2904032@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T130000
 SUMMARY:Flohmarkt an der katholischen Kirche Hötensleben
 LOCATION:Katholische Kirche Hötensleben
@@ -582,11 +480,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-12t15-00-weihnachtsmarkt-mit-konzert-in-remkersleben@ok-lab-
  boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T150000
 DTEND;TZID=Europe/Berlin:20261212T220000
 SUMMARY:Weihnachtsmarkt mit Konzert in Remkersleben
-LOCATION:an der Kirche\, Remkersleben
+LOCATION:an der Kirche\, Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
@@ -594,13 +492,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T160000
 DTEND;TZID=Europe/Berlin:20261212T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
  im einzigartigen Fabrikambiente
 LOCATION:Goethesaal - Alte Fabrik\, Wedringer Straße 8 39340 Einheitsgemei
- nde Haldensleben\, Stadt\, Wedringen
+ nde Haldensleben\, Stadt
 URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
  zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-im-einz
  igartigen-fabrikambiente
@@ -610,7 +508,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2797296@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T190000
 SUMMARY:Das Gespenst von Canterville - romantischer Theaterspuk von Sigrid 
  Vorpahl nach der Erzählung von Oscar Wilde eingerichtet für Schwarzes Th
@@ -627,11 +525,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-13t12-00-weihnachtsmarkt-wanzleben@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T120000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Weihnachtsmarkt Wanzleben
-LOCATION:Wanzleben
+LOCATION:Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
@@ -639,13 +537,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente-2@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T160000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
  im einzigartigen Fabrikambiente
 LOCATION:Goethesaal - Alte Fabrik\, Wedringer Straße 8 39340 Einheitsgemei
- nde Haldensleben\, Stadt\, Wedringen
+ nde Haldensleben\, Stadt
 URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
  zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-im-einz
  igartigen-fabrikambiente-2
@@ -655,7 +553,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2833728@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261214T150000
 SUMMARY:Lesenachmittag für junggebliebene Frohnaturen
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -666,7 +564,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2864374@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Weinachtsfeier der Kinder
@@ -678,7 +576,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2949420@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261216T164500
 SUMMARY:Yoga - gemischter Kurs für Neueinsteiger und Geübte
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -690,10 +588,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2815791@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261217T190000
 SUMMARY:Benefizkonzert Chor TonArt
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2815791/2026/12/17/benefi
  zkonzert-chor-tonart
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -701,7 +599,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-wintermarkt-in-la-porte@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261219T110000
 DTEND;TZID=Europe/Berlin:20261219T180000
 SUMMARY:Wintermarkt in La Porte
@@ -714,10 +612,10 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2969214@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261219T143000
 SUMMARY:Weihnachtsmarkt
-LOCATION:Jersleben\, Feuerwehr/Bürgerhaus Flocke
+LOCATION:Jersleben\, Feuerwehr/Bürgerhaus Flocke\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2969214/2026/12/19/weihna
  chtsmarkt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -726,13 +624,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente-1@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261219T160000
 DTEND;TZID=Europe/Berlin:20261219T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
  im einzigartigen Fabrikambiente
 LOCATION:Goethesaal - Alte Fabrik\, Wedringer Straße 8 39340 Einheitsgemei
- nde Haldensleben\, Stadt\, Wedringen
+ nde Haldensleben\, Stadt
 URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
  zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-im-einz
  igartigen-fabrikambiente-1
@@ -742,7 +640,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2797297@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261220T103000
 SUMMARY:Dornröschen - ganz schön ausgeschlafen - Tickets? Klicken Sie hie
  r -- Märchenkomödie von Sigrid Vorpahl nach Grimm
@@ -756,7 +654,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2990875@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261220T150000
 SUMMARY:Weihnachtskonzert
 LOCATION:Evangelische Dorfkirche 'St. Petrus' Badeleben
@@ -767,7 +665,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2883405@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261222T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -778,10 +676,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3000707@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261222T190000
 SUMMARY:Benefizkonzert Chor TonArt
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3000707/2026/12/22/benefi
  zkonzert-chor-tonart
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -789,11 +687,12 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2877988@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Der Weihnachtsmann kommt
-LOCATION:Bushaltestelle\, Gersdorf + Eichplatz\, Dahlenwarsleben
+LOCATION:Bushaltestelle\, Gersdorf + Eichplatz\, Dahlenwarsleben\, Niedere 
+ Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2877988/2026/12/23/der-we
  ihnachtsmann-kommt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -801,10 +700,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851373@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261223T170000
 SUMMARY:Baumsingen
-LOCATION:Börde-Konsum\, Groß Ammensleben
+LOCATION:Börde-Konsum\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851373/2026/12/23/baumsi
  ngen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -812,10 +711,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851376@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261224T200000
 SUMMARY:Heiliger Abend - Christmette
-LOCATION:Kirche\, Groß Ammensleben
+LOCATION:Kirche\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851376/2026/12/24/heilig
  er-abend-christmette
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -823,7 +722,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2968473@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261225T200000
 SUMMARY:Weihnachtsdisco
 LOCATION:Kulturhaus\, Harbke
@@ -834,7 +733,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2904883@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261231T183000
 SUMMARY:Das Gespenst von Canterville - romantischer Theaterspuk von Sigrid 
  Vorpahl nach der Erzählung von Oscar Wilde eingerichtet für Schwarzes Th
@@ -851,11 +750,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2991932@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270111
 SUMMARY:Hallenfußball - Turnierwochenende 2027
-LOCATION:Eilslebener Sportverein e.V.\, Eilsleben
+LOCATION:Eilslebener Sportverein e.V.
 URL:https://www.obere-aller.de/veranstaltungen/2991932/2027/01/05/hallenfus
  sball-turnierwochenende-2027
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
@@ -863,11 +762,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3006323@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Sternensinger besuchen die Häuser (nur nach Voranmeldung
-LOCATION:Groß Ammensleben
+LOCATION:Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3006323/2027/01/06/sterne
  nsinger-besuchen-die-haeuser-nur-nach-voranmeldung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -876,21 +775,21 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t17-00-knutfest-klein-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 DTEND;TZID=Europe/Berlin:20270109T230000
 SUMMARY:Knutfest Klein Rodensleben
-LOCATION:An der Feuerwehr\, Klein Rodensleben
+LOCATION:An der Feuerwehr\, Wanzleben-Börde
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851378@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 SUMMARY:offenes Adventssingen/Kirchenmusik zum Abschluss der Weihnachtszeit
-LOCATION:Kirche\, Groß Ammensleben
+LOCATION:Kirche\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851378/2027/01/09/offene
  s-adventssingen-kirchenmusik-zum-abschluss-der-weihnachtszeit
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -899,7 +798,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2991578@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270110T100000
 SUMMARY:Braunkohlwanderung
 LOCATION:Kulturhaus\, Harbke
@@ -910,7 +809,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2996369@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270112T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -921,11 +820,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2848223@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Weihnachtsbaumverbrennung
-LOCATION:Festwiese Klein Ammensleben
+LOCATION:Festwiese Klein Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2848223/2027/01/15/weihna
  chtsbaumverbrennung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -933,10 +832,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851379@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270116T170000
 SUMMARY:Weihnachstbaumverbrennung
-LOCATION:Domäne\, Groß Ammensleben
+LOCATION:Domäne\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/2851379/2027/01/16/weihna
  chstbaumverbrennung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -944,7 +843,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011366@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270117T153000
 SUMMARY:„Aber bitte mit Sahne“ – Kaffee\, Kuchen und Theater serviert
   von unseren Schauspielschülern
@@ -958,11 +857,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015382@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Neujahrsempfang und Mitgliederversammlung
-LOCATION:Sportplatz\, Samswegen
+LOCATION:Sportplatz\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015382/2027/01/20/neujah
  rsempfang-und-mitgliederversammlung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -970,7 +869,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2916833@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270122T190000
 SUMMARY:Konzert mit "Melankomiker" Jürgen Denkewitz als "Schlimmer Schlawi
  ner"
@@ -983,11 +882,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003372@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Fackelumzug + Wotansball
-LOCATION:Gutenswegen/Karnevalsvereinshaus
+LOCATION:Gutenswegen/Karnevalsvereinshaus\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003372/2027/01/23/fackel
  umzug--wotansball
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -995,7 +894,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011033@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270124T103000
 SUMMARY:Bei der Feuerwehr wird der Kaffee kalt -- Tickets? Klicken Sie hier
   -- Schauspiel nach dem Buch von Hannes Hüttner gespielt von Kindern für
@@ -1011,11 +910,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003373@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Prunksitzung
-LOCATION:Karnevalsvereinshaus\, Gutenswegen
+LOCATION:Karnevalsvereinshaus\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003373/2027/01/30/prunks
  itzung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1023,11 +922,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003375@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Seniorenkarneval
-LOCATION:Gutenswegen/Karnevalsvereinshaus
+LOCATION:Gutenswegen/Karnevalsvereinshaus\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003375/2027/01/31/senior
  enkarneval
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1035,11 +934,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003376@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Kostümball
-LOCATION:Karnevalsvereinshaus\, Gutenswegen
+LOCATION:Karnevalsvereinshaus\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003376/2027/02/06/kostue
  mball
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1047,10 +946,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002812@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270206T150000
 SUMMARY:MCV Kinderkarneval
-LOCATION:Turnhalle\, Meseberg
+LOCATION:Turnhalle\, Meseberg\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002812/2027/02/06/mcv-ki
  nderkarneval
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1058,10 +957,10 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002813@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270206T201100
 SUMMARY:MCV Karnevalsparty
-LOCATION:Turnhalle\, Meseberg
+LOCATION:Turnhalle\, Meseberg\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002813/2027/02/06/mcv-ka
  rnevalsparty
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1069,11 +968,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003378@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Kinder- und Jugendkarneval
-LOCATION:Karnevalsvereinshaus\, Gutenswegen
+LOCATION:Karnevalsvereinshaus\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003378/2027/02/07/kinder
  -und-jugendkarneval
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1081,11 +980,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003381@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Rot-Weiß-Ball
-LOCATION:Karnevalsvereinshaus\, Gutenswegen
+LOCATION:Karnevalsvereinshaus\, Gutenswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003381/2027/02/07/rot-we
  iss-ball
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1093,11 +992,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003382@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Rosenmontagsumzug
-LOCATION:Gutenswegen/Groß Ammensleben
+LOCATION:Gutenswegen/Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003382/2027/02/08/rosenm
  ontagsumzug
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1105,7 +1004,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2982635@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Fussball: Heidecup Reservierung 2027
@@ -1117,11 +1016,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015388@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Reiterball
-LOCATION:wird noch bekanntgegeben\, Samswegen
+LOCATION:wird noch bekanntgegeben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015388/2027/02/13/reiter
  ball
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1129,7 +1028,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011354@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270213T193000
 SUMMARY:"Je öller\, je döller - Pension Schöller" -- Tickets? Klicken Si
  e hier -- Komödie von Sigrid Vorpahl nach Jacoby/Lauf Musik Dietmar Höro
@@ -1145,7 +1044,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2982636@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Fussball: Heidecup Reservierung 2027
@@ -1157,11 +1056,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003509@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270222
 SUMMARY:Grünkohlwanderung
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003509/2027/02/20/gruenk
  ohlwanderung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1169,7 +1068,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2982637@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Fussball: Heidecup Reservierung 2027
@@ -1181,7 +1080,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011367@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270221T153000
 SUMMARY:„Aber bitte mit Sahne“ – Kaffee\, Kuchen und Theater serviert
   von unseren Schauspielschülern
@@ -1195,11 +1094,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015389@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Spielenachmittag
-LOCATION:Aula\, Grundschule am Heiderand\, Samswegen
+LOCATION:Aula\, Grundschule am Heiderand\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015389/2027/02/26/spiele
  nachmittag
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1207,7 +1106,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2928850@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270226T190000
 SUMMARY:Satirische Lesung mit U. S. Levin "Geld ist unbezahlbar und andere 
  bestechende Satiren"
@@ -1221,7 +1120,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011346@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270228T103000
 SUMMARY:Der gestiefelte Kater Tickets? Klicken Sie hier -- Märchenkomödie
   von Sigrid Vorpahl nach Grimm
@@ -1235,11 +1134,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015390@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Ostermarkt
-LOCATION:rund um die Kirche\, Samswegen
+LOCATION:rund um die Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015390/2027/03/13/osterm
  arkt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1247,11 +1146,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003510@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Suppenverkauf aus der Gulaschkanone
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003510/2027/03/13/suppen
  verkauf-aus-der-gulaschkanone
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1259,11 +1158,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002512@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Dorfputz der Ortschaft Groß Ammensleben
-LOCATION:Groß Ammensleben
+LOCATION:Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002512/2027/03/20/dorfpu
  tz-der-ortschaft-gross-ammensleben
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1271,11 +1170,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003366@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Osterbasteln
-LOCATION:Dorfgemeinschaftssaal\, Gersdorf
+LOCATION:Dorfgemeinschaftssaal\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003366/2027/03/20/osterb
  asteln
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1283,11 +1182,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003512@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Ostereier färben
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003512/2027/03/25/ostere
  ier-faerben
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1295,11 +1194,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003367@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Osterfeuer
-LOCATION:Sportplatz\, Gersdorf
+LOCATION:Sportplatz\, Gersdorf\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003367/2027/03/25/osterf
  euer
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1307,11 +1206,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002515@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:Traditionelles Osterfeuer
-LOCATION:Domäne\, Groß Ammensleben
+LOCATION:Domäne\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002515/2027/03/27/tradit
  ionelles-osterfeuer
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1319,11 +1218,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015393@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:Eiertrudeln
-LOCATION:Samswegen
+LOCATION:Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015393/2027/03/29/eiertr
  udeln
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1331,11 +1230,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015396@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Frühlingserwachen
-LOCATION:Gaststätte "Zum Krug"\, Samswegen
+LOCATION:Gaststätte "Zum Krug"\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015396/2027/04/14/fruehl
  ingserwachen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1343,11 +1242,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003513@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:„Der Dreck muss weg“ - Frühjahrsputz
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003513/2027/04/24/der-dr
  eck-muss-weg-fruehjahrsputz
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1355,12 +1254,12 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002517@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Fackelumzug mit anschließendem Ausklang an der Gaststätte „Zur 
  Post“
-LOCATION:Groß Ammensleben / Gaststätte „Zur Post“
+LOCATION:Groß Ammensleben / Gaststätte „Zur Post“\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002517/2027/04/30/fackel
  umzug-mit-anschliessendem-ausklang-an-der-gaststaette-zur-post
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1369,11 +1268,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003515@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Tanz in den Mai
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003515/2027/04/30/tanz-i
  n-den-mai
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1381,11 +1280,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015398@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Reitertag und Ringreiten / Hähnekrähen
-LOCATION:Reitplatz\, Samswegen
+LOCATION:Reitplatz\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015398/2027/05/01/reiter
  tag-und-ringreiten-haehnekraehen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1393,12 +1292,12 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002519@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Wecken durch die Schalmeienkapelle und Aufstellung des Maibaums an 
  der Gaststätte „Zur Post“
-LOCATION:Groß Ammensleben
+LOCATION:Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002519/2027/05/01/wecken
  -durch-die-schalmeienkapelle-und-aufstellung-des-maibaums-an-der-gaststaet
  te-zur-post
@@ -1408,11 +1307,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015399@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:Fahrertag
-LOCATION:Reitplatz\, Samswegen
+LOCATION:Reitplatz\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015399/2027/05/08/fahrer
  tag
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1420,11 +1319,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003517@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Muttertagsbrunch
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003517/2027/05/09/mutter
  tagsbrunch
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1432,11 +1331,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015403@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:Kindertag
-LOCATION:FFW Samswegen
+LOCATION:FFW Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015403/2027/05/29/kinder
  tag
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1444,7 +1343,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015402@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:Simsontreffen
@@ -1456,11 +1355,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003518@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:Nachtflohmarkt auf den Höfen
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003518/2027/06/05/nachtf
  lohmarkt-auf-den-hoefen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1468,7 +1367,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2987554@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270620T143000
 SUMMARY:Jahresfest des Ev. Kindergartens " Arche Noah"
 LOCATION:Evangelische Kirche Eilsleben
@@ -1480,11 +1379,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003368@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:Mittsommernachtsfest
-LOCATION:Sportplatz\, Gersdorf
+LOCATION:Sportplatz\, Gersdorf\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003368/2027/06/25/mittso
  mmernachtsfest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1492,11 +1391,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015405@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:Sommerkonzert
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015405/2027/07/02/sommer
  konzert
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1504,11 +1403,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002521@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 SUMMARY:Fest der Vereine
-LOCATION:Domäne\, Groß Ammensleben
+LOCATION:Domäne\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002521/2027/07/03/fest-d
  er-vereine
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1516,11 +1415,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015408@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 SUMMARY:Sommerkonzert mit anschließendem Tanz auf dem Kirchplatz
-LOCATION:rund um die Kirche\, Samswegen
+LOCATION:rund um die Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015408/2027/07/03/sommer
  konzert-mit-anschliessendem-tanz-auf-dem-kirchplatz
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1529,11 +1428,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015409@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:Wanderkino
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015409/2027/07/12/wander
  kino
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1541,11 +1440,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003519@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:Sommercafé – evtl. mit der Band „Planxty Irwin“
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003519/2027/08/28/sommer
  café--evtl.-mit-der-band-planxty-irwin
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1554,11 +1453,12 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002523@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Radwegfest
-LOCATION:Radwegfest zwischen Gutenswegen und Groß Ammensleben
+LOCATION:Radwegfest zwischen Gutenswegen und Groß Ammensleben\, Niedere B
+ örde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002523/2027/09/05/radweg
  fest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1566,11 +1466,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002524@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Klostertage und Tag des offenen Denkmals Kirche / Domäne
-LOCATION:Kloster/Domäne\, Groß Ammensleben
+LOCATION:Kloster/Domäne\, Groß Ammensleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3002524/2027/09/12/kloste
  rtage-und-tag-des-offenen-denkmals-kirche-domaene
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1579,11 +1479,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003524@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Tag des offenen Denkmals – Museumshof Colbitz Fahrradtour
-LOCATION:Dahlenwarsleben/Colbitz
+LOCATION:Dahlenwarsleben/Colbitz\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003524/2027/09/12/tag-de
  s-offenen-denkmals--museumshof-colbitz-fahrradtour
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1592,11 +1492,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015410@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Erntedankfest
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015410/2027/09/26/ernted
  ankfest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1604,11 +1504,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015412@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 SUMMARY:Kartoffelfeuer
-LOCATION:FFW Samswegen
+LOCATION:FFW Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015412/2027/10/02/kartof
  felfeuer
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1616,11 +1516,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003369@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 SUMMARY:Erntedankfest
-LOCATION:Conertscher Hof\, Gersdorf
+LOCATION:Conertscher Hof\, Gersdorf\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003369/2027/10/09/ernted
  ankfest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1628,11 +1528,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015414@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 SUMMARY:Oktoberfest
-LOCATION:Gaststätte "Zum Krug"\, Samswegen
+LOCATION:Gaststätte "Zum Krug"\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015414/2027/10/23/oktobe
  rfest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1640,11 +1540,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003528@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
 SUMMARY:Spuk in den Höfen
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003528/2027/10/30/spuk-i
  n-den-hoefen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1652,7 +1552,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015416@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Halloween-Ausfahrt
@@ -1664,11 +1564,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015420@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271108
 SUMMARY:Kleintier- und Geflügelausstellung
-LOCATION:Sportplatz\, Samswegen
+LOCATION:Sportplatz\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015420/2027/11/06/kleint
  ier-und-gefluegelausstellung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1676,11 +1576,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015423@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:Kranzniederlegung
-LOCATION:Samswegen
+LOCATION:Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015423/2027/11/14/kranzn
  iederlegung
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1688,11 +1588,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015755@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:Martinsfest
-LOCATION:Samswegen\; Treff: Gaststätte "Zum Krug"
+LOCATION:Samswegen\; Treff: Gaststätte "Zum Krug"\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015755/2027/11/14/martin
  sfest
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1700,11 +1600,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003370@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Weihnachtsbasteln
-LOCATION:Dorfgemeinschaftssaal\, Gersdorf
+LOCATION:Dorfgemeinschaftssaal\, Gersdorf\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003370/2027/11/20/weihna
  chtsbasteln
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1712,11 +1612,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015756@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271123
 SUMMARY:Adventsglühen
-LOCATION:Samswegen
+LOCATION:Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015756/2027/11/22/advent
  sgluehen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1724,11 +1624,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003532@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Weihnachtsbasteln
-LOCATION:Dahlenwarsleben
+LOCATION:Dahlenwarsleben\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003532/2027/11/26/weihna
  chtsbasteln
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1736,11 +1636,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003371@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
 SUMMARY:Weihnachtsmarkt
-LOCATION:Conertscher Hof\, Gersdorf
+LOCATION:Conertscher Hof\, Gersdorf\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3003371/2027/11/27/weihna
  chtsmarkt
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
@@ -1748,11 +1648,11 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015757@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271129
 SUMMARY:Adventsglühen
-LOCATION:Kirche\, Samswegen
+LOCATION:Kirche\, Samswegen\, Niedere Börde
 URL:https://www.niedere-boerde.de/veranstaltungen/3015757/2027/11/28/advent
  sgluehen
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera

@@ -26,11 +26,11 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:vp-3003596@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Weihnachtsmarkt Heinrichsberg
-LOCATION:Dorfgemeinschaftshaus Heinrichsberg
+LOCATION:Dorfgemeinschaftshaus Heinrichsberg\, Loitsche-Heinrichsberg
 URL:https://www.elbe-heide.de/veranstaltungen/3003596/2026/12/12/weihnachts
  markt-heinrichsberg
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta

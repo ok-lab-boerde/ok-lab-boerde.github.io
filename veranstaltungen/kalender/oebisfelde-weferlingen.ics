@@ -24,17 +24,4 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:lk-weihnachtsmarkt-an-der-burgruine@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261128T180000
-DTEND;TZID=Europe/Berlin:20261129T120000
-SUMMARY:Weihnachtsmarkt an der Burgruine
-LOCATION:An der Burgruine\, Gutshof 4 39356 Weferlingen\, Flecken / Einheit
- sgemeinde Oebisfelde-Weferlingen\, Stadt
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- weihnachtsmarkt-an-der-burgruine
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/weihnachtsmarkt-an-der-burgruine
-END:VEVENT
 END:VCALENDAR

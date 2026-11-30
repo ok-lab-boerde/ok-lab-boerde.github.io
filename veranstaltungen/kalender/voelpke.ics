@@ -24,15 +24,4 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:vp-2990875@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261220T150000
-SUMMARY:Weihnachtskonzert
-LOCATION:Evangelische Dorfkirche 'St. Petrus' Badeleben
-URL:https://www.obere-aller.de/veranstaltungen/2990875/2026/12/20/weihnacht
- skonzert
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
- altungen/2990875/2026/12/20/weihnachtskonzert
-END:VEVENT
 END:VCALENDAR

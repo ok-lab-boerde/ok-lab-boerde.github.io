@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:vp-2968471@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:Rassegeflügelausstellung
@@ -37,20 +37,8 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
  altungen/2968471/2026/12/05/rassegefluegelausstellung
 END:VEVENT
 BEGIN:VEVENT
-UID:vp-2968467@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
-DTSTART;TZID=Europe/Berlin:20261205T150000
-SUMMARY:Rentnerweihnachtsfeier des Harbker SV Turbine e. V.
-LOCATION:Harbker SV Turbine e.V.\, Harbke
-URL:https://www.obere-aller.de/veranstaltungen/2968467/2026/12/05/rentnerwe
- ihnachtsfeier-des-harbker-sv-turbine-e.-v
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
- altungen/2968467/2026/12/05/rentnerweihnachtsfeier-des-harbker-sv-turbine-
- e.-v
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-2968473@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20261225T200000
 SUMMARY:Weihnachtsdisco
 LOCATION:Kulturhaus\, Harbke
@@ -61,7 +49,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2991578@ok-lab-boerde.github.io
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261130T000000Z
 DTSTART;TZID=Europe/Berlin:20270110T100000
 SUMMARY:Braunkohlwanderung
 LOCATION:Kulturhaus\, Harbke
