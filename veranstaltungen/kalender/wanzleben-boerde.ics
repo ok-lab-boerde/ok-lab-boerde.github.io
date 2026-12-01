@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:si-5042@ok-lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261202T180000
 SUMMARY:Sitzung: Ortschaftsrat Stadt Wanzleben
 LOCATION:Stadt Wanzleben\, Rathauskeller\, Markt 1-2\, Wanzleben-Börde
@@ -37,7 +37,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-03t18-00-lebendiger-adventskallender-im-b-rgerhaus-in-klein-
  wanzleben@ok-lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261203T180000
 DTEND;TZID=Europe/Berlin:20261203T200000
 SUMMARY:Lebendiger Adventskallender im Bürgerhaus in Klein Wanzleben
@@ -48,7 +48,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-05t13-00-weihnachtsmarkt-eggenstedt@ok-lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T130000
 DTEND;TZID=Europe/Berlin:20261205T200000
 SUMMARY:Weihnachtsmarkt Eggenstedt
@@ -60,7 +60,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-05t15-00-christkindmarkt-klein-germersleben-an-der-kirche@ok
  -lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 DTEND;TZID=Europe/Berlin:20261205T220000
 SUMMARY:Christkindmarkt Klein Germersleben an der Kirche
@@ -72,7 +72,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-06t14-00-weihnachtsmarkt-sg-empor-kl-wanzleben@ok-lab-boerde
  .github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T140000
 DTEND;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Weihnachtsmarkt SG Empor Kl. Wanzleben
@@ -82,9 +82,20 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
+UID:si-4960@ok-lab-boerde.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Europe/Berlin:20261207T193000
+SUMMARY:Sitzung: Ortschaftsrat Eggenstedt
+LOCATION:Eggenstedt\, Versammlungsraum\, An der Hauptstraße 31\, Wanzleben
+ -Börde
+URL:https://ratsinfo.kitu-genossenschaft.de/wzl_bi/si0057.asp?__ksinr=4960
+DESCRIPTION:Quelle: Ratsinfo Wanzleben-Börde – https://ratsinfo.kitu-gen
+ ossenschaft.de/wzl_bi/si0057.asp?__ksinr=4960
+END:VEVENT
+BEGIN:VEVENT
 UID:wz-2026-12-12-gl-hweinabend-der-sg-klein-rodensleben-e-v-@ok-lab-boerde
  .github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Glühweinabend der SG Klein Rodensleben e.V.
@@ -96,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-12t15-00-weihnachtsmarkt-mit-konzert-in-remkersleben@ok-lab-
  boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T150000
 DTEND;TZID=Europe/Berlin:20261212T220000
 SUMMARY:Weihnachtsmarkt mit Konzert in Remkersleben
@@ -107,7 +118,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-13t12-00-weihnachtsmarkt-wanzleben@ok-lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T120000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Weihnachtsmarkt Wanzleben
@@ -118,7 +129,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t17-00-knutfest-klein-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 DTEND;TZID=Europe/Berlin:20270109T230000
 SUMMARY:Knutfest Klein Rodensleben
