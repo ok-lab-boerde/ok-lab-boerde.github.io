@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:lk-weihnachtsmarkt-auf-schloss-hundisburg-6@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T110000
 DTEND;TZID=Europe/Berlin:20261205T180000
 SUMMARY:Weihnachtsmarkt auf Schloss Hundisburg
@@ -40,7 +40,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-sternenmarkt-mit-eisbahn@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T150000
 DTEND;TZID=Europe/Berlin:20261219T200000
 SUMMARY:Sternenmarkt mit Eisbahn
@@ -53,7 +53,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtskonzert-der-kreismusikschule-boerde-haus-wolmirstedt-1@ok-
  lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261205T160000
 DTEND;TZID=Europe/Berlin:20261205T170000
 SUMMARY:"Weihnachtskonzert" der Kreismusikschule Börde -Haus Wolmirstedt-
@@ -67,7 +67,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsmarkt-auf-schloss-hundisburg-3@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T110000
 DTEND;TZID=Europe/Berlin:20261206T180000
 SUMMARY:Weihnachtsmarkt auf Schloss Hundisburg
@@ -81,7 +81,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsmatinee-2@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T110000
 DTEND;TZID=Europe/Berlin:20261206T120000
 SUMMARY:Weihnachtsmatinee
@@ -94,7 +94,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-advent-im-museum-haldensleben-5@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T143000
 DTEND;TZID=Europe/Berlin:20261227T170000
 SUMMARY:Advent im Museum Haldensleben
@@ -108,7 +108,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-mit-linolschnitt-litho-sketch-zur-weihnachtskarte@ok-lab-boerde.gith
  ub.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T143000
 DTEND;TZID=Europe/Berlin:20261206T170000
 SUMMARY:Mit Linolschnitt & Litho-Sketch zur Weihnachtskarte
@@ -123,7 +123,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-beratersprechtag-fuer-unternehmen-gemeinsam-mit-der-investitionsbank
  -sachsen-anhalt-900-bis-1200-uhr@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261208T090000
 DTEND;TZID=Europe/Berlin:20261208T120000
 SUMMARY:Beratersprechtag für Unternehmen  - gemeinsam mit der Investitions
@@ -140,7 +140,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T160000
 DTEND;TZID=Europe/Berlin:20261212T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
@@ -156,7 +156,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtliches-antiquariat@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T143000
 DTEND;TZID=Europe/Berlin:20261213T170000
 SUMMARY:Weihnachtliches Antiquariat
@@ -170,7 +170,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente-2@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T160000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
@@ -187,7 +187,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-zauberhafte-weihnachtskonzerte-mit-anna-moritz-und-christian-nolte-i
  m-einzigartigen-fabrikambiente-1@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261219T160000
 DTEND;TZID=Europe/Berlin:20261219T190000
 SUMMARY:Zauberhafte Weihnachtskonzerte mit Anna Moritz und Christian Nolte 
@@ -203,7 +203,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-weihnachtsbaumschmuck-mal-anders@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261220T143000
 DTEND;TZID=Europe/Berlin:20261220T170000
 SUMMARY:Weihnachtsbaumschmuck mal anders
@@ -216,7 +216,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-sonderoeffnung-zum-jahresausklang@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261227T140000
 DTEND;TZID=Europe/Berlin:20261227T170000
 SUMMARY:Sonderöffnung zum Jahresausklang
@@ -229,7 +229,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-das-andere-neujahrskonzert@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20270124T170000
 DTEND;TZID=Europe/Berlin:20270124T193000
 SUMMARY:Das andere Neujahrskonzert
@@ -242,7 +242,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-winter-comedy-mit-felix-reuter@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20270214T170000
 DTEND;TZID=Europe/Berlin:20270214T190000
 SUMMARY:Winter-Comedy mit Felix Reuter
@@ -255,7 +255,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-leichte-muse-mit-dem-orchester-franzl@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20270321T170000
 DTEND;TZID=Europe/Berlin:20270321T190000
 SUMMARY:Leichte Muse mit dem Orchester Franz'L.

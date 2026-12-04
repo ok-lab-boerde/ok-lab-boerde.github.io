@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:lk-nachts-durchs-museum-1@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261204T170000
 DTEND;TZID=Europe/Berlin:20261204T190000
 SUMMARY:Nachts durchs Museum
@@ -39,7 +39,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-adventszauber-im-museum@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261206T140000
 DTEND;TZID=Europe/Berlin:20261206T170000
 SUMMARY:Adventszauber im Museum
@@ -52,7 +52,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-kulturcafe-9@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261209T140000
 DTEND;TZID=Europe/Berlin:20261209T160000
 SUMMARY:Kulturcafé
@@ -66,7 +66,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lk-von-wolmirstedt-bis-ans-kaspische-meer-ein-weltbuerger-kehrt-zurueck
  @ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261210T190000
 DTEND;TZID=Europe/Berlin:20261210T213000
 SUMMARY:Von Wolmirstedt bis ans Kaspische Meer: Ein Weltbürger kehrt zurü
@@ -81,7 +81,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-nachts-durchs-museum@ok-lab-boerde.github.io
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261204T000000Z
 DTSTART;TZID=Europe/Berlin:20261211T170000
 DTEND;TZID=Europe/Berlin:20261211T190000
 SUMMARY:Nachts durchs Museum
@@ -91,5 +91,149 @@ URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
  nachts-durchs-museum
 DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
  leben/veranstaltungen/details/termin/nachts-durchs-museum
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-neujahrsempfang-2@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270124T140000
+DTEND;TZID=Europe/Berlin:20270124T170000
+SUMMARY:Neujahrsempfang
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ neujahrsempfang-2
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/neujahrsempfang-2
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-holocaust-gedenktag-1@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270127T170000
+DTEND;TZID=Europe/Berlin:20270127T190000
+SUMMARY:Holocaust-Gedenktag
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ holocaust-gedenktag-1
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/holocaust-gedenktag-1
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-nachts-durchs-museum-13@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270129T170000
+DTEND;TZID=Europe/Berlin:20270129T190000
+SUMMARY:Nachts durchs Museum
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ nachts-durchs-museum-13
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/nachts-durchs-museum-13
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-kulturcafe-13@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270210T140000
+DTEND;TZID=Europe/Berlin:20270210T160000
+SUMMARY:Kulturcafé
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ kulturcafe-13
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/kulturcafe-13
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-nachts-durchs-museum-14@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270219T170000
+DTEND;TZID=Europe/Berlin:20270219T190000
+SUMMARY:Nachts durchs Museum
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ nachts-durchs-museum-14
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/nachts-durchs-museum-14
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-der-mittellandkanal-1@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270319T190000
+DTEND;TZID=Europe/Berlin:20270319T210000
+SUMMARY:Der Mittellandkanal
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ der-mittellandkanal-1
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/der-mittellandkanal-1
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-fuehrung-in-der-ausstellung-gestrandeter-zug@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270413T170000
+DTEND;TZID=Europe/Berlin:20270413T190000
+SUMMARY:Führung in der Ausstellung Gestrandeter Zug
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ fuehrung-in-der-ausstellung-gestrandeter-zug
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/fuehrung-in-der-ausstellung-gestrande
+ ter-zug
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-kulturcafe-14@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270414T140000
+DTEND;TZID=Europe/Berlin:20270414T160000
+SUMMARY:Kulturcafé
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ kulturcafe-14
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/kulturcafe-14
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-internationaler-museumstag-2@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270523T130000
+DTEND;TZID=Europe/Berlin:20270523T170000
+SUMMARY:Internationaler Museumstag
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ internationaler-museumstag-2
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/internationaler-museumstag-2
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-kirchenfuehrung-3@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270526T173000
+DTEND;TZID=Europe/Berlin:20270526T213000
+SUMMARY:Kirchenführung
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ kirchenfuehrung-3
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/kirchenfuehrung-3
+END:VEVENT
+BEGIN:VEVENT
+UID:lk-abendspaziergang@ok-lab-boerde.github.io
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Berlin:20270625T180000
+DTEND;TZID=Europe/Berlin:20270625T213000
+SUMMARY:Abendspaziergang
+LOCATION:Museum Wolmirstedt\, Schlossdomäne 4 39326 Einheitsgemeinde Wolmi
+ rstedt\, Stadt
+URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
+ abendspaziergang
+DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
+ leben/veranstaltungen/details/termin/abendspaziergang
 END:VEVENT
 END:VCALENDAR
