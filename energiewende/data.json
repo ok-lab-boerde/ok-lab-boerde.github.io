@@ -1,11 +1,11 @@
 {
- "stand": "2026-11-20",
+ "stand": "2026-12-04",
  "landkreis": "Börde",
- "einheiten_gesamt": 23722,
+ "einheiten_gesamt": 23889,
  "aktuell": {
   "solar": {
-   "anzahl": 14947,
-   "mw": 846.51
+   "anzahl": 15027,
+   "mw": 847.59
   },
   "wind": {
    "anzahl": 402,
@@ -20,8 +20,8 @@
    "mw": 0.22
   },
   "speicher": {
-   "anzahl": 7310,
-   "mw": 45.03
+   "anzahl": 7382,
+   "mw": 45.51
   },
   "sonstige": {
    "anzahl": 208,
@@ -30,8 +30,8 @@
  },
  "planung": {
   "solar": {
-   "anzahl": 217,
-   "mw": 114.84
+   "anzahl": 219,
+   "mw": 114.86
   },
   "wind": {
    "anzahl": 72,
@@ -46,8 +46,8 @@
    "mw": 0.0
   },
   "speicher": {
-   "anzahl": 96,
-   "mw": 56.58
+   "anzahl": 99,
+   "mw": 56.61
   },
   "sonstige": {
    "anzahl": 0,
@@ -56,16 +56,16 @@
  },
  "solar_art": {
   "Gebäudesolaranlage": {
-   "anzahl": 10147,
-   "mw": 316.56
+   "anzahl": 10214,
+   "mw": 317.62
   },
   "Freiflächensolaranlage": {
    "anzahl": 128,
    "mw": 524.38
   },
   "Steckerfertige Solaranlage (sog. Balkonkraftwerk)": {
-   "anzahl": 4672,
-   "mw": 5.57
+   "anzahl": 4685,
+   "mw": 5.6
   }
  },
  "verlauf": [
@@ -971,13 +971,13 @@
   },
   {
    "jahr": 2009,
-   "solar": 13.27,
+   "solar": 13.28,
    "wind": 577.5,
    "biomasse": 15.64,
    "wasser": 0.0,
    "speicher": 0.02,
    "sonstige": 88.59,
-   "zubau_solar": 5.01,
+   "zubau_solar": 5.02,
    "zubau_wind": 8.0,
    "zubau_biomasse": 3.75,
    "zubau_wasser": 0.0,
@@ -986,7 +986,7 @@
   },
   {
    "jahr": 2010,
-   "solar": 30.36,
+   "solar": 30.37,
    "wind": 589.6,
    "biomasse": 19.26,
    "wasser": 0.0,
@@ -1001,7 +1001,7 @@
   },
   {
    "jahr": 2011,
-   "solar": 53.87,
+   "solar": 53.88,
    "wind": 601.1,
    "biomasse": 22.05,
    "wasser": 0.22,
@@ -1016,7 +1016,7 @@
   },
   {
    "jahr": 2012,
-   "solar": 89.86,
+   "solar": 89.87,
    "wind": 623.11,
    "biomasse": 23.89,
    "wasser": 0.22,
@@ -1031,7 +1031,7 @@
   },
   {
    "jahr": 2013,
-   "solar": 97.46,
+   "solar": 97.47,
    "wind": 652.21,
    "biomasse": 26.2,
    "wasser": 0.22,
@@ -1046,7 +1046,7 @@
   },
   {
    "jahr": 2014,
-   "solar": 110.13,
+   "solar": 110.14,
    "wind": 655.25,
    "biomasse": 28.82,
    "wasser": 0.22,
@@ -1061,7 +1061,7 @@
   },
   {
    "jahr": 2015,
-   "solar": 143.21,
+   "solar": 143.22,
    "wind": 698.96,
    "biomasse": 28.82,
    "wasser": 0.22,
@@ -1076,7 +1076,7 @@
   },
   {
    "jahr": 2016,
-   "solar": 154.12,
+   "solar": 154.13,
    "wind": 698.96,
    "biomasse": 28.89,
    "wasser": 0.22,
@@ -1091,7 +1091,7 @@
   },
   {
    "jahr": 2017,
-   "solar": 157.67,
+   "solar": 157.68,
    "wind": 706.78,
    "biomasse": 29.95,
    "wasser": 0.22,
@@ -1106,7 +1106,7 @@
   },
   {
    "jahr": 2018,
-   "solar": 192.89,
+   "solar": 192.9,
    "wind": 706.78,
    "biomasse": 31.04,
    "wasser": 0.22,
@@ -1121,7 +1121,7 @@
   },
   {
    "jahr": 2019,
-   "solar": 227.49,
+   "solar": 227.5,
    "wind": 706.78,
    "biomasse": 32.31,
    "wasser": 0.22,
@@ -1151,7 +1151,7 @@
   },
   {
    "jahr": 2021,
-   "solar": 268.11,
+   "solar": 268.12,
    "wind": 704.2,
    "biomasse": 36.39,
    "wasser": 0.22,
@@ -1166,7 +1166,7 @@
   },
   {
    "jahr": 2022,
-   "solar": 311.26,
+   "solar": 311.27,
    "wind": 703.6,
    "biomasse": 36.39,
    "wasser": 0.22,
@@ -1181,7 +1181,7 @@
   },
   {
    "jahr": 2023,
-   "solar": 381.09,
+   "solar": 381.1,
    "wind": 703.0,
    "biomasse": 37.49,
    "wasser": 0.22,
@@ -1196,7 +1196,7 @@
   },
   {
    "jahr": 2024,
-   "solar": 515.06,
+   "solar": 515.07,
    "wind": 715.6,
    "biomasse": 38.39,
    "wasser": 0.22,
@@ -1211,7 +1211,7 @@
   },
   {
    "jahr": 2025,
-   "solar": 753.87,
+   "solar": 753.88,
    "wind": 713.7,
    "biomasse": 38.86,
    "wasser": 0.22,
@@ -1226,17 +1226,17 @@
   },
   {
    "jahr": 2026,
-   "solar": 846.53,
+   "solar": 847.62,
    "wind": 730.3,
    "biomasse": 38.87,
    "wasser": 0.22,
-   "speicher": 45.04,
+   "speicher": 45.52,
    "sonstige": 138.31,
-   "zubau_solar": 92.91,
+   "zubau_solar": 94.0,
    "zubau_wind": 18.6,
    "zubau_biomasse": 0.16,
    "zubau_wasser": 0.0,
-   "zubau_speicher": 11.6,
+   "zubau_speicher": 12.07,
    "zubau_sonstige": 0.0
   }
  ],
@@ -1244,57 +1244,57 @@
   {
    "name": "Calvörde",
    "schluessel": "15083125",
-   "solar": 252.79,
+   "solar": 252.83,
    "wind": 0.0,
    "biomasse": 0.15,
    "wasser": 0.0,
-   "speicher": 1.02,
+   "speicher": 1.04,
    "sonstige": 0.0,
-   "anzahl": 544
+   "anzahl": 551
   },
   {
    "name": "Hohe Börde",
    "schluessel": "15083298",
-   "solar": 37.97,
+   "solar": 38.03,
    "wind": 158.83,
    "biomasse": 3.26,
    "wasser": 0.0,
-   "speicher": 5.79,
+   "speicher": 5.85,
    "sonstige": 0.37,
-   "anzahl": 3136
+   "anzahl": 3155
   },
   {
    "name": "Erxleben",
    "schluessel": "15083205",
-   "solar": 19.06,
+   "solar": 19.07,
    "wind": 121.1,
    "biomasse": 0.35,
    "wasser": 0.0,
-   "speicher": 0.75,
+   "speicher": 0.76,
    "sonstige": 0.0,
-   "anzahl": 401
+   "anzahl": 403
   },
   {
    "name": "Oschersleben (Bode)",
    "schluessel": "15083415",
-   "solar": 57.21,
+   "solar": 57.25,
    "wind": 76.95,
    "biomasse": 3.28,
    "wasser": 0.22,
-   "speicher": 3.18,
+   "speicher": 3.22,
    "sonstige": 0.28,
-   "anzahl": 1788
+   "anzahl": 1797
   },
   {
    "name": "Sülzetal",
    "schluessel": "15083490",
-   "solar": 69.96,
+   "solar": 70.24,
    "wind": 8.4,
    "biomasse": 3.0,
    "wasser": 0.0,
-   "speicher": 3.2,
+   "speicher": 3.22,
    "sonstige": 15.12,
-   "anzahl": 1557
+   "anzahl": 1567
   },
   {
    "name": "Angern",
@@ -1305,7 +1305,7 @@
    "wasser": 0.0,
    "speicher": 0.51,
    "sonstige": 0.0,
-   "anzahl": 395
+   "anzahl": 396
   },
   {
    "name": "Unbekannt",
@@ -1321,13 +1321,13 @@
   {
    "name": "Oebisfelde-Weferlingen",
    "schluessel": "15083411",
-   "solar": 36.71,
+   "solar": 36.73,
    "wind": 46.0,
    "biomasse": 3.18,
    "wasser": 0.0,
-   "speicher": 3.72,
+   "speicher": 3.74,
    "sonstige": 0.13,
-   "anzahl": 1841
+   "anzahl": 1847
   },
   {
    "name": "Völpke",
@@ -1338,78 +1338,78 @@
    "wasser": 0.0,
    "speicher": 0.26,
    "sonstige": 0.01,
-   "anzahl": 165
+   "anzahl": 166
   },
   {
    "name": "Wanzleben-Börde",
    "schluessel": "15083531",
-   "solar": 34.47,
+   "solar": 34.56,
    "wind": 12.96,
    "biomasse": 2.09,
    "wasser": 0.0,
-   "speicher": 2.81,
+   "speicher": 2.86,
    "sonstige": 11.95,
-   "anzahl": 1692
+   "anzahl": 1706
   },
   {
    "name": "Harbke",
    "schluessel": "15083275",
-   "solar": 58.19,
+   "solar": 58.2,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 0.39,
+   "speicher": 0.4,
    "sonstige": 0.0,
-   "anzahl": 191
+   "anzahl": 193
   },
   {
    "name": "Haldensleben",
    "schluessel": "15083270",
-   "solar": 35.18,
+   "solar": 35.24,
    "wind": 9.8,
    "biomasse": 0.38,
    "wasser": 0.0,
-   "speicher": 2.68,
+   "speicher": 2.73,
    "sonstige": 11.41,
-   "anzahl": 1657
+   "anzahl": 1668
   },
   {
    "name": "Barleben",
    "schluessel": "15083040",
-   "solar": 22.94,
+   "solar": 22.98,
    "wind": 22.6,
    "biomasse": 0.6,
    "wasser": 0.0,
-   "speicher": 3.38,
+   "speicher": 3.4,
    "sonstige": 1.87,
-   "anzahl": 1732
+   "anzahl": 1741
   },
   {
    "name": "Eilsleben",
    "schluessel": "15083190",
-   "solar": 10.72,
+   "solar": 10.73,
    "wind": 29.61,
    "biomasse": 2.89,
    "wasser": 0.0,
    "speicher": 0.99,
    "sonstige": 0.01,
-   "anzahl": 493
+   "anzahl": 497
   },
   {
    "name": "Ingersleben",
    "schluessel": "15083323",
-   "solar": 12.73,
+   "solar": 12.75,
    "wind": 29.25,
    "biomasse": 0.16,
    "wasser": 0.0,
    "speicher": 0.27,
    "sonstige": 0.0,
-   "anzahl": 224
+   "anzahl": 226
   },
   {
    "name": "Gröningen",
    "schluessel": "15083245",
-   "solar": 9.89,
+   "solar": 9.9,
    "wind": 30.0,
    "biomasse": 0.23,
    "wasser": 0.0,
@@ -1420,90 +1420,90 @@
   {
    "name": "Niedere Börde",
    "schluessel": "15083390",
-   "solar": 23.3,
+   "solar": 23.31,
    "wind": 5.2,
    "biomasse": 2.15,
    "wasser": 0.0,
-   "speicher": 1.96,
+   "speicher": 1.98,
    "sonstige": 0.04,
-   "anzahl": 1132
+   "anzahl": 1134
   },
   {
    "name": "Flechtingen",
    "schluessel": "15083230",
-   "solar": 14.18,
+   "solar": 14.22,
    "wind": 11.5,
    "biomasse": 4.8,
    "wasser": 0.0,
-   "speicher": 0.7,
+   "speicher": 0.74,
    "sonstige": 0.01,
-   "anzahl": 390
+   "anzahl": 399
   },
   {
    "name": "Wolmirstedt",
    "schluessel": "15083565",
-   "solar": 17.45,
+   "solar": 17.58,
    "wind": 7.0,
    "biomasse": 0.5,
    "wasser": 0.0,
-   "speicher": 2.7,
+   "speicher": 2.72,
    "sonstige": 4.69,
-   "anzahl": 1437
+   "anzahl": 1448
   },
   {
    "name": "Ausleben",
    "schluessel": "15083035",
-   "solar": 1.11,
+   "solar": 1.14,
    "wind": 23.15,
    "biomasse": 0.54,
    "wasser": 0.0,
-   "speicher": 0.3,
+   "speicher": 0.32,
    "sonstige": 0.01,
-   "anzahl": 178
+   "anzahl": 182
   },
   {
    "name": "Kroppenstedt",
    "schluessel": "15083355",
-   "solar": 3.41,
+   "solar": 3.43,
    "wind": 18.6,
    "biomasse": 1.65,
    "wasser": 0.0,
-   "speicher": 0.36,
+   "speicher": 0.37,
    "sonstige": 0.02,
-   "anzahl": 199
+   "anzahl": 202
   },
   {
    "name": "Westheide",
    "schluessel": "15083557",
-   "solar": 20.71,
+   "solar": 20.73,
    "wind": 1.8,
    "biomasse": 0.55,
    "wasser": 0.0,
-   "speicher": 0.42,
+   "speicher": 0.43,
    "sonstige": 0.11,
-   "anzahl": 276
+   "anzahl": 278
   },
   {
    "name": "Colbitz",
    "schluessel": "15083130",
-   "solar": 16.43,
+   "solar": 16.45,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 4.05,
+   "speicher": 4.07,
    "sonstige": 0.01,
-   "anzahl": 537
+   "anzahl": 542
   },
   {
    "name": "Burgstall",
    "schluessel": "15083120",
-   "solar": 5.5,
+   "solar": 5.52,
    "wind": 9.2,
    "biomasse": 1.4,
    "wasser": 0.0,
    "speicher": 0.27,
    "sonstige": 0.01,
-   "anzahl": 205
+   "anzahl": 206
   },
   {
    "name": "Am Großen Bruch",
@@ -1525,18 +1525,18 @@
    "wasser": 0.0,
    "speicher": 0.62,
    "sonstige": 0.01,
-   "anzahl": 379
+   "anzahl": 381
   },
   {
    "name": "Bülstringen",
    "schluessel": "15083115",
-   "solar": 8.41,
+   "solar": 8.42,
    "wind": 0.0,
    "biomasse": 0.36,
    "wasser": 0.0,
-   "speicher": 0.27,
+   "speicher": 0.28,
    "sonstige": 0.0,
-   "anzahl": 150
+   "anzahl": 151
   },
   {
    "name": "Loitsche-Heinrichsberg",
@@ -1552,13 +1552,13 @@
   {
    "name": "Altenhausen",
    "schluessel": "15083020",
-   "solar": 1.21,
+   "solar": 1.23,
    "wind": 1.2,
    "biomasse": 1.5,
    "wasser": 0.0,
-   "speicher": 0.27,
+   "speicher": 0.29,
    "sonstige": 0.2,
-   "anzahl": 157
+   "anzahl": 159
   },
   {
    "name": "Ummendorf",
@@ -1569,18 +1569,18 @@
    "wasser": 0.0,
    "speicher": 0.3,
    "sonstige": 0.0,
-   "anzahl": 133
+   "anzahl": 135
   },
   {
    "name": "Rogätz",
    "schluessel": "15083440",
-   "solar": 2.05,
+   "solar": 2.07,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 0.65,
+   "speicher": 0.66,
    "sonstige": 0.01,
-   "anzahl": 350
+   "anzahl": 353
   },
   {
    "name": "Wefensleben",
@@ -1611,20 +1611,20 @@
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 0.46,
+   "speicher": 0.45,
    "sonstige": 0.0,
-   "anzahl": 190
+   "anzahl": 192
   },
   {
    "name": "Beendorf",
    "schluessel": "15083060",
-   "solar": 0.65,
+   "solar": 0.69,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 0.28,
+   "speicher": 0.3,
    "sonstige": 0.0,
-   "anzahl": 108
+   "anzahl": 114
   }
  ],
  "quelle": {
