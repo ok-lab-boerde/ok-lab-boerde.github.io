@@ -1,0 +1,36 @@
+{
+  "zeitraum": "09.11.–05.12.2026 (Suchanfragen fast nur vom 23. bis 28.11.2026)",
+  "stand": "2026-12-07",
+  "anfragen": 775,
+  "impressionen_tabelle": 2352,
+  "impressionen_gesamt": 4200,
+  "themen": {
+    "Ortsname": [115, 615],
+    "Firmen nach Namen": [283, 607],
+    "Einkaufen": [88, 286],
+    "Gesundheit": [90, 280],
+    "Essen und Trinken": [81, 204],
+    "Dienstleistung und Handwerk": [72, 166],
+    "Freizeit und Veranstaltungen": [23, 103],
+    "Übernachten": [23, 91]
+  },
+  "oeffnungszeiten": {
+    "anfragen": 46,
+    "impressionen": 118,
+    "themen": {"Gesundheit": 38, "Einkaufen": 31, "Firmen nach Namen": 29, "Dienstleistung und Handwerk": 14, "Essen und Trinken": 6}
+  },
+  "gemeinden": {
+    "Hohe Börde": 337, "Barleben": 164, "Oschersleben (Bode)": 155, "Haldensleben": 153, "Oebisfelde-Weferlingen": 152,
+    "Sülzetal": 121, "Wanzleben-Börde": 93, "Wolmirstedt": 80, "Niedere Börde": 78, "Erxleben": 76, "Ingersleben": 44,
+    "Calvörde": 34, "Loitsche-Heinrichsberg": 32, "Angern": 31, "Kroppenstedt": 26, "Colbitz": 26, "Westheide": 25,
+    "Wefensleben": 19, "Flechtingen": 17, "Gröningen": 16, "Am Großen Bruch": 16, "Ausleben": 14, "Hötensleben": 14,
+    "Ummendorf": 12, "Rogätz": 7, "Beendorf": 6, "Eilsleben": 4, "Zielitz": 4, "Bülstringen": 4, "Burgstall": 3,
+    "Altenhausen": 2, "Sommersdorf": 1, "Völpke": 1
+  },
+  "orte_top": [
+    ["Erxleben", 49], ["Meitzendorf", 35], ["Loitsche", 22], ["Altenweddingen", 21], ["Ingersleben", 20],
+    ["Niedere Börde", 19], ["Sülzetal", 19], ["Hohendodeleben", 18], ["Dreileben", 18], ["Nordgermersleben", 17],
+    ["Weferlingen", 16], ["Samswegen", 13], ["Kroppenstedt", 13], ["Vahldorf", 12], ["Calvörde", 12],
+    ["Schwaneberg", 12], ["Langenweddingen", 10], ["Wolmirstedt", 10]
+  ]
+}

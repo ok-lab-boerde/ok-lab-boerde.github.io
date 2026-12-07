@@ -29,6 +29,9 @@ jobs:
       - name: Seiten erzeugen
         run: python scripts/orte/build.py
 
+      - name: Datenlücken
+        run: python scripts/luecken/build.py
+
       - name: Ortsliste für den Veranstaltungskalender
         run: python scripts/veranstaltungen/build.py --nur-orte
 
@@ -47,7 +50,7 @@ jobs:
 
       - name: Änderungen committen
         run: |
-          git add -A betriebe orte leben regional feuerwehr ratskarte sitemap.xml scripts/veranstaltungen/orte.json
+          git add -A betriebe orte leben regional feuerwehr ratskarte luecken sitemap.xml scripts/veranstaltungen/orte.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0
