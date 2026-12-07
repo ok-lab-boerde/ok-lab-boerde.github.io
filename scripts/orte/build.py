@@ -32,6 +32,10 @@ RESERVIERT = {"branche", "data", "ueber-die-daten", "karte", "karten-check"}
 
 # Öffnungszeiten, die so lange niemand angefasst hat, gelten als möglicherweise veraltet.
 OH_ALT_TAGE = 730
+# Einzelne Betriebsseiten und Branchenlisten nicht an Suchmaschinen geben. Rund 1.400 ähnliche Seiten aus OSM-Daten
+# haben Google ab dem 27.11.2026 dazu gebracht, fast die ganze Website aus dem Index zu nehmen. Die Seiten bleiben
+# für Besucher erreichbar; im Index und in der Sitemap stehen nur Seiten mit eigenständigem Inhalt.
+BETRIEBE_IN_SUCHMASCHINEN = False
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November",
           "Dezember"]
 
@@ -461,7 +465,7 @@ def karten_check_box(b: dict, typ: str, oid: str) -> str:
         else:
             zeilen.append(f'<li class="fehlt"><span class="mark" aria-hidden="true">✗</span> <strong>{titel} fehlt</strong>'
                           f'<span class="hilfe">Ergänzen: {hilfe}. OSM-Feld {osm}</span></li>')
-    such = ("" if b["index"] else
+    such = ("" if b["index"] or not BETRIEBE_IN_SUCHMASCHINEN else
             '<p><strong>Diese Seite ist für Suchmaschinen gesperrt</strong>, weil weniger als zwei der Angaben Öffnungszeiten, '
             'Telefon, Website und E-Mail eingetragen sind. Sobald zwei davon in OpenStreetMap stehen, wird sie nach der nächsten '
             'Aktualisierung freigegeben.</p>')
@@ -585,7 +589,7 @@ def betrieb_seite(b: dict, je_gemeinde: dict[str, list], haltestellen: list[dict
     inhalt = (f'<article class="betrieb"><h1>{e(b["name"])}</h1><p class="untertitel">{e(b["detail"])} · {e(ort_text)}</p>'
               f'{intro}<div class="zwei">{fakten_html}{karte}</div>{oh_html}{oepnv_html}{mehr_html}{korrektur}</article>')
     titel = f"{b['name']}" + (f", {b['zusatz']}" if b["zusatz"] else "") + f" – {b['detail']} in {ort_text} | OK Lab Börde"
-    return seite(titel=titel, beschreibung=beschreibung, pfad=b["url"], inhalt=inhalt, index=b["index"], karte=True, jsonld=jsonld,
+    return seite(titel=titel, beschreibung=beschreibung, pfad=b["url"], inhalt=inhalt, index=b["index"] and BETRIEBE_IN_SUCHMASCHINEN, karte=True, jsonld=jsonld,
                  brotkrumen=[("Start", "/"), ("Betriebe", "/betriebe/"), (g["name"], f"/betriebe/{g['slug']}/"), (b["name"], None)])
 
 
@@ -632,7 +636,7 @@ def branche_seite(g: dict, bid: str, bname: str, bs: list[dict]) -> str:
               f'<p><a href="/betriebe/{g["slug"]}/">Alle Betriebe in {e(g["name"])} →</a></p>')
     return seite(titel=f"{bname} in {g['name']} – {zahl(len(bs))} {'Eintrag' if len(bs) == 1 else 'Einträge'} | OK Lab Börde",
                  beschreibung=f"{bname} in {g['name']} im Landkreis Börde: {detail_text}. Adressen und Öffnungszeiten aus OpenStreetMap.",
-                 pfad=f"/betriebe/{g['slug']}/branche/{bid}/", inhalt=inhalt, karte=True, index=len(bs) >= 3,
+                 pfad=f"/betriebe/{g['slug']}/branche/{bid}/", inhalt=inhalt, karte=True, index=len(bs) >= 3 and BETRIEBE_IN_SUCHMASCHINEN,
                  brotkrumen=[("Start", "/"), ("Betriebe", "/betriebe/"), (g["name"], f"/betriebe/{g['slug']}/"), (bname, None)])
 
 
@@ -806,7 +810,7 @@ def ueber_seite(stand: str, n_betriebe: int, n_seiten: int) -> str:
 <p>Bei jedem Betrieb steht, wann die Öffnungszeiten zuletzt bestätigt wurden (OSM-Feld <code>check_date:opening_hours</code>) oder, falls das fehlt, wann der Eintrag zuletzt in OpenStreetMap bearbeitet wurde. Liegt das mehr als zwei Jahre zurück, kennzeichnen wir die Zeiten als möglicherweise veraltet, zeigen kein „Jetzt geöffnet“ an und geben sie nicht an Suchmaschinen weiter. Wer die Zeiten vor Ort geprüft hat, kann sie in OpenStreetMap bestätigen, dann verschwindet der Hinweis mit der nächsten Aktualisierung.</p>
 </section>
 <section aria-labelledby="h-such"><h2 id="h-such">Suchmaschinen</h2>
-<p>Seiten von Betrieben mit mindestens zwei Angaben (Öffnungszeiten, Telefon, Website oder E-Mail) dürfen von Suchmaschinen aufgenommen werden. Seiten mit weniger Angaben sind für Suchmaschinen gesperrt, bis der Eintrag in OpenStreetMap ergänzt wird.</p>
+<p>Die Seiten einzelner Betriebe und die Branchenlisten geben wir nicht an Suchmaschinen weiter. Dieselben Angaben stehen auch bei den Betrieben selbst, in Kartendiensten und Branchenverzeichnissen; dort sind sie für die Suche besser aufgehoben. In Suchmaschinen erscheinen die Übersichten je Gemeinde, die Ortssteckbriefe und unsere übrigen Projekte. Auf dieser Website bleiben alle Betriebe über die Karte, die Suche und die Gemeindeseiten erreichbar.</p>
 </section>"""
     return seite(titel="Über die Daten – Betriebe und Orte in der Börde | OK Lab Börde",
                  beschreibung="Woher die Daten der Betriebe-Karte und Ortssteckbriefe stammen, wie oft sie aktualisiert werden und wie Betriebe ihren Eintrag ändern.",
@@ -839,7 +843,7 @@ def karten_check_seite(gemeinden: list[dict], je_gemeinde: dict[str, list], betr
     inhalt = f"""<h1>Karten-Check</h1>
 <p class="lead">Wie vollständig sind die {zahl(n)} Betriebe im Landkreis Börde in OpenStreetMap eingetragen? Hier sehen Betriebe, Gemeinden und Freiwillige, welche Angaben fehlen, und können sie selbst ergänzen. Datenstand: {e(stand)}.</p>
 <div class="kacheln">{kacheln}</div>
-<p>{zahl(idx)} von {zahl(n)} Betriebsseiten ({prozent(idx, n)}) haben mindestens zwei Angaben aus Öffnungszeiten, Telefon, Website und E-Mail und erscheinen deshalb in Suchmaschinen.</p>
+<p>{zahl(idx)} von {zahl(n)} Betriebsseiten ({prozent(idx, n)}) haben mindestens zwei Angaben aus Öffnungszeiten, Telefon, Website und E-Mail.</p>
 
 <section aria-labelledby="h-finden"><h2 id="h-finden">Betrieb prüfen</h2>
 <form class="suche" id="kc-suche" role="search" aria-label="Betriebe im Karten-Check suchen">
@@ -855,7 +859,7 @@ def karten_check_seite(gemeinden: list[dict], je_gemeinde: dict[str, list], betr
 <section aria-labelledby="h-gem"><h2 id="h-gem">Nach Gemeinde</h2>
 <p class="klein">Anteil der Betriebe, bei denen die Angabe in OpenStreetMap eingetragen ist.</p>
 <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Tabelle Vollständigkeit nach Gemeinde">
-<table class="daten"><thead><tr><th scope="col">Gemeinde</th><th scope="col">Betriebe</th>{kopf}<th scope="col">in Suchmaschinen</th></tr></thead>
+<table class="daten"><thead><tr><th scope="col">Gemeinde</th><th scope="col">Betriebe</th>{kopf}<th scope="col">mind. 2 Angaben</th></tr></thead>
 <tbody>{"".join(zeilen)}</tbody></table></div>
 </section>
 
@@ -1008,7 +1012,7 @@ def main() -> None:
     for b in betriebe:
         schreibe(ROOT / b["url"].strip("/") / "index.html", betrieb_seite(b, je_gemeinde, haltestellen))
         n_seiten += 1
-        if b["index"]:
+        if b["index"] and BETRIEBE_IN_SUCHMASCHINEN:
             sitemap.append(b["url"])
     for g in gemeinden:
         bs = je_gemeinde[g["slug"]]
@@ -1020,7 +1024,7 @@ def main() -> None:
             if sel:
                 schreibe(OUT_BETRIEBE / g["slug"] / "branche" / bid / "index.html", branche_seite(g, bid, bname, sel))
                 n_seiten += 1
-                if len(sel) >= 3:
+                if len(sel) >= 3 and BETRIEBE_IN_SUCHMASCHINEN:
                     sitemap.append(f"/betriebe/{g['slug']}/branche/{bid}/")
         gp = [p for p in pois if p["gemeinde"] is g]
         html, _ = ort_seite(g, None, bs, gp, lab.get(g["ags"], {}), branchen, ortspunkt_fuer(g, None, punkte))
