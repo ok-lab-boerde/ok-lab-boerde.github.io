@@ -24,17 +24,4 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:lk-lesung-aus-dornige-wege@ok-lab-boerde.github.io
-DTSTAMP:20261210T000000Z
-DTSTART;TZID=Europe/Berlin:20261210T190000
-DTEND;TZID=Europe/Berlin:20261210T210000
-SUMMARY:Lesung aus "Dornige Wege"
-LOCATION:Börde-Museum Burg Ummendorf\, Meyendorffstr. 4 39365 Gemeinde Umm
- endorf
-URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
- lesung-aus-dornige-wege
-DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
- leben/veranstaltungen/details/termin/lesung-aus-dornige-wege
-END:VEVENT
 END:VCALENDAR
