@@ -27,7 +27,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:wz-2026-12-12-gl-hweinabend-der-sg-klein-rodensleben-e-v-@ok-lab-boerde
  .github.io
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Glühweinabend der SG Klein Rodensleben e.V.
@@ -39,7 +39,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-12t15-00-weihnachtsmarkt-mit-konzert-in-remkersleben@ok-lab-
  boerde.github.io
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Europe/Berlin:20261212T150000
 DTEND;TZID=Europe/Berlin:20261212T220000
 SUMMARY:Weihnachtsmarkt mit Konzert in Remkersleben
@@ -50,7 +50,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2026-12-13t12-00-weihnachtsmarkt-wanzleben@ok-lab-boerde.github.io
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T120000
 DTEND;TZID=Europe/Berlin:20261213T190000
 SUMMARY:Weihnachtsmarkt Wanzleben
@@ -61,7 +61,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:si-5114@ok-lab-boerde.github.io
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Europe/Berlin:20261214T160000
 SUMMARY:Sitzung: Jugendstadtrat
 LOCATION:Stadt Wanzleben\, Raßbachplatz 1 (Beratungsraum Bibliothek)
@@ -71,7 +71,7 @@ DESCRIPTION:Quelle: Ratsinfo Wanzleben-Börde – https://ratsinfo.kitu-gen
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t17-00-knutfest-klein-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 DTEND;TZID=Europe/Berlin:20270109T230000
 SUMMARY:Knutfest Klein Rodensleben
