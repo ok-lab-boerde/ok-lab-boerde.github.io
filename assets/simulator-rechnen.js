@@ -44,36 +44,55 @@
       if (n && n.kat === sz.kat && n.ot >= 0 && n.ot < anzOt) neueOt.push(n.ot);
     });
 
+    // k = Länge der gespeicherten Top-Liste (Einrichtungen je Zelle). Aus den Daten (daten.k),
+    // sonst die längste Liste dieses Satzes.
+    var k = endlich(daten.k) ? daten.k : 0;
+    if (!k) katZeiten.forEach(function (l) { if (l && l.length / 2 > k) k = Math.floor(l.length / 2); });
+
     var erg = {
       ew: 0, ab65: 0, ab65Unvollstaendig: false,
       jeOrtsteil: [], erreicht: new Uint8Array(zellen.length),
+      // „unklar“: alle k gespeicherten weggenommen, die Liste war voll und auch die k-te lag in der Schwelle.
+      // Ob eine weitere Einrichtung erreichbar ist, wissen die Daten nicht. Zählt weder als erreicht noch als verloren.
+      unklar: new Uint8Array(zellen.length), unklarEw: 0, unklarAb65: 0, k: k,
     };
-    for (var o = 0; o < anzOt; o++) erg.jeOrtsteil.push({ ew: 0, ab65: 0 });
+    for (var o = 0; o < anzOt; o++) erg.jeOrtsteil.push({ ew: 0, ab65: 0, unklarEw: 0 });
 
     for (var i = 0; i < zellen.length; i++) {
       var z = zellen[i];
       var ok = false;
       // Erste nicht entfernte Einrichtung der Top-k-Liste (aufsteigend nach Minuten).
-      // Grenze: gespeichert sind nur die 5 schnellsten. Sind alle 5 weggenommen,
-      // gilt die Zelle als nicht erreicht, auch wenn eine sechste noch näher läge als die Schwelle.
+      // Sind alle k weggenommen: Lag die k-te schon über der Schwelle oder war die Liste kürzer als k,
+      // gibt es sicher keine weitere in der Zeit (nicht erreicht). Sonst ist die Zelle „unklar“.
       var liste = katZeiten[i] || [];
+      var alleWeg = liste.length > 0;
       for (var j = 0; j + 1 < liste.length; j += 2) {
         var e = einr[liste[j]];
         if (e && weg[e.id]) continue;
+        alleWeg = false;
         if (endlich(liste[j + 1]) && liste[j + 1] <= sz.schwelle) ok = true;
         break;
       }
+      var letzte = liste[liste.length - 1];
+      var unklar = !ok && alleWeg && k > 0 && liste.length >= 2 * k && endlich(letzte) && letzte <= sz.schwelle;
       if (!ok && neueOt.length) {
         var om = ortsmitte[i] || [];
-        for (var k = 0; k < neueOt.length; k++) {
-          var t = om[neueOt[k]];
+        for (var n = 0; n < neueOt.length; n++) {
+          var t = om[neueOt[n]];
           if (endlich(t) && t <= sz.schwelle) { ok = true; break; }
         }
       }
-      if (!ok) continue;
-      erg.erreicht[i] = 1;
       var ew = endlich(z[2]) ? z[2] : 0;
       var ab = endlich(z[3]) ? z[3] : 0;
+      if (!ok && unklar) {
+        erg.unklar[i] = 1;
+        erg.unklarEw += ew;
+        erg.unklarAb65 += ab;
+        if (erg.jeOrtsteil[z[4]]) erg.jeOrtsteil[z[4]].unklarEw += ew;
+        continue;
+      }
+      if (!ok) continue;
+      erg.erreicht[i] = 1;
       if (!endlich(z[3])) erg.ab65Unvollstaendig = true;
       erg.ew += ew;
       erg.ab65 += ab;

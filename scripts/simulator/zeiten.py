@@ -274,10 +274,11 @@ def main() -> int:
     if args.ohne_linie:
         ziel = DATEN / "ohne-linie" / f"{args.ohne_linie}.json"
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        inhalt = {"stand": stand, "abfahrt": region.OEV_ABFAHRT, "route_id": args.ohne_linie, "modi": ergebnis}
+        inhalt = {"stand": stand, "abfahrt": region.OEV_ABFAHRT, "k": region.TOP_K, "route_id": args.ohne_linie,
+                  "modi": ergebnis}
     else:
         ziel = DATEN / "zeiten.json"
-        inhalt = {"stand": stand, "abfahrt": region.OEV_ABFAHRT, "modi": {}}
+        inhalt = {"stand": stand, "abfahrt": region.OEV_ABFAHRT, "k": region.TOP_K, "modi": {}}
         if ziel.exists():  # bereits berechnete andere Modi behalten
             inhalt["modi"] = json.loads(ziel.read_text(encoding="utf-8")).get("modi", {})
         inhalt["modi"].update(ergebnis)

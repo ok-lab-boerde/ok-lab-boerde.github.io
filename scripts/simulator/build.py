@@ -8,6 +8,7 @@ mit dem Rechenkern assets/simulator-rechnen.js.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from datetime import datetime
@@ -100,7 +101,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
     hat_oev = "oev" in zeiten.get("modi", {})
     abfahrt = zeiten.get("abfahrt") or region.OEV_ABFAHRT
     meta = json.dumps({"abfahrt_text": abfahrt_text(abfahrt) if hat_oev else "",
-                       "linien_ohne_wirkung": linien_ohne_wirkung(zeiten)}, ensure_ascii=False)
+                       "linien_ohne_wirkung": linien_ohne_wirkung(zeiten), "k": region.TOP_K}, ensure_ascii=False)
     arten_opt = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in ARTEN)
     schwellen_opt = "".join(f'<option value="{s}">{s} Minuten</option>' for s in region.SCHWELLEN_AUSWAHL)
     ot_opt = "".join(f'<option value="{i}">{e(o["name"])}</option>' for i, o in enumerate(zellen["ortsteile"]))
@@ -165,7 +166,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
   </fieldset>
 </form>
 
-<section class="sim-auswahl" aria-labelledby="h-auswahl">
+<section class="sim-auswahl" id="sim-auswahl-bereich" aria-labelledby="h-auswahl">
   <h2 id="h-auswahl" tabindex="-1">Ihr Gedankenspiel</h2>
   <ul class="eintraege" id="sim-auswahl"></ul>
   <p class="sim-zeile"><button type="button" class="mehr" id="sim-zurueck">Alles zurücksetzen</button>
@@ -176,20 +177,20 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
 <section class="sim-ergebnis" aria-labelledby="h-ergebnis">
   <h2 id="h-ergebnis">Ergebnis</h2>
   <div id="sim-ergebnis" aria-live="polite" aria-atomic="true"><p class="klein">Die Daten werden geladen …</p></div>
-  <h3>Alle Arten von Einrichtungen</h3>
-  <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Ergebnis je Art der Einrichtung">
+  <h3 id="sim-arten-titel">Alle Arten von Einrichtungen</h3>
+  <div class="tabelle-scroll" id="sim-arten-bereich" tabindex="0" role="region" aria-label="Ergebnis je Art der Einrichtung">
     <table class="daten" id="sim-arten"></table>
   </div>
 </section>
 
-<section aria-labelledby="h-karte">
+<section id="sim-karte-bereich" aria-labelledby="h-karte">
   <h2 id="h-karte">Karte</h2>
   <p class="klein">Jedes Quadrat ist eine bewohnte Zensus-Zelle von 100 mal 100 Metern.</p>
   <div class="ok-karte sim-karte" id="sim-karte" role="region" aria-label="Karte der bewohnten Zellen"></div>
   <ul class="sim-legende" id="sim-legende" aria-label="Legende"></ul>
 </section>
 
-<section aria-labelledby="h-ortsteile">
+<section id="sim-ortsteile-bereich" aria-labelledby="h-ortsteile">
   <h2 id="h-ortsteile">Je Ortsteil</h2>
   <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Ergebnis je Ortsteil">
     <table class="daten" id="sim-ortsteile"></table>
@@ -201,7 +202,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
   <ul class="eintraege">
     <li><strong>Menschen:</strong> Zensus 2022, Gitter mit Zellen von 100 mal 100 Metern. Gezählt werden die {zahl(n_zellen)} bewohnten Zellen in der Gemeinde, zusammen rund {zahl(rund(ew))} Menschen. Ortsteile: {e(ortsteile)}.</li>
     <li><strong>Wege:</strong> Für jede Zelle sind die Zeiten auf echten Wegen gerechnet, nicht in Luftlinie: zu Fuß, mit dem Rad und mit dem Auto über das Straßen- und Wegenetz aus OpenStreetMap. Gerechnet hat die freie Software MOTIS.</li>
-    {oev_methode}    <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die 5 schnellsten Einrichtungen jeder Art. Sind alle 5 weggenommen, zählt die Zelle als nicht erreichbar.</li>
+    {oev_methode}    <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die {region.TOP_K} schnellsten Einrichtungen jeder Art. Sind alle {region.TOP_K} weggenommen und lag schon die langsamste davon über der gewählten Zeit, zählt die Zelle als nicht mehr erreichbar. Lag sie noch innerhalb der Zeit, kann es eine weitere Einrichtung geben, die die Rechnung nicht kennt. Diese Menschen weist die Seite getrennt als „nicht sicher“ aus.</li>
     <li><strong>Einrichtungen jenseits der Gemeindegrenze</strong> zählen mit, bis 25 Kilometer um die Gemeinde.</li>
     <li><strong>Neue Einrichtung:</strong> Sie steht an der Ortsmitte des gewählten Ortsteils. Es zählt die Zeit dorthin.</li>
     <li><strong>Gerundet:</strong> Der Zensus verändert kleine Werte leicht, damit niemand erkennbar ist. Deshalb sind alle Zahlen gerundet: unter 1.000 auf 10, ab 1.000 auf 100.</li>
@@ -246,19 +247,27 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
 </section>"""
 
 
+def version(datei: str) -> str:
+    """Kurzer Prüfwert der Datei für die Adresse: Nach einer Änderung lädt der Browser die neue Fassung
+    statt einer alten aus dem Zwischenspeicher (sonst passen Rechenkern und Seite nicht zusammen)."""
+    return hashlib.sha256((ROOT / "assets" / datei).read_bytes()).hexdigest()[:10]
+
+
 def bauen() -> Path:
     zellen = json.loads((DATEN / "zellen.json").read_text(encoding="utf-8"))
     einr = json.loads((DATEN / "einrichtungen.json").read_text(encoding="utf-8"))
     zeiten = json.loads((DATEN / "zeiten.json").read_text(encoding="utf-8"))
+    # Fahrpläne nur nennen, wenn Zeiten für Bus und Bahn auf der Seite stehen
+    delfi = "DELFI-Sollfahrplandaten (CC BY); " if "oev" in zeiten.get("modi", {}) else ""
     quelle = ("Daten: © Statistische Ämter des Bundes und der Länder (Zensus 2022, dl-de/by-2-0); "
               '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL); '
-              "© GeoBasis-DE / BKG (VG250), dl-de/by-2-0. Ohne Gewähr.")
+              f"{delfi}© GeoBasis-DE / BKG (VG250), dl-de/by-2-0. Ohne Gewähr.")
     html = seite(titel=TITEL, beschreibung=BESCHREIBUNG, pfad=PFAD, inhalt=inhalt(zellen, einr, zeiten),
                  brotkrumen=[("Start", "/"), ("Was wäre, wenn …?", None)], index=not region.VORSCHAU,
                  karte=True, quelle=quelle,
-                 extra_head=('<link rel="stylesheet" href="/assets/simulator.css">\n'
-                             '  <script src="/assets/simulator-rechnen.js" defer></script>\n'
-                             '  <script src="/assets/simulator.js" defer></script>'))
+                 extra_head=(f'<link rel="stylesheet" href="/assets/simulator.css?v={version("simulator.css")}">\n'
+                             f'  <script src="/assets/simulator-rechnen.js?v={version("simulator-rechnen.js")}" defer></script>\n'
+                             f'  <script src="/assets/simulator.js?v={version("simulator.js")}" defer></script>'))
     ziel = DATEN / "index.html"
     ziel.write_text(html, encoding="utf-8", newline="\n")
     return ziel

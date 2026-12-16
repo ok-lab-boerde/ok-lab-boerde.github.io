@@ -1,4 +1,6 @@
 /* Simulator „Was wäre, wenn …?“. Baut auf css/style.css und assets/orte.css auf (Variablen, .daten, .mehr, .korrektur). */
+/* hidden gilt immer, auch bei Elementen mit eigenem display (z. B. das Formular als Grid) */
+[hidden] { display: none !important; }
 .sim-vorschau, .sim-hinweis { background: var(--wheat-soft); border-left: 5px solid var(--wheat); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
 .sim-hinweis { border-left-color: var(--blue); background: var(--blue-soft); }
 
@@ -46,6 +48,7 @@ table.daten tr.sim-summe th, table.daten tr.sim-summe td { border-top: 2px solid
 .sim-z-weg { fill: url(#sim-schraffur); fill-opacity: 1; stroke: #1a2230; stroke-opacity: 1; }
 .sim-z-neu { fill: url(#sim-punkte); fill-opacity: 1; stroke: #1e5c1b; stroke-opacity: 1; }
 .sim-z-nein { fill: #ffffff; fill-opacity: .15; stroke: #5a6575; stroke-opacity: .9; stroke-dasharray: 3 2; }
+.sim-z-unklar { fill: url(#sim-kreuz); fill-opacity: 1; stroke: #5a6575; stroke-opacity: 1; }
 .sim-muster { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .sim-legende { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }

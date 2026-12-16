@@ -22,7 +22,8 @@
   var sz = null;          // aktuelles Szenario
   var ortsteilName = {};  // Name -> Index
   var karte = null, zellLayer = [], markerLayer = null;
-  var meta = {};          // aus build.py: abfahrt_text, linien_ohne_wirkung
+  var meta = {};
+  var linieFehler = "";   // Meldung, wenn eine Linien-Datei fehlt (bleibt bis zur nächsten Linienwahl)          // aus build.py: abfahrt_text, linien_ohne_wirkung
 
   // ---------- Hilfen ----------
 
@@ -143,7 +144,8 @@
     sel.value = sz.linie || "";
     sel.disabled = !linien || sz.modus !== "oev";
     var lh = $("sim-linie-hinweis");
-    if (!linien) lh.textContent = "Buslinien: Berechnung folgt.";
+    if (linieFehler) lh.textContent = linieFehler;
+    else if (!linien) lh.textContent = "Buslinien: Berechnung folgt.";
     else if (sz.modus !== "oev") lh.textContent = "Eine Buslinie wirkt nur bei Bus und Bahn.";
     else lh.textContent = "Je Linie ist ein eigener Fahrplan ohne diese Linie gerechnet" +
       (meta.abfahrt_text ? ", mit Abfahrt " + meta.abfahrt_text + "." : ".");
@@ -256,11 +258,12 @@
   // Zellen, die vorher erreichbar waren und nachher nicht (weg), und umgekehrt (neu).
   function vergleich(b) {
     var z = daten.zellen.zellen;
-    var x = { weg: { ew: 0, ab65: 0, ot: {} }, neu: { ew: 0, ab65: 0, ot: {} } };
+    var x = { weg: { ew: 0, ab65: 0, ot: {} }, neu: { ew: 0, ab65: 0, ot: {} }, unklar: { ew: 0, ab65: 0, ot: {} } };
     for (var i = 0; i < z.length; i++) {
       var v = b.vorher.erreicht[i], n = b.nachher.erreicht[i];
       if (v === n) continue;
-      var t = v ? x.weg : x.neu;
+      // Nicht sicher (Grenze der Top-Liste): zählt nicht als „nicht mehr erreichbar“
+      var t = v ? (b.nachher.unklar[i] ? x.unklar : x.weg) : x.neu;
       t.ew += typeof z[i][2] === "number" ? z[i][2] : 0;
       t.ab65 += typeof z[i][3] === "number" ? z[i][3] : 0;
       t.ot[z[i][4]] = true;
@@ -288,7 +291,8 @@
     dl.appendChild(el("dt", null, "vorher"));
     dl.appendChild(el("dd", null, menschen(b.vorher.ew)));
     dl.appendChild(el("dt", null, "nachher"));
-    dl.appendChild(el("dd", null, menschen(b.nachher.ew)));
+    dl.appendChild(el("dd", null, menschen(b.nachher.ew) +
+      (b.nachher.unklarEw > 0 ? ", dazu " + menschen(b.nachher.unklarEw) + ", bei denen es nicht sicher ist" : "")));
     box.appendChild(dl);
     box.appendChild(el("p", { class: "klein" }, "Gezählt sind Menschen in der Gemeinde, die " + art.akk + " " + wie + " erreichen können."));
 
@@ -300,7 +304,7 @@
       (meta.abfahrt_text || "zur gerechneten Zeit") + " nicht. Zu anderen Tageszeiten kann die Linie wichtig sein; das rechnet der Simulator nicht." : "";
     if (leer) {
       box.appendChild(el("p", { class: "sim-satz" }, "Noch ist nichts weggenommen oder dazugekommen. Wählen Sie oben, was wegfallen oder dazukommen soll."));
-    } else if (!x.weg.ew && !x.neu.ew) {
+    } else if (!x.weg.ew && !x.neu.ew && !x.unklar.ew) {
       if (linieOhne && !sz.weg.length && !sz.neu.length) {
         box.appendChild(el("p", { class: "sim-satz" }, linieSatz));
         linieSatz = "";
@@ -311,6 +315,12 @@
     if (x.weg.ew > 0) {
       box.appendChild(el("p", { class: "sim-satz" }, gross(menschen(x.weg.ew)) + " können " + art.akk + " nicht mehr " + wie + " erreichen" + ab65Teil(x.weg.ab65) + "."));
       box.appendChild(el("p", { class: "klein" }, "Sie wohnen in: " + ortsteilListe(x.weg.ot) + "."));
+    }
+    if (x.unklar.ew > 0) {
+      box.appendChild(el("p", { class: "sim-satz" }, "Für " + menschen(x.unklar.ew) + " lässt sich das nicht sicher sagen: " +
+        "Die Rechnung kennt je Ort nur die nächsten " + b.nachher.k + " " + art.mehr + ", und die sind alle weggenommen."));
+      box.appendChild(el("p", { class: "klein" }, "Sie wohnen in: " + ortsteilListe(x.unklar.ot) +
+        ". Auf der Karte sind diese Zellen grau und gekreuzt."));
     }
     if (x.neu.ew > 0) {
       box.appendChild(el("p", { class: "sim-satz" }, gross(menschen(x.neu.ew)) + " können " + art.akk + " neu " + wie + " erreichen" + ab65Teil(x.neu.ab65) + "."));
@@ -343,27 +353,35 @@
   }
 
   function artenZeigen() {
+    var unklar = false;
     var zeilen = R.KATEGORIEN.map(function (k) {
       var s = { modus: sz.modus, kat: k, schwelle: sz.schwelle, weg: sz.weg, neu: sz.neu, linie: sz.linie };
       var b = R.bilanz(daten, s);
       var gew = k === sz.kat;
-      return { klasse: gew ? "sim-gewaehlt" : "", werte: [ARTEN[k].name + (gew ? " (gewählt)" : ""), zelle(b.vorher.ew), zelle(b.nachher.ew)] };
+      if (b.nachher.unklarEw > 0) unklar = true;
+      return { klasse: gew ? "sim-gewaehlt" : "", werte: [ARTEN[k].name + (gew ? " (gewählt)" : ""), zelle(b.vorher.ew), zelle(b.nachher.ew), zelle(b.nachher.unklarEw)] };
     });
-    tabelle($("sim-arten"), ["Art, in " + sz.schwelle + " Min. " + VM[sz.modus], "vorher, rund", "nachher, rund"], zeilen);
+    var kopf = ["Art, in " + sz.schwelle + " Min. " + VM[sz.modus], "vorher, rund", "nachher, rund"];
+    if (unklar) kopf.push("nicht sicher, rund");
+    else zeilen.forEach(function (z) { z.werte.pop(); });
+    tabelle($("sim-arten"), kopf, zeilen);
   }
 
   function ortsteileZeigen(b) {
     var zeilen = daten.zellen.ortsteile.map(function (o, i) {
       var v = b.vorher.jeOrtsteil[i], n = b.nachher.jeOrtsteil[i];
-      return { werte: [o.name, zelle(v.ew), zelle(n.ew), zelle(n.ab65)] };
+      return { werte: [o.name, zelle(v.ew), zelle(n.ew), zelle(n.ab65), zelle(n.unklarEw)] };
     });
-    zeilen.push({ klasse: "sim-summe", werte: ["Gemeinde", zelle(b.vorher.ew), zelle(b.nachher.ew), zelle(b.nachher.ab65)] });
-    tabelle($("sim-ortsteile"), ["Ortsteil", "vorher, rund", "nachher, rund", "nachher ab 65, mindestens rund"], zeilen);
+    zeilen.push({ klasse: "sim-summe", werte: ["Gemeinde", zelle(b.vorher.ew), zelle(b.nachher.ew), zelle(b.nachher.ab65), zelle(b.nachher.unklarEw)] });
+    var kopf = ["Ortsteil", "vorher, rund", "nachher, rund", "nachher ab 65, mindestens rund"];
+    if (b.nachher.unklarEw > 0) kopf.push("nicht sicher, rund");
+    else zeilen.forEach(function (z) { z.werte.pop(); });
+    tabelle($("sim-ortsteile"), kopf, zeilen);
   }
 
   // ---------- Karte ----------
 
-  var KLASSEN = ["sim-z-ja", "sim-z-weg", "sim-z-neu", "sim-z-nein"];
+  var KLASSEN = ["sim-z-ja", "sim-z-weg", "sim-z-neu", "sim-z-nein", "sim-z-unklar"];
 
   function karteBauen() {
     var div = $("sim-karte");
@@ -395,7 +413,7 @@
     if (!karte) return;
     zellLayer.forEach(function (r, i) {
       var v = b.vorher.erreicht[i], n = b.nachher.erreicht[i];
-      var k = v && n ? "sim-z-ja" : v ? "sim-z-weg" : n ? "sim-z-neu" : "sim-z-nein";
+      var k = v && n ? "sim-z-ja" : v ? (b.nachher.unklar[i] ? "sim-z-unklar" : "sim-z-weg") : n ? "sim-z-neu" : "sim-z-nein";
       var p = r.getElement();
       if (!p) return;
       KLASSEN.forEach(function (c) { p.classList.remove(c); });
@@ -431,6 +449,8 @@
       '<rect width="6" height="6" fill="#1a2230"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="2"/></pattern>' +
       '<pattern id="sim-punkte" width="6" height="6" patternUnits="userSpaceOnUse">' +
       '<rect width="6" height="6" fill="#2f8a2a"/><circle cx="3" cy="3" r="1.4" fill="#ffffff"/></pattern>' +
+      '<pattern id="sim-kreuz" width="6" height="6" patternUnits="userSpaceOnUse">' +
+      '<rect width="6" height="6" fill="#c9ced6"/><path d="M0 0L6 6M6 0L0 6" stroke="#5a6575" stroke-width="1"/></pattern>' +
       "</defs></svg>";
     ul.insertAdjacentHTML("beforebegin", defs);
     [
@@ -438,6 +458,7 @@
       ["sim-z-weg", "nicht mehr erreichbar (dunkel, schraffiert)"],
       ["sim-z-neu", "neu erreichbar (grün, gepunktet)"],
       ["sim-z-nein", "schon vorher nicht erreichbar (nur Rand, gestrichelt)"],
+      ["sim-z-unklar", "nicht sicher, siehe Ergebnis (grau, gekreuzt)"],
     ].forEach(function (x) {
       var li = el("li");
       var svg = document.createElementNS(ns, "svg");
@@ -512,13 +533,13 @@
     });
     $("sim-linie").addEventListener("change", function () {
       var id = this.value;
+      linieFehler = "";
       if (!id) { sz.linie = null; aendern(false); return; }
       var sel = this;
       ladeLinie(id).then(function (ok) {
-        if (ok) sz.linie = id;
-        else {
+        if (ok) { sz.linie = id; linieFehler = ""; } else {
           sel.value = "";
-          $("sim-linie-hinweis").textContent = "Die Zeiten für diese Linie ließen sich nicht laden.";
+          linieFehler = "Die Zeiten für Linie " + linienName(id) + " ließen sich nicht laden.";
         }
         aendern(false);
       });
@@ -561,8 +582,13 @@
     });
   }
 
+  // Ohne Daten wirkt keine Bedienung: Formular, Tabellen und Karte ausblenden, kurz sagen, warum.
   function fehler() {
-    $("sim-ergebnis").textContent = "Die Daten ließen sich nicht laden. Bitte die Seite neu laden.";
+    ["sim-form", "sim-auswahl-bereich", "sim-arten-titel", "sim-arten-bereich", "sim-karte-bereich", "sim-ortsteile-bereich"].forEach(function (id) {
+      var x = $(id);
+      if (x) x.hidden = true;
+    });
+    $("sim-ergebnis").textContent = "Die Daten fehlen gerade. Wir sind dran.";
   }
 
   function start() {
@@ -570,7 +596,8 @@
     try { meta = JSON.parse($("sim-meta").textContent) || {}; } catch (e) { meta = {}; }
     Promise.all([ladeJson("zellen.json"), ladeJson("einrichtungen.json"), ladeJson("zeiten.json")])
       .then(function (j) {
-        daten = { zellen: j[0], einrichtungen: j[1].einrichtungen, zeiten: j[2].modi || {}, ohneLinie: {} };
+        daten = { zellen: j[0], einrichtungen: j[1].einrichtungen, zeiten: j[2].modi || {}, ohneLinie: {},
+          k: j[2].k || meta.k };
         modiDa = R.MODI.filter(function (m) { return daten.zeiten[m]; });
         daten.zellen.ortsteile.forEach(function (o, i) { ortsteilName[o.name] = i; });
         Array.prototype.forEach.call(document.querySelectorAll('input[name="sim-modus"]'), function (r) {
@@ -596,7 +623,10 @@
         verbinden();
         aendern(true);
       })
-      .catch(fehler);
+      .catch(function (err) {
+        if (window.console) console.error(err);  // Fehler sichtbar lassen, nicht verschlucken
+        fehler();
+      });
   }
 
   start();

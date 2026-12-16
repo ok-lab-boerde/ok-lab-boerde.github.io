@@ -187,3 +187,52 @@ test("link mit unbekannter id: verworfen gezählt, Rest gilt", () => {
   const r3 = R.ausLink("#w=%E0%A4%A", daten());
   assert.equal(r3.verworfen, 1);
 });
+
+// ---- Grenze der Top-Liste („unklar“) ----
+// In den Testdaten hat oev je Zelle höchstens 2 Paare; mit k = 2 ist die Liste von Zelle 0 und 1 voll.
+
+test("volle Liste, alle weg, letzte Zeit in der Schwelle: unklar, nicht verloren", () => {
+  const d = Object.assign(daten(), { k: 2 });
+  // Zelle 0: [node/1 10, way/2 20], beide weg, 20 <= 30 -> unklar
+  const b = R.bilanz(d, szen({ modus: "oev", schwelle: 30, weg: ["node/1", "way/2"] }));
+  assert.equal(b.vorher.erreicht[0], 1);
+  assert.equal(b.nachher.erreicht[0], 0);
+  assert.equal(b.nachher.unklar[0], 1);
+  assert.equal(b.nachher.unklarEw, 100);
+  assert.equal(b.nachher.unklarAb65, 20);
+  assert.equal(b.nachher.jeOrtsteil[0].unklarEw, 100);
+  assert.equal(b.vorher.unklarEw, 0);
+});
+
+test("volle Liste, alle weg, letzte Zeit über der Schwelle: verloren", () => {
+  const d = Object.assign(daten(), { k: 2 });
+  // Zelle 0 bei Schwelle 15: letzte Zeit 20 > 15 -> keine weitere in der Zeit möglich
+  const b = R.bilanz(d, szen({ modus: "oev", schwelle: 15, weg: ["node/1", "way/2"] }));
+  assert.equal(b.vorher.erreicht[0], 1);
+  assert.equal(b.nachher.erreicht[0], 0);
+  assert.equal(b.nachher.unklar[0], 0);
+  assert.equal(b.nachher.unklarEw, 0);
+});
+
+test("kurze Liste, alle weg: verloren (es gibt keine weitere)", () => {
+  const d = Object.assign(daten(), { k: 5 });
+  // Liste hat 2 von 5 Plätzen: alle Einrichtungen in 90 Min. sind bekannt
+  const b = R.bilanz(d, szen({ modus: "oev", schwelle: 30, weg: ["node/1", "way/2"] }));
+  assert.equal(b.nachher.erreicht[0], 0);
+  assert.equal(b.nachher.unklar[0], 0);
+  assert.equal(b.nachher.unklarEw, 0);
+});
+
+test("unklare Zelle, aber neue Einrichtung in der Ortsmitte erreichbar: erreicht", () => {
+  const d = Object.assign(daten(), { k: 2 });
+  // Zelle 0 erreicht Ortsmitte 0 mit oev in 5 Min.
+  const b = R.bilanz(d, szen({ modus: "oev", schwelle: 30, weg: ["node/1", "way/2"], neu: [{ kat: "hausarzt", ot: 0 }] }));
+  assert.equal(b.nachher.erreicht[0], 1);
+  assert.equal(b.nachher.unklar[0], 0);
+});
+
+test("ohne k in den Daten: k ist die längste Liste des Satzes", () => {
+  const b = R.bilanz(daten(), szen({ modus: "oev", schwelle: 30, weg: ["node/1", "way/2"] }));
+  assert.equal(b.nachher.k, 2);
+  assert.equal(b.nachher.unklar[0], 1);
+});
