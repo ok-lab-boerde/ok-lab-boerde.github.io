@@ -96,5 +96,63 @@ class GtfsLinienTest(unittest.TestCase):
                 self.assertEqual(vorher.read(name), nachher.read(name), name)
 
 
+class AusschnittTest(unittest.TestCase):
+    DATEN = {
+        "agency.txt": "agency_id,agency_name\nx,Test\ny,Fern\n",
+        "stops.txt": ("stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\n"
+                      "P,Bahnhof,52.20,11.50,1,\n"
+                      "s1,Drin,52.20,11.50,0,P\n"
+                      "s2,Draussen,53.50,12.50,0,\n"
+                      "s3,Drin2,52.21,11.51,0,\n"
+                      "s4,Fern,54.00,13.00,0,\n"),
+        "routes.txt": "route_id,agency_id,route_short_name,route_type\nA,x,100,3\nB,y,200,3\n",
+        "trips.txt": "route_id,service_id,trip_id\nA,d,tA1\nB,e,tB1\n",
+        "stop_times.txt": ("trip_id,stop_id,stop_sequence,arrival_time,departure_time\n"
+                           "tA1,s1,1,08:00:00,08:00:00\ntA1,s2,2,09:00:00,09:00:00\n"
+                           "tB1,s4,1,08:00:00,08:00:00\n"),
+        "calendar.txt": "service_id,monday\nd,1\ne,1\n",
+        "calendar_dates.txt": "service_id,date,exception_type\nd,20270112,2\ne,20270112,2\n",
+        "frequencies.txt": "trip_id,start_time,end_time,headway_secs\ntA1,05:00:00,20:00:00,60\ntB1,05:00:00,20:00:00,60\n",
+        "transfers.txt": ("from_stop_id,to_stop_id,transfer_type\n"
+                          "s1,s2,2\ns1,s3,2\ns2,s4,2\n"),
+        "shapes.txt": "shape_id,shape_pt_lat\n1,52.2\n",
+        "pathways.txt": "pathway_id\n1\n",
+        "levels.txt": "level_id\n1\n",
+        "feed_info.txt": "feed_publisher_name\nDELFI\n",
+    }
+
+    def test_ausschnitt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ein, aus = Path(tmp) / "ein.zip", Path(tmp) / "aus.zip"
+            with zipfile.ZipFile(ein, "w") as z:
+                for n, t in self.DATEN.items():
+                    z.writestr(n, t)
+            ergebnis = gtfs_linien.gtfs_ausschnitt(ein, BBOX, aus)
+            with zipfile.ZipFile(aus) as z:
+                self.assertEqual(sorted(z.namelist()), sorted(
+                    ["agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt",
+                     "calendar.txt", "calendar_dates.txt", "frequencies.txt", "transfers.txt", "feed_info.txt"]))
+                lies = lambda n: z.read(n).decode()
+                # Fahrt tA1 bleibt ganz (auch die Haltestelle s2 außerhalb der Box), tB1 entfällt
+                self.assertIn("tA1,s2,2", lies("stop_times.txt"))
+                self.assertNotIn("tB1", lies("stop_times.txt"))
+                self.assertNotIn("tB1", lies("trips.txt"))
+                self.assertNotIn("tB1", lies("frequencies.txt"))
+                self.assertIn("\nA,x,", lies("routes.txt"))
+                self.assertNotIn("\nB,", lies("routes.txt"))
+                self.assertNotIn("Fern", lies("agency.txt"))
+                # Haltestellen: s1, s2, Eltern P; nicht s3 (unbenutzt) und s4
+                stops = lies("stops.txt")
+                for sid in ("\nP,", "\ns1,", "\ns2,"):
+                    self.assertIn(sid, stops)
+                self.assertNotIn("\ns4,", stops)
+                self.assertNotIn("\ns3,", stops)
+                # Umstiege nur zwischen behaltenen Haltestellen
+                self.assertEqual(lies("transfers.txt"), "from_stop_id,to_stop_id,transfer_type\ns1,s2,2\n")
+                self.assertEqual(lies("calendar.txt"), "service_id,monday\nd,1\n")
+                self.assertEqual(lies("feed_info.txt"), self.DATEN["feed_info.txt"])
+            self.assertEqual(ergebnis, {"trips": 1, "stops": 3, "routes": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

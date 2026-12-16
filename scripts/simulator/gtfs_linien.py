@@ -125,6 +125,165 @@ def gtfs_ohne_linie(gtfs_in: Path, route_id: str, gtfs_out: Path) -> None:
                         ziel.write(roh)
 
 
+def _kopf(z: zipfile.ZipFile, name: str):
+    """Rohkopfzeile und Spaltenindizes (Name -> Position) einer GTFS-Datei."""
+    with z.open(name) as f:
+        roh = f.readline()
+    kopf = next(csv.reader([roh.decode("utf-8-sig").rstrip("\r\n")]))
+    return roh, {n.strip(): i for i, n in enumerate(kopf)}
+
+
+def _roh_zeilen(z: zipfile.ZipFile, name: str):
+    """Alle Datenzeilen als bytes (ohne Kopf), gepuffert gelesen."""
+    with z.open(name) as f:
+        r = io.BufferedReader(f, 1 << 22)
+        r.readline()
+        yield from r
+
+
+def _felder(roh: bytes) -> list[str]:
+    return next(csv.reader([roh.decode("utf-8").rstrip("\r\n")]))
+
+
+def _wert(b: bytes) -> bytes:
+    return b.strip().strip(b'"')
+
+
+def gtfs_ausschnitt(gtfs_in: Path, bbox, gtfs_out: Path) -> dict:
+    """Regionaler GTFS-Auszug: alle Fahrten mit mindestens einer Haltestelle in bbox, vollständig.
+
+    bbox = (lon_min, lat_min, lon_max, lat_max). Behalten werden die Fahrten ganz (alle stop_times),
+    dazu nur, was diese Fahrten brauchen: stops (samt Eltern-Haltestellen), routes, agency, calendar,
+    calendar_dates, frequencies und transfers (beide Haltestellen behalten). shapes, pathways und levels
+    entfallen, feed_info bleibt unverändert. Gelesen wird zeilenweise; stop_times (mehrere GB) zweimal.
+    Rückgabe: Anzahl behaltener trips, stops, routes.
+    """
+    lon0, lat0, lon1, lat1 = bbox
+    with zipfile.ZipFile(gtfs_in) as z:
+        # 1. Alle Haltestellen laden (Rohzeile, Eltern), die in der Box merken
+        kopf_stops, sp = _kopf(z, "stops.txt")
+        stops: dict[bytes, tuple[bytes, bytes]] = {}  # id -> (Rohzeile, Eltern-id oder b"")
+        drin: set[bytes] = set()
+        for roh in _roh_zeilen(z, "stops.txt"):
+            if not roh.strip():
+                continue
+            f = _felder(roh)
+            sid = f[sp["stop_id"]].encode()
+            eltern = f[sp["parent_station"]].encode() if "parent_station" in sp and len(f) > sp["parent_station"] else b""
+            stops[sid] = (roh, eltern)
+            try:
+                lat, lon = float(f[sp["stop_lat"]]), float(f[sp["stop_lon"]])
+            except (ValueError, IndexError):
+                continue
+            if lon0 <= lon <= lon1 and lat0 <= lat <= lat1:
+                drin.add(sid)
+
+        # 2. stop_times Durchlauf 1: Fahrten mit mindestens einer Haltestelle in der Box
+        kopf_st, st = _kopf(z, "stop_times.txt")
+        ti, si = st["trip_id"], st["stop_id"]
+        n = max(ti, si) + 1
+        fahrten: set[bytes] = set()
+        for roh in _roh_zeilen(z, "stop_times.txt"):
+            teile = roh.split(b",", n)
+            if _wert(teile[si]) in drin:
+                fahrten.add(_wert(teile[ti]))
+
+        # 3. trips: behaltene Fahrten, deren Linien und Dienste
+        kopf_tr, tr = _kopf(z, "trips.txt")
+        routen: set[bytes] = set()
+        dienste: set[bytes] = set()
+        trips_zeilen = []
+        for roh in _roh_zeilen(z, "trips.txt"):
+            if not roh.strip():
+                continue
+            f = _felder(roh)
+            if f[tr["trip_id"]].encode() in fahrten:
+                trips_zeilen.append(roh)
+                routen.add(f[tr["route_id"]].encode())
+                dienste.add(f[tr["service_id"]].encode())
+        fahrten_vorhanden = {_felder(r)[tr["trip_id"]].encode() for r in trips_zeilen}
+
+        with zipfile.ZipFile(gtfs_out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as aus:
+            def schreibe(name: str, kopf: bytes, zeilen):
+                with aus.open(name, "w", force_zip64=True) as ziel:
+                    ziel.write(kopf)
+                    for r in zeilen:
+                        ziel.write(r)
+
+            schreibe("trips.txt", kopf_tr, trips_zeilen)
+
+            # 4. stop_times Durchlauf 2: Zeilen der behaltenen Fahrten schreiben, genutzte Haltestellen sammeln
+            genutzt: set[bytes] = set()
+            with aus.open("stop_times.txt", "w", force_zip64=True) as ziel:
+                ziel.write(kopf_st)
+                for roh in _roh_zeilen(z, "stop_times.txt"):
+                    teile = roh.split(b",", n)
+                    if _wert(teile[ti]) in fahrten_vorhanden:
+                        ziel.write(roh)
+                        genutzt.add(_wert(teile[si]))
+
+            # Eltern-Haltestellen dazu
+            for sid in list(genutzt):
+                while sid in stops and stops[sid][1] and stops[sid][1] not in genutzt:
+                    sid = stops[sid][1]
+                    genutzt.add(sid)
+            schreibe("stops.txt", kopf_stops, (stops[s][0] for s in stops if s in genutzt))
+
+            # 5. routes, agency
+            kopf_ro, ro = _kopf(z, "routes.txt")
+            agenturen: set[bytes] = set()
+            zeilen = []
+            for roh in _roh_zeilen(z, "routes.txt"):
+                if not roh.strip():
+                    continue
+                f = _felder(roh)
+                if f[ro["route_id"]].encode() in routen:
+                    zeilen.append(roh)
+                    if "agency_id" in ro:
+                        agenturen.add(f[ro["agency_id"]].encode())
+            schreibe("routes.txt", kopf_ro, zeilen)
+
+            if "agency.txt" in z.namelist():
+                kopf_ag, ag = _kopf(z, "agency.txt")
+                zeilen = [roh for roh in _roh_zeilen(z, "agency.txt") if roh.strip() and
+                          ("agency_id" not in ag or _felder(roh)[ag["agency_id"]].encode() in agenturen
+                           or not agenturen)]
+                schreibe("agency.txt", kopf_ag, zeilen)
+
+            # 6. calendar, calendar_dates, frequencies
+            for name in ("calendar.txt", "calendar_dates.txt"):
+                if name in z.namelist():
+                    kopf, sp2 = _kopf(z, name)
+                    schreibe(name, kopf, (roh for roh in _roh_zeilen(z, name) if roh.strip()
+                                          and _felder(roh)[sp2["service_id"]].encode() in dienste))
+            if "frequencies.txt" in z.namelist():
+                kopf, sp2 = _kopf(z, "frequencies.txt")
+                schreibe("frequencies.txt", kopf, (roh for roh in _roh_zeilen(z, "frequencies.txt") if roh.strip()
+                                                   and _felder(roh)[sp2["trip_id"]].encode() in fahrten_vorhanden))
+
+            # 7. transfers: beide Haltestellen behalten; Linien-/Fahrtbezüge müssen ebenfalls behalten sein
+            if "transfers.txt" in z.namelist():
+                kopf, sp2 = _kopf(z, "transfers.txt")
+
+                def transfer_ok(roh: bytes) -> bool:
+                    f = _felder(roh)
+                    if f[sp2["from_stop_id"]].encode() not in genutzt or f[sp2["to_stop_id"]].encode() not in genutzt:
+                        return False
+                    for spalte, menge in (("from_route_id", routen), ("to_route_id", routen),
+                                          ("from_trip_id", fahrten_vorhanden), ("to_trip_id", fahrten_vorhanden)):
+                        if spalte in sp2 and len(f) > sp2[spalte] and f[sp2[spalte]] and f[sp2[spalte]].encode() not in menge:
+                            return False
+                    return True
+                schreibe("transfers.txt", kopf, (roh for roh in _roh_zeilen(z, "transfers.txt")
+                                                 if roh.strip() and transfer_ok(roh)))
+
+            # 8. feed_info unverändert; shapes, pathways, levels und Unbekanntes entfallen
+            if "feed_info.txt" in z.namelist():
+                with z.open("feed_info.txt") as q, aus.open("feed_info.txt", "w") as ziel:
+                    ziel.write(q.read())
+    return {"trips": len(trips_zeilen), "stops": len(genutzt), "routes": len(routen)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="befehl", required=True)
@@ -133,6 +292,10 @@ def main() -> int:
     a.add_argument("--bbox", type=float, nargs=4, metavar=("LON0", "LAT0", "LON1", "LAT1"),
                    help="Vorfilter; ohne Angabe die Box der Gemeindegrenze")
     a.add_argument("--out", type=Path)
+    c = sub.add_parser("ausschnitt", help="regionalen GTFS-Auszug schreiben (Gemeinde-Box plus Rand)")
+    c.add_argument("gtfs", type=Path)
+    c.add_argument("out", type=Path)
+    c.add_argument("--rand-km", type=float, default=40)
     b = sub.add_parser("ohne", help="GTFS ohne eine Linie schreiben")
     b.add_argument("gtfs", type=Path)
     b.add_argument("route_id")
@@ -147,6 +310,16 @@ def main() -> int:
             args.out.write_text(text, encoding="utf-8")
         else:
             print(text)
+    elif args.befehl == "ausschnitt":
+        import math
+        import zensus
+        b = geo.bbox(zensus.gemeinde_laden())
+        dlat = args.rand_km / 111.2
+        dlon = args.rand_km / (111.2 * math.cos(math.radians((b[1] + b[3]) / 2)))
+        box = (b[0] - dlon, b[1] - dlat, b[2] + dlon, b[3] + dlat)
+        print("bbox", box, flush=True)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        print(gtfs_ausschnitt(args.gtfs, box, args.out))
     else:
         gtfs_ohne_linie(args.gtfs, args.route_id, args.out)
     return 0
