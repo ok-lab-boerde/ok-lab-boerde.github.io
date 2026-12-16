@@ -45,8 +45,8 @@ QUELLEN = [
         # bzw. „… 2025“ (Altersklassen).
         "lizenz": "© Statistische Ämter des Bundes und der Länder, Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
         "stand": "Stichtag 15.05.2022; Bevölkerungszahl Version 2 vom 30.09.2024, Altersklassen Version 2 vom 08.07.2025; geprüft 2026-12-16",
-        # Download der Altersklassen (laut Auftrag); die XLSX nennt keine URL. Die Adresse der Bevölkerungszahl
-        # ist nicht bestätigt, die Datei lag schon im Zwischenspeicher.
+        # Downloads; die XLSX nennt keine URL. Beide Adressen vom Controller mit HTTP 200 bestätigt.
+        "download_einwohner": "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip",
         "download_alter": "https://www.destatis.de/static/DE/zensus/gitterdaten/Alter_in_5_Altersklassen.zip",
     },
     {

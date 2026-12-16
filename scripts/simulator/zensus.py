@@ -49,7 +49,10 @@ def lies_gitter(pfad: Path, wertspalte: str, bbox: tuple[float, float, float, fl
     zf = None
     if pfad.suffix.lower() == ".zip":
         zf = zipfile.ZipFile(pfad)
-        name = next(n for n in zf.namelist() if n.endswith("100m-Gitter.csv"))
+        name = next((n for n in zf.namelist() if n.endswith("100m-Gitter.csv")), None)
+        if name is None:
+            zf.close()
+            raise ValueError(f"{pfad.name}: keine Datei *100m-Gitter.csv im ZIP")
         roh = zf.open(name)
     else:
         roh = open(pfad, "rb")
@@ -66,7 +69,7 @@ def lies_gitter(pfad: Path, wertspalte: str, bbox: tuple[float, float, float, fl
                 if bbox and not (bbox[0] <= x <= bbox[2] and bbox[1] <= y <= bbox[3]):
                     continue
                 wert = teile[iw]
-                if wert.isdigit():
+                if wert.isascii() and wert.isdigit():
                     gitter[(x, y)] = int(wert)
                 elif wert == NULL_ZEICHEN:
                     gitter[(x, y)] = 0
@@ -91,6 +94,7 @@ def zellen_fuer_gemeinde(ew: dict, ab65: dict, gemeinde_polys: list, ortsteile: 
     Zelle ohne Einwohnerzahl (None) fällt raus. Zelle mit Einwohnern aber ohne Ab-65-Wert (None oder
     Zeile fehlt) bleibt, mit ab65 = None. Zelle ohne Einwohner (0) fällt still raus.
     zaehler (wird ergänzt): "ew" und "ab65" = Zellen mit gesperrtem bzw. fehlendem Wert,
+    "ab65_begrenzt" = Zellen, in denen ab65 größer als ew war und auf ew gesetzt wurde,
     "ohne_ortsteil" = Zellen, die in keinem Ortsteil-Polygon liegen (nächste Ortsmitte).
     """
     if zaehler is None:
@@ -113,6 +117,10 @@ def zellen_fuer_gemeinde(ew: dict, ab65: dict, gemeinde_polys: list, ortsteile: 
         alt = ab65.get(schluessel)
         if alt is None:
             zaehler["ab65"] = zaehler.get("ab65", 0) + 1
+        elif alt > wert:
+            # Der Zensus verändert kleine Werte zufällig (Cell-Key-Methode): ab65 darf nicht über ew liegen.
+            alt = wert
+            zaehler["ab65_begrenzt"] = zaehler.get("ab65_begrenzt", 0) + 1
         treffer = [i for i, (o, (bb, _)) in enumerate(zip(ortsteile, infos))
                    if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and geo.punkt_in_multipolygon(lon, lat, o["polys"])]
         if treffer:
@@ -179,19 +187,20 @@ def main() -> None:
     box = bbox_3035(gebiet)
     ew = lies_gitter(CACHE / region.ZENSUS_DATEIEN["einwohner"], "Einwohner", box)
     ab65 = lies_gitter(CACHE / region.ZENSUS_DATEIEN["ab65"], "a65undaelter", box)
-    zaehler = {"ew": 0, "ab65": 0, "ohne_ortsteil": 0}
+    zaehler = {"ew": 0, "ab65": 0, "ab65_begrenzt": 0, "ohne_ortsteil": 0}
     zellen = zellen_fuer_gemeinde(ew, ab65, gebiet, ortsteile, zaehler)
     daten = {
         "stand": STAND,
         "ortsteile": [{"name": o["name"], "lon": round(o["lon"], 5), "lat": round(o["lat"], 5)} for o in ortsteile],
         "zellen": [[z["lon"], z["lat"], z["ew"], z["ab65"], z["ot"]] for z in zellen],
         "gesperrt": {"ew": zaehler["ew"], "ab65": zaehler["ab65"]},
+        "ab65_begrenzt": zaehler["ab65_begrenzt"],
     }
     AUSGABE.parent.mkdir(parents=True, exist_ok=True)
     AUSGABE.write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     ab = [z["ab65"] for z in zellen if z["ab65"] is not None]
     print(f"Zellen: {len(zellen)}  Einwohner: {sum(z['ew'] for z in zellen)}  ab 65: {sum(ab)}")
-    print(f"gesperrt: ew {zaehler['ew']}, ab65 {zaehler['ab65']}; ohne Ortsteil-Polygon: {zaehler['ohne_ortsteil']}")
+    print(f"gesperrt: ew {zaehler['ew']}, ab65 {zaehler['ab65']}; ab65 auf ew begrenzt: {zaehler['ab65_begrenzt']}; ohne Ortsteil-Polygon: {zaehler['ohne_ortsteil']}")
     for i, o in enumerate(ortsteile):
         n = sum(1 for z in zellen if z["ot"] == i)
         print(f"  {i} {o['name']} (OSM {o['osm']}, Mitte aus {'Ortspunkt' if o['ortspunkt'] else 'Polygon'}): {n} Zellen")

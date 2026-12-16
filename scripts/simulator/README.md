@@ -30,12 +30,18 @@ Genutzt werden `/api/v1/one-to-many` (zu Fuß, Rad, Auto) und `/api/experimental
 
 - Zensus: Lizenz (dl-de/by-2-0), Quellenvermerk, Spalten und EPSG:3035 sind aus den Datensatzbeschreibungen bestätigt.
   „–“ in den Werte-Spalten heißt dort „genau Null oder auf Null geändert“ und wird als 0 gelesen. Gesperrte Werte
-  kommen in den Dateien nicht vor (andere Nicht-Zahlen würden als gesperrt gelesen). Offen: die Download-Adresse der
-  Bevölkerungszahl-Datei, und die amtliche Einwohnerzahl der Gemeinde (Zensus 2022) ist noch nicht aus einer Primärquelle belegt.
+  kommen in den Dateien nicht vor (andere Nicht-Zahlen würden als gesperrt gelesen). Die Download-Adressen beider ZIPs
+  stehen in `region.py`. Offen: die amtliche Einwohnerzahl der Gemeinde (Zensus 2022) ist noch nicht aus einer Primärquelle belegt.
 - DELFI-GTFS: Anmeldung auf opendata-oepnv.de nötig; Download-URL, Dateiname und Version von CC BY sind offen.
 - Geofabrik-Auszug: nur von Hand laden (siehe oben).
 - MOTIS: Startbefehle und Serverwerte (z. B. Höchstzahl der Ziele) sind noch nicht geprüft.
 - Ferientermine Sachsen-Anhalt: nur aus Ferienportalen, amtliche Seite war nicht abrufbar.
+
+## So wird gerechnet (Zensus-Zellen)
+
+Der Zensus verändert kleine Werte zufällig (Cell-Key-Methode). Deshalb kann in einzelnen Zellen die Zahl ab 65 größer
+sein als die Einwohnerzahl. Sie wird dann auf die Einwohnerzahl begrenzt; die Zahl dieser Zellen steht in
+`zellen.json` als `ab65_begrenzt`.
 
 ## Reihenfolge der Skripte
 

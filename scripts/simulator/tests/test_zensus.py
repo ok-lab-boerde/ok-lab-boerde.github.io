@@ -1,4 +1,5 @@
 """Tests für die Zensus-Zellen: Projektion EPSG:3035, Gitterdateien, Zellen der Gemeinde."""
+import shutil
 import sys
 import tempfile
 import unittest
@@ -41,7 +42,7 @@ class ProjektionTest(unittest.TestCase):
 class GitterTest(unittest.TestCase):
     def schreibe(self, inhalt, spalten="GITTER_ID_100m;x_mp_100m;y_mp_100m;Einwohner"):
         ordner = Path(tempfile.mkdtemp())
-        self.addCleanup(lambda: [p.unlink() for p in ordner.iterdir()] and ordner.rmdir())
+        self.addCleanup(shutil.rmtree, ordner, ignore_errors=True)
         pfad = ordner / "test_100m-Gitter.csv"
         pfad.write_text(spalten + "\r\n" + inhalt, encoding="utf-8", newline="")
         return pfad
@@ -56,6 +57,18 @@ class GitterTest(unittest.TestCase):
     def test_null_zeichen_ist_null(self):
         pfad = self.schreibe(f"A;4000050;3000050;{NULL}\r\n")
         self.assertEqual(zensus.lies_gitter(pfad, "Einwohner")[(4000050, 3000050)], 0)
+
+    def test_zip_ohne_gitterdatei_gibt_klare_meldung(self):
+        zip_pfad = Path(tempfile.mkdtemp()) / "leer.zip"
+        self.addCleanup(shutil.rmtree, zip_pfad.parent, ignore_errors=True)
+        with zipfile.ZipFile(zip_pfad, "w") as z:
+            z.writestr("nur_1km-Gitter.csv", "x")
+        with self.assertRaisesRegex(ValueError, "100m-Gitter.csv"):
+            zensus.lies_gitter(zip_pfad, "Einwohner")
+
+    def test_nicht_ascii_ziffern_sind_gesperrt(self):
+        pfad = self.schreibe("A;4000050;3000050;\u0663\r\n")  # arabisch-indische Ziffer 3
+        self.assertIsNone(zensus.lies_gitter(pfad, "Einwohner")[(4000050, 3000050)])
 
     def test_bbox_filtert_frueh(self):
         pfad = self.schreibe("A;4000050;3000050;3\r\nB;4009950;3000050;4\r\n")
@@ -107,6 +120,21 @@ class ZellenTest(unittest.TestCase):
         zellen = zensus.zellen_fuer_gemeinde({a: 12}, {a: 4}, self.GEMEINDE, self.OT, {})
         self.assertEqual(zellen[0]["ab65"], 4)
         self.assertEqual(zellen[0]["ew"], 12)
+
+    def test_ab65_groesser_ew_wird_begrenzt(self):
+        # Der Zensus verändert kleine Werte zufällig; dann kann ab65 größer als ew sein. Begrenzung auf ew.
+        a, b = self.zelle(11.2, 52.1), self.zelle(11.3, 52.1)
+        zaehler = {}
+        zellen = zensus.zellen_fuer_gemeinde({a: 3, b: 5}, {a: 4, b: 5}, self.GEMEINDE, self.OT, zaehler)
+        self.assertEqual(sorted((z["ew"], z["ab65"]) for z in zellen), [(3, 3), (5, 5)])
+        self.assertEqual(zaehler["ab65_begrenzt"], 1)
+
+    def test_zelle_mit_null_einwohnern_faellt_raus(self):
+        a, b = self.zelle(11.2, 52.1), self.zelle(11.3, 52.1)
+        zaehler = {}
+        zellen = zensus.zellen_fuer_gemeinde({a: 0, b: 2}, {a: 0, b: 1}, self.GEMEINDE, self.OT, zaehler)
+        self.assertEqual([z["ew"] for z in zellen], [2])
+        self.assertEqual(zaehler.get("ew", 0), 0)
 
     def test_ab65_fehlende_zeile_zaehlt_als_gesperrt(self):
         a = self.zelle(11.2, 52.1)
