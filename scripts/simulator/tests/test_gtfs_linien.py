@@ -96,6 +96,28 @@ class GtfsLinienTest(unittest.TestCase):
                 self.assertEqual(vorher.read(name), nachher.read(name), name)
 
 
+class SeitenlisteTest(unittest.TestCase):
+    def test_gruppiert_nach_kurzname_und_sortiert_natuerlich(self):
+        roh = [{"route_id": "x|20:1", "kurzname": "20", "haltestellen_im_gebiet": 1},
+               {"route_id": "x|3:1", "kurzname": "3", "haltestellen_im_gebiet": 1},
+               {"route_id": "x|3:2", "kurzname": "3", "haltestellen_im_gebiet": 2},
+               {"route_id": "y", "kurzname": "R/1", "haltestellen_im_gebiet": 1}]
+        aus = gtfs_linien.linien_fuer_seite(roh)
+        self.assertEqual([l["kurzname"] for l in aus], ["3", "20", "R/1"])
+        self.assertEqual(aus[0]["gtfs_ids"], ["x|3:1", "x|3:2"])
+        self.assertEqual([l["route_id"] for l in aus], ["3", "20", "R_1"])
+
+    def test_ohne_mehrere_routen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ein, aus = Path(tmp) / "e.zip", Path(tmp) / "a.zip"
+            baue_gtfs(ein)
+            gtfs_linien.gtfs_ohne_linie(ein, ["A", "B"], aus)
+            with zipfile.ZipFile(aus) as z:
+                self.assertNotIn("tA1", z.read("trips.txt").decode())
+                self.assertNotIn("tB1", z.read("trips.txt").decode())
+                self.assertIn("tC1", z.read("trips.txt").decode())
+
+
 class AusschnittTest(unittest.TestCase):
     DATEN = {
         "agency.txt": "agency_id,agency_name\nx,Test\ny,Fern\n",

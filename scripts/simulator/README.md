@@ -67,21 +67,35 @@ und startet den Server neu. Den Server beenden: Prozess-ID mit `powershell -Comm
 2. `python scripts/simulator/zeiten.py`: rechnet `fuss`, `rad`, `auto` für alle Zellen und schreibt
    `was-waere-wenn/niedere-boerde/zeiten.json`. Fortschritt in `.cache/zeiten-alle-<modus>.json`; ein abgebrochener
    Lauf setzt dort fort. `--limit 10` ist ein Probelauf ohne Ausgabe. Rund 3,5 Minuten je Modus.
-3. Bus und Bahn: MOTIS mit dem DELFI-GTFS neu importieren, dann `python scripts/simulator/zeiten.py --nur-oev`
-   (ergänzt `modi.oev` in `zeiten.json`; noch nicht gegen einen echten Fahrplan getestet).
-4. `python scripts/simulator/gtfs_linien.py linien <gtfs.zip> --bbox <lon0> <lat0> <lon1> <lat1> --out linien.json`
-   listet die Buslinien im Gemeindegebiet.
+3. GTFS-Ausschnitt: das DELFI-GTFS (ganz Deutschland, 674 MB, `stop_times.txt` 4,8 GB) wird nicht ganz importiert.
+   `python scripts/simulator/gtfs_linien.py ausschnitt .cache/<delfi>.zip .cache/gtfs/ausschnitt.zip` behält alle Fahrten
+   mit mindestens einer Haltestelle in der Gemeinde-Box plus 40 km Rand (ganz, mit allen Halten) und nur, was sie
+   brauchen (Haltestellen samt Eltern, Linien, Betreiber, Kalender, Frequenzen, Umstiege). shapes, pathways und levels
+   entfallen. Dauer rund 3 Minuten, Ergebnis rund 6 MB.
+4. MOTIS mit Fahrplan: `motis config <osm> ../../gtfs/ausschnitt.zip` in `.cache/motis/oev/`, `config.yml` kürzen
+   (kein `tiles`, Geokodierung aus, `railviz: false`, `with_shapes: false`, `num_days: 120`, `limits.onetomany_max_many: 2000`,
+   `server: {host: 127.0.0.1, port: 8080, n_threads: 8}`), dann `motis import -d data-oev` (rund 8 Sekunden) und
+   `motis server -d data-oev`.
+5. `python scripts/simulator/zeiten.py --nur-oev` (ergänzt `modi.oev` in `zeiten.json`). Der Endpunkt
+   `/api/experimental/one-to-many-intermodal` kennt nur GET; die Ziele gehen in Stapeln zu 280 (Adresszeile höchstens
+   etwa 8.000 Zeichen). Abfrage: `one`, `many`, `time` (= `OEV_ABFAHRT`), `arriveBy=false`, `maxTravelTime=90`,
+   `maxMatchingDistance=250`, `preTransitModes=WALK`, `postTransitModes=WALK`, `directMode=WALK`. Antwort:
+   `street_durations` und `transit_durations`, je ein Eintrag je Ziel (wird geprüft); es gilt das Minimum.
+6. `python scripts/simulator/gtfs_linien.py linien .cache/gtfs/ausschnitt.zip --out was-waere-wenn/niedere-boerde/linien.json`
+   schreibt die Buslinien in der Gemeinde. Routen mit gleichem Kurznamen (Richtungen, Varianten) gelten als eine Linie.
+   `route_id` ist der dateisichere Kurzname (Buchstaben, Ziffern, `-`, `_`), `gtfs_ids` nennt die Routen im Fahrplan.
+
+Schonender Betrieb (Rechner nicht überlasten): `zeiten.py --parallel 2` (Standard), MOTIS-Server mit `n_threads: 8`
+(Hälfte der 16 logischen Kerne), MOTIS und Python mit Windows-Priorität „Unter normal“.
 
 ### Linien-Szenario (Buslinie wegnehmen)
 
-Je Linie aus `linien.json`:
-
-1. `python scripts/simulator/gtfs_linien.py ohne <gtfs.zip> <route_id> .cache/ohne-<route_id>.zip`
-2. MOTIS mit dieser Datei in einem eigenen Datenordner neu importieren (`motis config <osm> .cache/ohne-<route_id>.zip`,
-   `motis import -d data-ohne`, `motis server -d data-ohne`).
-3. `python scripts/simulator/zeiten.py --nur-oev --ohne-linie <route_id>` schreibt
-   `was-waere-wenn/niedere-boerde/ohne-linie/<route_id>.json` (nur Modus `oev`).
-4. Server beenden, nächste Linie.
+`python scripts/simulator/linien_lauf.py --bericht <datei.md>` erledigt für jede Linie aus `linien.json`:
+GTFS ohne die Linie (`gtfs_ohne_linie`, alle `gtfs_ids`) erzeugen, MOTIS auf Port 8081 neu importieren und starten
+(`data-ohne`, Priorität „Unter normal“), `zeiten.py --nur-oev --ohne-linie <route_id>` mit `MOTIS_URL=http://127.0.0.1:8081`
+laufen lassen, Server beenden, 60 Sekunden Pause. Ergebnis: `was-waere-wenn/niedere-boerde/ohne-linie/<route_id>.json`
+(nur Modus `oev`). Der Lauf setzt fort: Linien mit vorhandener Ausgabedatei werden übersprungen, innerhalb einer Linie
+zählt der Zellen-Cache. Logs je Linie unter `.cache/logs/`. Der erste Basis-Server (Port 8080) muss dafür nicht laufen.
 
 ## Format von `zeiten.json`
 

@@ -55,11 +55,11 @@ QUELLEN = [
     {
         "name": "DELFI Sollfahrplandaten (GTFS)",
         "url": "https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite?tx_vrrkit_view%5Bdataset_name%5D=deutschlandweite-sollfahrplandaten-gtfs&tx_vrrkit_view%5Baction%5D=details&tx_vrrkit_view%5Bcontroller%5D=View",
-        "lizenz": "CC BY (Creative Commons Namensnennung)",
-        "stand": "Fahrpläne vom 12.12.2026, gültig bis 31.03.2027",
+        "lizenz": "CC BY (DELFI e.V.)",
+        "stand": "Fahrplan 28.11.2026–31.03.2027, Export 12.12.2026",
         # Nur auf der Seite, wenn Zeiten für Bus und Bahn vorliegen (build.py)
         "nur_mit_modus": "oev",
-        "intern": "Offen: Anmeldung nötig; Download-URL, Dateiname und CC-BY-Version noch nicht bestätigt.",
+        "intern": "CC-BY-Version in der Beschreibung nicht genannt. Beschreibung (PDF im ZIP): „Lizenz: CC-BY“, „Lizenzpflichtig (derzeit ohne Gebühren)“. Anmeldung auf opendata-oepnv.de nötig.",
     },
     {
         "name": "OpenStreetMap, Auszug Sachsen-Anhalt (Geofabrik) und Overpass",

@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import sys
 import time
 import urllib.error
@@ -27,6 +28,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import region
+
+MOTIS_URL = os.environ.get("MOTIS_URL", region.MOTIS_URL)  # überschreibbar, z. B. für einen zweiten Server
 
 HOCHSTZEIT_MIN = 90
 MATCHING_M = 250  # Zelle/Einrichtung darf bis 250 m vom Straßennetz entfernt liegen
@@ -73,10 +76,19 @@ def minuten_aus_antwort(antwort, erwartet: int | None = None, wo: str = "") -> l
     return [a["duration"] / 60 if a and a.get("duration") is not None else None for a in antwort]
 
 
-def minuten_aus_oev(antwort: dict, n: int) -> list:
-    """one-to-many-intermodal: Minimum aus Straße (street_durations) und Fahrplan (transit_durations)."""
-    strasse = antwort.get("street_durations") or []
-    transit = antwort.get("transit_durations") or []
+def minuten_aus_oev(antwort: dict, n: int, wo: str = "") -> list:
+    """one-to-many-intermodal: Minimum aus Straße (street_durations) und Fahrplan (transit_durations).
+
+    Beide Listen müssen genau n Einträge haben (ein Eintrag je Ziel), sonst Fehler mit `wo`.
+    """
+    if not isinstance(antwort, dict):
+        raise RuntimeError(f"MOTIS-Antwort ist kein Objekt ({wo}): {str(antwort)[:200]}")
+    strasse = antwort.get("street_durations")
+    transit = antwort.get("transit_durations")
+    for name, liste in (("street_durations", strasse), ("transit_durations", transit)):
+        if not isinstance(liste, list) or len(liste) != n:
+            laenge = len(liste) if isinstance(liste, list) else "keine Liste"
+            raise RuntimeError(f"MOTIS-Antwort: {name} hat {laenge} statt {n} Einträge ({wo})")
     aus = []
     for i in range(n):
         werte = []
@@ -95,16 +107,23 @@ def zeile(minuten: list, kat_idx: dict, n_einr: int, k: int) -> dict:
     return aus
 
 
+def niedrige_prioritaet() -> None:
+    """Unter Windows mit Priorität „Unter normal“ laufen, damit der Rechner bedienbar bleibt."""
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+
+
 # ---------- MOTIS ----------
 
 def _post(pfad: str, koerper: dict) -> dict | list:
     return _anfrage(urllib.request.Request(
-        region.MOTIS_URL + pfad, json.dumps(koerper).encode(), {"Content-Type": "application/json"}))
+        MOTIS_URL + pfad, json.dumps(koerper).encode(), {"Content-Type": "application/json"}))
 
 
 def _get(pfad: str, params: dict):
     from urllib.parse import urlencode
-    return _anfrage(urllib.request.Request(region.MOTIS_URL + pfad + "?" + urlencode(params)))
+    return _anfrage(urllib.request.Request(MOTIS_URL + pfad + "?" + urlencode(params)))
 
 
 def _anfrage(req, versuche: int = 4):
@@ -128,16 +147,30 @@ def abfrage_strasse(modus: str, zelle: tuple, ziele: list, zellen_nr: int | str 
     return minuten_aus_antwort(antwort, len(ziele), f"Zelle {zellen_nr}, Modus {modus}")
 
 
+OEV_BATCH = 280  # Ziele je GET-Abfrage: die Adresszeile verträgt etwa 8.000 Zeichen (400 Ziele scheitern)
+
+
+def ort_param_kurz(lon: float, lat: float) -> str:
+    """Wie ort_param, aber auf 5 Nachkommastellen (rund 1 m), damit mehr Ziele in die Adresszeile passen."""
+    return f"{lat:.5f};{lon:.5f}"
+
+
 def abfrage_oev(zelle: tuple, ziele: list, zellen_nr: int | str = "?") -> list:
-    """Bus und Bahn (UNGETESTET gegen echten Server, nur nach der API-Beschreibung gebaut)."""
-    antwort = _post("/api/experimental/one-to-many-intermodal", {
-        "one": ort_param(*zelle), "many": [ort_param(*z) for z in ziele],
-        "time": region.OEV_ABFAHRT, "arriveBy": False, "maxTravelTime": HOCHSTZEIT_MIN,
-        "maxMatchingDistance": MATCHING_M, "preTransitModes": ["WALK"], "postTransitModes": ["WALK"],
-        "directMode": "WALK"})
-    if not isinstance(antwort, dict) or "street_durations" not in antwort and "transit_durations" not in antwort:
-        raise RuntimeError(f"MOTIS-Antwort ohne Dauern (Zelle {zellen_nr}, Modus oev): {str(antwort)[:200]}")
-    return minuten_aus_oev(antwort, len(ziele))
+    """Bus und Bahn: Minuten (oder None) von der Zelle zu allen Zielen.
+
+    Der Endpunkt /api/experimental/one-to-many-intermodal kennt nur GET; die Ziele gehen deshalb in
+    Stapeln von OEV_BATCH. Die Antwort jedes Stapels wird auf Länge geprüft.
+    """
+    aus: list = []
+    for start in range(0, len(ziele), OEV_BATCH):
+        stapel = ziele[start:start + OEV_BATCH]
+        antwort = _get("/api/experimental/one-to-many-intermodal", {
+            "one": ort_param_kurz(*zelle), "many": ",".join(ort_param_kurz(*z) for z in stapel),
+            "time": region.OEV_ABFAHRT, "arriveBy": "false", "maxTravelTime": HOCHSTZEIT_MIN,
+            "maxMatchingDistance": MATCHING_M, "preTransitModes": "WALK", "postTransitModes": "WALK",
+            "directMode": "WALK"})
+        aus += minuten_aus_oev(antwort, len(stapel), f"Zelle {zellen_nr}, Modus oev, Ziele ab {start}")
+    return aus
 
 
 # ---------- Lauf ----------
@@ -218,8 +251,9 @@ def main() -> int:
     ap.add_argument("--nur-oev", action="store_true", help="nur Bus und Bahn rechnen und in zeiten.json ergänzen")
     ap.add_argument("--ohne-linie", metavar="ROUTE_ID", help="Szenario ohne Linie (MOTIS muss mit dem GTFS ohne diese Linie laufen)")
     ap.add_argument("--limit", type=int, help="nur die ersten N Zellen (Probelauf, schreibt keine Ausgabe)")
-    ap.add_argument("--arbeiter", type=int, default=8, help="parallele Abfragen (Standard 8)")
+    ap.add_argument("--parallel", type=int, default=2, help="parallele Abfragen (Standard 2, schont den Rechner)")
     args = ap.parse_args()
+    niedrige_prioritaet()
 
     modi = ["oev"] if (args.nur_oev or args.ohne_linie) else [m.strip() for m in args.modi.split(",") if m.strip()]
     for m in modi:
@@ -230,7 +264,7 @@ def main() -> int:
 
     ergebnis = {}
     for m in modi:
-        zeilen = rechne_modus(m, zellen, einr, CACHE / f"zeiten-{name}-{m}.json", args.limit, args.arbeiter)
+        zeilen = rechne_modus(m, zellen, einr, CACHE / f"zeiten-{name}-{m}.json", args.limit, args.parallel)
         ergebnis[m] = in_ausgabe(zeilen)
     if args.limit:
         print(f"Probelauf mit {args.limit} Zellen, nichts geschrieben.")

@@ -96,14 +96,42 @@ def linien_im_gebiet(gtfs_zip: Path, bbox, polys=None) -> list[dict]:
             for r in sorted(halte)]
 
 
-def gtfs_ohne_linie(gtfs_in: Path, route_id: str, gtfs_out: Path) -> None:
+def linien_fuer_seite(linien: list[dict]) -> list[dict]:
+    """Fasst Routen mit gleichem Kurznamen (Richtungen, Varianten) zu einer Linie zusammen.
+
+    Rückgabe für linien.json, sortiert nach Kurzname (Zahlen als Zahlen):
+    [{"route_id": <dateisicherer Schlüssel>, "kurzname", "gtfs_ids": [...]}].
+    route_id ist der Kurzname mit allem außer Buchstaben, Ziffern, "-" und "_" durch "_" ersetzt; die Seite
+    lädt ohne-linie/<route_id>.json. Bei Namensgleichheit nach dem Ersetzen hängt ein Zähler an.
+    """
+    import re
+    gruppen: dict[str, list[str]] = {}
+    for l in linien:
+        gruppen.setdefault(l["kurzname"], []).append(l["route_id"])
+
+    def schluessel(name: str):
+        return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.findall(r"\d+|\D+", name)]
+    aus, vergeben = [], set()
+    for name in sorted(gruppen, key=schluessel):
+        sicher = re.sub(r"[^A-Za-z0-9_-]", "_", name) or "linie"
+        kandidat, n = sicher, 2
+        while kandidat in vergeben:
+            kandidat, n = f"{sicher}_{n}", n + 1
+        vergeben.add(kandidat)
+        aus.append({"route_id": kandidat, "kurzname": name, "gtfs_ids": sorted(gruppen[name])})
+    return aus
+
+
+def gtfs_ohne_linie(gtfs_in: Path, route_id, gtfs_out: Path) -> None:
     """Schreibt eine Kopie des Fahrplans ohne die Route, ihre Trips und deren stop_times.
 
     Alles andere bleibt Byte für Byte gleich (Zeilen werden unverändert durchgereicht).
+    route_id ist eine einzelne Route oder eine Sammlung von Routen (z. B. beide Richtungen einer Linie).
     """
+    ids = {route_id} if isinstance(route_id, str) else set(route_id)
     with zipfile.ZipFile(gtfs_in) as z_in:
         sp, zeilen = _tabelle(z_in, "trips.txt")
-        entfernt = {f[sp["trip_id"]] for f, _ in zeilen if f[sp["route_id"]] == route_id}
+        entfernt = {f[sp["trip_id"]] for f, _ in zeilen if f[sp["route_id"]] in ids}
 
         with zipfile.ZipFile(gtfs_out, "w", zipfile.ZIP_DEFLATED) as z_out:
             for info in z_in.infolist():
@@ -120,7 +148,7 @@ def gtfs_ohne_linie(gtfs_in: Path, route_id: str, gtfs_out: Path) -> None:
                     for f, roh in zeilen:
                         wert = f[sp[spalte]]
                         if (info.filename == "stop_times.txt" and wert in entfernt) or \
-                           (info.filename != "stop_times.txt" and wert == route_id):
+                           (info.filename != "stop_times.txt" and wert in ids):
                             continue
                         ziel.write(roh)
 
@@ -305,7 +333,7 @@ def main() -> int:
         import zensus  # Gemeindegrenze wie in zensus.py laden
         polys = zensus.gemeinde_laden()
         bbox = tuple(args.bbox) if args.bbox else tuple(geo.bbox(polys))
-        text = json.dumps(linien_im_gebiet(args.gtfs, bbox, polys), ensure_ascii=False, indent=1)
+        text = json.dumps(linien_fuer_seite(linien_im_gebiet(args.gtfs, bbox, polys)), ensure_ascii=False, indent=1)
         if args.out:
             args.out.write_text(text, encoding="utf-8")
         else:

@@ -40,7 +40,17 @@ class HilfenTest(unittest.TestCase):
             "street_durations": [{"duration": 1200}, {}, {}],
             "transit_durations": [[{"duration": 600, "transfers": 0}], [], [{"duration": 900}, {"duration": 700}]],
         }
-        self.assertEqual(zeiten.minuten_aus_oev(antwort, 3), [10.0, None, 700 / 60])
+        self.assertEqual(zeiten.minuten_aus_oev(antwort, 3, "Zelle 1, Modus oev"), [10.0, None, 700 / 60])
+
+    def test_oev_antwortlaenge_falsch_gibt_klare_meldung(self):
+        gut = {"street_durations": [{}, {}], "transit_durations": [[], []]}
+        self.assertEqual(zeiten.minuten_aus_oev(gut, 2, "Zelle 4, Modus oev"), [None, None])
+        for schlecht in ({"street_durations": [{}], "transit_durations": [[], []]},
+                         {"street_durations": [{}, {}], "transit_durations": [[]]},
+                         {"error": "x"}, []):
+            with self.assertRaises(RuntimeError) as ctx:
+                zeiten.minuten_aus_oev(schlecht, 2, "Zelle 4, Modus oev")
+            self.assertIn("Zelle 4, Modus oev", str(ctx.exception))
 
     def test_ort_param(self):
         self.assertEqual(zeiten.ort_param(11.5, 52.25), "52.25;11.5")

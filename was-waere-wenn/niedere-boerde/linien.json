@@ -1,0 +1,48 @@
+[
+ {
+  "route_id": "601",
+  "kurzname": "601",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|601:BB_3",
+   "de:nasa:15083|Bus|601:BB_715"
+  ]
+ },
+ {
+  "route_id": "613",
+  "kurzname": "613",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|613:BB_3",
+   "de:nasa:15083|Bus|613:BB_715"
+  ]
+ },
+ {
+  "route_id": "629",
+  "kurzname": "629",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|629:BB_3",
+   "de:nasa:15083|Bus|629:BB_715"
+  ]
+ },
+ {
+  "route_id": "630",
+  "kurzname": "630",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|630:BB_3",
+   "de:nasa:15083|Bus|630:BB_715"
+  ]
+ },
+ {
+  "route_id": "635",
+  "kurzname": "635",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|635:BB_3"
+  ]
+ },
+ {
+  "route_id": "638",
+  "kurzname": "638",
+  "gtfs_ids": [
+   "de:nasa:15083|Bus|638:BB_3"
+  ]
+ }
+]
