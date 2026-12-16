@@ -27,6 +27,13 @@ TITEL = "Was wäre, wenn …? Erreichbarkeit in der Niederen Börde | OK Lab Bö
 BESCHREIBUNG = ("Gedankenspiel für die Niedere Börde: Wie viele Menschen erreichen Hausarzt, Apotheke, "
                 "Laden, Grundschule oder Kita noch in kurzer Zeit, wenn etwas wegfällt?")
 
+# Belege für den Absatz zur KV-Einstufung (nur als Link, Lizenz nicht geprüft, deshalb nicht in QUELLEN)
+BBSR_URL = ("https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/deutschland/regionen/"
+            "bbsr-mittelbereiche/Mittelbereiche.html")
+KVSA_PDF = ("https://www.kvsa.de/fileadmin/user_upload/PDF/Praxis/Vertragsaerztliche_Taetigkeiten/Zulassung/"
+            "Bedarfsplanung/Beschluss_2026-12-14_Lesefassung.pdf")
+KVSA_SEITE = "https://www.kvsa.de/praxis/zulassung/bedarfsplanung/unterversorgung-2027"
+
 ARTEN = [("hausarzt", "Hausarztpraxis"), ("apotheke", "Apotheke"), ("lebensmittel", "Lebensmittelgeschäft"),
          ("grundschule", "Grundschule"), ("kita", "Kita")]
 VERKEHRSMITTEL = [("fuss", "zu Fuß"), ("rad", "Rad"), ("oev", "Bus und Bahn"), ("auto", "Auto")]
@@ -198,8 +205,9 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
 
 <section aria-labelledby="h-kv">
   <h2 id="h-kv">Einstufung der Kassenärztlichen Vereinigung</h2>
-  <p>Die Kassenärztliche Vereinigung (KV) plant die Zahl der Hausarztsitze in Planungsgebieten, den Mittelbereichen. Die KV Sachsen-Anhalt stuft den Mittelbereich Haldensleben bei Hausärzten als „drohende Unterversorgung“ ein (Beschluss in der Fassung vom 03.06.2026).</p>
+  <p>Die Kassenärztliche Vereinigung (KV) plant die Zahl der Hausarztsitze in Planungsgebieten, den Mittelbereichen. Laut <a href="{BBSR_URL}">Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)</a> gehört die Niedere Börde zum Mittelbereich Magdeburg. In den <a href="{KVSA_PDF}">Beschlüssen der KV Sachsen-Anhalt</a>, die ab 1. Januar 2027 gelten, steht für die Magdeburger Planungsbereiche bei Hausärzten weder Unterversorgung noch drohende Unterversorgung.</p>
   <p>Diese Einstufung vergleicht die Zahl der Ärztinnen und Ärzte mit der Zahl der Einwohner im ganzen Bereich. Der Simulator rechnet dagegen Wegezeiten. Beides misst etwas anderes.</p>
+  <p class="klein">Quellen: <a href="{BBSR_URL}">BBSR, Mittelbereiche</a> (Stand: Referenztabelle 2025); <a href="{KVSA_PDF}">KV Sachsen-Anhalt, Beschluss vom 14.12.2026 (Lesefassung, PDF)</a>, verlinkt auf der Seite <a href="{KVSA_SEITE}">Unterversorgung 2027</a>.</p>
 </section>
 
 <section aria-labelledby="h-quellen">
