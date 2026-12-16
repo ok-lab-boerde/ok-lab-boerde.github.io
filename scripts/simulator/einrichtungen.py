@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -33,8 +34,15 @@ from zensus import gemeinde_laden  # Gemeindegrenze aus dem VG250-Cache
 CACHE = HIER / ".cache"
 ROHDATEI = CACHE / "overpass_einrichtungen.json"
 AUSGABE = ROOT / "was-waere-wenn" / region.GEMEINDE_SLUG / "einrichtungen.json"
-# Die private Liste liegt im Hauptordner (docs/auftraege/ ist gitignored), nicht im Worktree.
-PRUEFLISTE = Path("C:/projects/ok-lab-börde/docs/auftraege/simulator-einrichtungen.md")
+DUBLETTE_M = 50  # gleiche Einrichtung als Punkt und als Fläche liegt näher beieinander als 50 m
+
+
+def pruefliste_pfad() -> Path:
+    """Die private Liste liegt im Hauptordner (docs/auftraege/ ist gitignored), nicht im Worktree.
+    Der Hauptordner ist das Elternverzeichnis von `git rev-parse --git-common-dir`."""
+    aus = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
+    return Path(aus).parent / "docs" / "auftraege" / "simulator-einrichtungen.md"
 
 # Wie scripts/orte/fetch.py: eigener User-Agent mit Link, mehrere Server, Wiederholung mit Pausen.
 UA = {"User-Agent": "ok-lab-boerde-simulator/1.0 (+https://oklab-boerde.de/betriebe/ueber-die-daten/)"}
@@ -134,7 +142,7 @@ def ort_bestimmen(tags: dict, lon: float, lat: float, orte: list[dict],
     """addr:city, dann addr:suburb; der Gemeindename zählt nicht (zu grob). Sonst der nächste OSM-Ortspunkt."""
     for schluessel in ("addr:city", "addr:suburb"):
         wert = tags.get(schluessel, "").strip()
-        if wert and wert != gemeinde_name:
+        if wert and wert.casefold() != gemeinde_name.casefold():
             return wert
     if not orte:
         return None
@@ -161,6 +169,31 @@ def bezeichnungen(einr: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- Aufbereiten und Ausgabe
+def _name_norm(name: str) -> str:
+    return " ".join(name.split()).casefold()
+
+
+def zusammenfuehren(eintraege: list[dict]) -> tuple[list[dict], list[tuple[dict, dict]]]:
+    """Führt Doppelte zusammen: gleiche Kategorie, unter DUBLETTE_M Abstand und gleicher (normalisierter)
+    Name oder mindestens einer ohne Name. Behalten wird der Punkt (node), sonst die kleinere OSM-ID.
+    Gibt (behaltene, [(behalten, entfallen), ...]) zurück."""
+    def rang(x):
+        typ, nr = x["id"].split("/")
+        return (typ != "node", int(nr), typ)
+
+    behalten: list[dict] = []
+    paare: list[tuple[dict, dict]] = []
+    for x in sorted(eintraege, key=lambda x: (x["kat"], rang(x))):
+        treffer = next((b for b in behalten if b["kat"] == x["kat"]
+                        and geo.distanz_m(b["lon"], b["lat"], x["lon"], x["lat"]) < DUBLETTE_M
+                        and (not b["name"] or not x["name"] or _name_norm(b["name"]) == _name_norm(x["name"]))), None)
+        if treffer is None:
+            behalten.append(x)
+        else:  # durch die Sortierung hat `treffer` immer den besseren Rang
+            paare.append((treffer, x))
+    return behalten, paare
+
+
 def aufbereiten(antwort: dict, gemeinde_polys: list, puffer_km: float = region.PUFFER_KM,
                 gemeinde_name: str = region.GEMEINDE_NAME) -> dict:
     """Aus der Overpass-Antwort: Einrichtungen im Umkreis (mit Label), Arztpraxen ohne Fachrichtung, Stand."""
@@ -184,11 +217,14 @@ def aufbereiten(antwort: dict, gemeinde_polys: list, puffer_km: float = region.P
         eintrag = {"id": f"{el['type']}/{el['id']}", "kat": kat, "lon": round(p[0], 6), "lat": round(p[1], 6),
                    "name": t.get("name", ""), "innen": d == 0.0, "tags": t}
         (roh if kat else ohne).append(eintrag)
+    roh, doppelt = zusammenfuehren(roh)
     for x in roh + ohne:
         x["ort"] = ort_bestimmen(x.pop("tags"), x["lon"], x["lat"], orte, gemeinde_name) or "ohne Ortsangabe"
     einrichtungen = sorted(bezeichnungen(roh), key=lambda x: (x["kat"], x["id"]))
     ohne.sort(key=lambda x: (not x["innen"], x["id"]))
-    return {"stand": stand, "einrichtungen": einrichtungen, "ohne_fachrichtung": ohne}
+    doppelt = [{"kat": b["kat"], "label": next(e["label"] for e in einrichtungen if e["id"] == b["id"]),
+                "behalten": b["id"], "entfallen": x["id"], "innen": b["innen"] or x["innen"]} for b, x in doppelt]
+    return {"stand": stand, "einrichtungen": einrichtungen, "ohne_fachrichtung": ohne, "doppelt": doppelt}
 
 
 def export_daten(einr: list[dict], stand: str) -> dict:
@@ -238,6 +274,15 @@ def pruefliste_text(res: dict) -> str:
           "Ohne `healthcare:speciality`. Gilt die Praxis als Hausarztpraxis, in OSM `healthcare:speciality=general` "
           "ergänzen. Diese Praxen stehen nicht in `einrichtungen.json`.", ""]
     z += _tabelle([{**x, "label": "-"} for x in ohne])
+    dop = res.get("doppelt", [])
+    z += ["", f"## Doppelt in OSM (zusammengeführt) ({len(dop)})", "",
+          "Dieselbe Einrichtung ist in OSM zweimal erfasst (Punkt und Fläche, unter 50 m, gleicher oder fehlender Name). "
+          "In `einrichtungen.json` steht nur die behaltene. Zum Aufräumen in OSM: eine der beiden Erfassungen entfernen "
+          "oder zusammenlegen.", "",
+          "| Label | Kategorie | behalten | entfallen | in der Gemeinde |", "|---|---|---|---|---|"]
+    for d in sorted(dop, key=lambda d: (not d["innen"], d["kat"], d["behalten"])):
+        z.append(f"| {d['label']} | {d['kat']} | https://www.openstreetmap.org/{d['behalten']} | "
+                 f"https://www.openstreetmap.org/{d['entfallen']} | {'ja' if d['innen'] else 'nein'} |")
     return "\n".join(z) + "\n"
 
 
@@ -269,7 +314,12 @@ def overpass_holen(query: str) -> dict:
                 return parsed
             except Exception as exc:  # noqa: BLE001
                 letzter = exc
+                if versuch == 3:  # letzter Versuch dieses Servers: nicht mehr warten
+                    print(f"  Overpass: {exc} – Server aufgegeben", file=sys.stderr)
+                    break
                 warte = 20 * (versuch + 1)
+                if getattr(exc, "code", None) == 429:  # zu viele Anfragen: länger warten
+                    warte = max(60, warte)
                 print(f"  Overpass: {exc} – neuer Versuch in {warte}s", file=sys.stderr)
                 time.sleep(warte)
     raise SystemExit(f"Overpass-Abfrage fehlgeschlagen: {letzter}")
@@ -277,7 +327,7 @@ def overpass_holen(query: str) -> dict:
 
 def main() -> None:
     args = sys.argv[1:]
-    pruefliste = PRUEFLISTE
+    pruefliste = pruefliste_pfad()
     if "--pruefliste" in args:
         pruefliste = Path(args[args.index("--pruefliste") + 1])
     gebiet = gemeinde_laden()
@@ -299,6 +349,7 @@ def main() -> None:
         print(f"  {kat}: Gemeinde {i}, Umkreis {a}")
     print(f"  Arztpraxen ohne Fachrichtung: Gemeinde {sum(1 for x in res['ohne_fachrichtung'] if x['innen'])}, "
           f"Umkreis {sum(1 for x in res['ohne_fachrichtung'] if not x['innen'])}")
+    print(f"  zusammengeführte Doppelte: {len(res['doppelt'])} Paare")
     print(f"geschrieben: {AUSGABE} ({AUSGABE.stat().st_size} Bytes), Prüfliste {pruefliste}")
 
 

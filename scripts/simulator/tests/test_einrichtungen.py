@@ -105,8 +105,19 @@ class OrtTest(unittest.TestCase):
         t = {"addr:city": "Niedere Börde", "addr:suburb": "Colbitz"}
         self.assertEqual(e.ort_bestimmen(t, 11.5, 52.2, self.ORTE), "Colbitz")
 
+    def test_gemeindename_ohne_gross_klein(self):
+        t = {"addr:city": "niedere börde"}
+        self.assertEqual(e.ort_bestimmen(t, 11.51, 52.21, self.ORTE), "Samswegen")
+
     def test_naechster_place(self):
         self.assertEqual(e.ort_bestimmen({}, 11.69, 52.29, self.ORTE), "Colbitz")
+
+
+class PfadTest(unittest.TestCase):
+    def test_pruefliste_pfad(self):
+        p = e.pruefliste_pfad()
+        self.assertEqual(p.name, "simulator-einrichtungen.md")
+        self.assertEqual(p.parent.name, "auftraege")
 
 
 class GrenzeTest(unittest.TestCase):
@@ -123,6 +134,51 @@ class GrenzeTest(unittest.TestCase):
     def test_ecke(self):
         d = e.distanz_zur_grenze_m(11.2, 52.2, self.QUADRAT)
         self.assertGreater(d, 11120)
+
+
+def ant(*elemente):
+    return {"osm3s": {"timestamp_osm_base": "2026-12-16T09:30:00Z"}, "elements": list(elemente)}
+
+
+ORT_A = {"type": "node", "id": 99, "lon": 11.05, "lat": 52.05, "tags": {"place": "village", "name": "Ort A"}}
+
+
+class DubletteTest(unittest.TestCase):
+    def test_dublette_node_und_way_wird_zusammengefuehrt(self):
+        a = {"type": "way", "id": 5, "center": {"lon": 11.0501, "lat": 52.0501},
+             "tags": {"amenity": "pharmacy", "name": "Löwen  Apotheke"}}
+        b = {"type": "node", "id": 700, "lon": 11.05, "lat": 52.05,
+             "tags": {"amenity": "pharmacy", "name": "löwen apotheke", "addr:city": "Ort B"}}
+        res = e.aufbereiten(ant(a, b, ORT_A), GrenzeTest.QUADRAT)
+        self.assertEqual([x["id"] for x in res["einrichtungen"]], ["node/700"])
+        self.assertEqual(res["einrichtungen"][0]["label"], "Apotheke Ort B")  # Tags des Punkts, keine Nummer
+        self.assertEqual([(d["behalten"], d["entfallen"]) for d in res["doppelt"]], [("node/700", "way/5")])
+
+    def test_dublette_ohne_name_wird_zusammengefuehrt(self):
+        a = {"type": "way", "id": 5, "center": {"lon": 11.0501, "lat": 52.0501}, "tags": {"amenity": "kindergarten"}}
+        b = {"type": "way", "id": 3, "center": {"lon": 11.05, "lat": 52.05},
+             "tags": {"amenity": "kindergarten", "name": "Kita X"}}
+        res = e.aufbereiten(ant(a, b, ORT_A), GrenzeTest.QUADRAT)
+        self.assertEqual([x["id"] for x in res["einrichtungen"]], ["way/3"])  # kleinere ID, beide Flächen
+
+    def test_nachbarn_mit_verschiedenem_namen_bleiben(self):
+        a = {"type": "node", "id": 1, "lon": 11.0501, "lat": 52.0501, "tags": {"amenity": "pharmacy", "name": "Alpha"}}
+        b = {"type": "node", "id": 2, "lon": 11.05, "lat": 52.05, "tags": {"amenity": "pharmacy", "name": "Beta"}}
+        res = e.aufbereiten(ant(a, b, ORT_A), GrenzeTest.QUADRAT)
+        self.assertEqual(len(res["einrichtungen"]), 2)
+        self.assertEqual(res["doppelt"], [])
+
+    def test_dublette_ueber_50m_bleibt(self):
+        # 0,001 Grad Breite = rund 111 m
+        a = {"type": "node", "id": 1, "lon": 11.05, "lat": 52.051, "tags": {"amenity": "pharmacy", "name": "Gleich"}}
+        b = {"type": "way", "id": 2, "center": {"lon": 11.05, "lat": 52.05}, "tags": {"amenity": "pharmacy", "name": "Gleich"}}
+        res = e.aufbereiten(ant(a, b, ORT_A), GrenzeTest.QUADRAT)
+        self.assertEqual(len(res["einrichtungen"]), 2)
+
+    def test_andere_kategorie_bleibt(self):
+        a = {"type": "node", "id": 1, "lon": 11.05, "lat": 52.05, "tags": {"amenity": "pharmacy"}}
+        b = {"type": "node", "id": 2, "lon": 11.05, "lat": 52.05, "tags": {"amenity": "kindergarten"}}
+        self.assertEqual(len(e.aufbereiten(ant(a, b, ORT_A), GrenzeTest.QUADRAT)["einrichtungen"]), 2)
 
 
 class ElementeTest(unittest.TestCase):
