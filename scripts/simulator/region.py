@@ -36,6 +36,8 @@ ZENSUS_DATEIEN = {
     "ab65": "Alter_in_5_Altersklassen.zip",
 }
 
+# Öffentlich gezeigt werden nur name, url, lizenz und stand. Interne Notizen gehören nach "intern"
+# (wird nie ausgegeben); "nur_mit_modus" blendet eine Quelle aus, solange es diese Zeiten nicht gibt.
 QUELLEN = [
     {
         "name": "Zensus 2022, Gitterzellen 100 m (Bevölkerungszahl; Alter in 5 Altersklassen)",
@@ -44,7 +46,8 @@ QUELLEN = [
         # Quellenvermerk dort: „© Statistische Ämter des Bundes und der Länder, 2024“ (Bevölkerungszahl)
         # bzw. „… 2025“ (Altersklassen).
         "lizenz": "© Statistische Ämter des Bundes und der Länder, Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
-        "stand": "Stichtag 15.05.2022; Bevölkerungszahl Version 2 vom 30.09.2024, Altersklassen Version 2 vom 08.07.2025; geprüft 2026-12-16",
+        "stand": "Stichtag 15.05.2022; Bevölkerungszahl Version 2 vom 30.09.2024, Altersklassen Version 2 vom 08.07.2025",
+        "intern": "Lizenz und Quellenvermerk geprüft am 16.12.2026.",
         # Downloads; die XLSX nennt keine URL. Beide Adressen vom Controller mit HTTP 200 bestätigt.
         "download_einwohner": "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip",
         "download_alter": "https://www.destatis.de/static/DE/zensus/gitterdaten/Alter_in_5_Altersklassen.zip",
@@ -52,26 +55,28 @@ QUELLEN = [
     {
         "name": "DELFI Sollfahrplandaten (GTFS)",
         "url": "https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite?tx_vrrkit_view%5Bdataset_name%5D=deutschlandweite-sollfahrplandaten-gtfs&tx_vrrkit_view%5Baction%5D=details&tx_vrrkit_view%5Bcontroller%5D=View",
-        # Offen: Anmeldung nötig, Download-URL, Dateiname und CC-BY-Version sind noch nicht bestätigt.
-        "lizenz": "CC BY (Creative Commons Namensnennung), Version offen",
-        "stand": "2026-12-12 (Fahrpläne bis 31.03.2027), Download offen: Anmeldung, URL, Dateiname",
+        "lizenz": "CC BY (Creative Commons Namensnennung)",
+        "stand": "Fahrpläne vom 12.12.2026, gültig bis 31.03.2027",
+        # Nur auf der Seite, wenn Zeiten für Bus und Bahn vorliegen (build.py)
+        "nur_mit_modus": "oev",
+        "intern": "Offen: Anmeldung nötig; Download-URL, Dateiname und CC-BY-Version noch nicht bestätigt.",
     },
     {
         "name": "OpenStreetMap, Auszug Sachsen-Anhalt (Geofabrik) und Overpass",
         "url": "https://download.geofabrik.de/europe/germany/sachsen-anhalt.html",
         "lizenz": "© OpenStreetMap-Mitwirkende (ODbL)",
-        "stand": "2026-12-15 (Geofabrik-Auszug); Einrichtungen per Overpass, OSM-Stand 2026-12-16",
+        "stand": "Geofabrik-Auszug vom 15.12.2026; Einrichtungen per Overpass, Stand 16.12.2026",
     },
     {
         "name": "Gemeindegrenze Niedere Börde, VG250",
         "url": "https://sgx.geodatenzentrum.de/wfs_vg250",
         "lizenz": "© GeoBasis-DE / BKG (VG250), dl-de/by-2-0",
-        "stand": "2026-11-21",
+        "stand": "21.11.2026",
     },
     {
         "name": "MOTIS (Routing-Software, lokal betrieben)",
         "url": "https://github.com/motis-project/motis",
         "lizenz": "MIT",
-        "stand": "v2.11.4 (2026-10-21)",
+        "stand": "Version 2.11.4 vom 21.10.2026",
     },
 ]

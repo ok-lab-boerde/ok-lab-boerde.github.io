@@ -48,9 +48,12 @@ def datum(iso: str) -> str:
     return f"{t[2]}.{t[1]}.{t[0]}" if len(t) == 3 and all(x.isdigit() for x in t) else iso
 
 
-def quellen_html() -> str:
+def quellen_html(modi: set[str]) -> str:
+    """Nur öffentliche Felder (name, url, lizenz, stand); „intern“ wird nie ausgegeben."""
     zeilen = []
     for q in region.QUELLEN:
+        if q.get("nur_mit_modus") and q["nur_mit_modus"] not in modi:
+            continue
         zeilen.append(f'<li><a href="{e(q["url"])}">{e(q["name"])}</a>. Lizenz: {e(q["lizenz"])}. '
                       f'Stand: {e(q["stand"])}.</li>')
     return '<ul class="eintraege">' + "".join(zeilen) + "</ul>"
@@ -69,6 +72,9 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
     modi_html = "".join(
         f'<label class="sim-radio"><input type="radio" name="sim-modus" value="{k}"> {e(t)}</label>'
         for k, t in VERKEHRSMITTEL)
+    oev_methode = (f"<li><strong>Bus und Bahn:</strong> Abfahrt an einem Dienstag um 8:00 Uhr an einem Schultag "
+                   f"außerhalb der Ferien ({e(datum(abfahrt))}), mit den Fußwegen zur Haltestelle und von dort "
+                   "zum Ziel.</li>\n" if hat_oev else "")
     oev_fehlt = ("" if hat_oev else
                  "<li><strong>Bus und Bahn</strong> sind noch nicht berechnet. Die Fahrpläne kommen als Nächstes "
                  "dazu, danach auch das Wegnehmen einzelner Buslinien.</li>\n")
@@ -159,8 +165,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
   <ul class="eintraege">
     <li><strong>Menschen:</strong> Zensus 2022, Gitter mit Zellen von 100 mal 100 Metern. Gezählt werden die {zahl(n_zellen)} bewohnten Zellen in der Gemeinde, zusammen rund {zahl(rund(ew))} Menschen. Ortsteile: {e(ortsteile)}.</li>
     <li><strong>Wege:</strong> Für jede Zelle sind die Zeiten auf echten Wegen gerechnet, nicht in Luftlinie: zu Fuß, mit dem Rad und mit dem Auto über das Straßen- und Wegenetz aus OpenStreetMap. Gerechnet hat die freie Software MOTIS.</li>
-    <li><strong>Bus und Bahn:</strong> Abfahrt an einem Dienstag um 8:00 Uhr an einem Schultag außerhalb der Ferien ({e(datum(abfahrt))}), mit den Fußwegen zur Haltestelle und von dort zum Ziel.</li>
-    <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die 5 schnellsten Einrichtungen jeder Art. Sind alle 5 weggenommen, zählt die Zelle als nicht erreichbar.</li>
+    {oev_methode}    <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die 5 schnellsten Einrichtungen jeder Art. Sind alle 5 weggenommen, zählt die Zelle als nicht erreichbar.</li>
     <li><strong>Einrichtungen jenseits der Gemeindegrenze</strong> zählen mit, bis 25 Kilometer um die Gemeinde.</li>
     <li><strong>Neue Einrichtung:</strong> Sie steht an der Ortsmitte des gewählten Ortsteils. Es zählt die Zeit dorthin.</li>
     <li><strong>Gerundet:</strong> Der Zensus verändert kleine Werte leicht, damit niemand erkennbar ist. Deshalb sind alle Zahlen gerundet: unter 1.000 auf 10, ab 1.000 auf 100.</li>
@@ -199,7 +204,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
 
 <section aria-labelledby="h-quellen">
   <h2 id="h-quellen">Quellen</h2>
-  {quellen_html()}
+  {quellen_html(set(zeiten.get("modi", {})))}
   <p class="klein">Alle Angaben ohne Gewähr. Rechenwege und Skripte stehen im <a href="https://github.com/ok-lab-boerde/ok-lab-boerde.github.io/tree/main/scripts/simulator">Quellcode</a>.</p>
 </section>"""
 
@@ -223,5 +228,6 @@ def bauen() -> Path:
 
 
 if __name__ == "__main__":
+    assert 60 <= len(TITEL) <= 70, len(TITEL)
     assert len(BESCHREIBUNG) <= 160, len(BESCHREIBUNG)
     print(f"geschrieben: {bauen().relative_to(ROOT)} (Titel {len(TITEL)}, Beschreibung {len(BESCHREIBUNG)} Zeichen)")

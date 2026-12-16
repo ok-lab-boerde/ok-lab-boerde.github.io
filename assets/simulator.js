@@ -104,11 +104,11 @@
       var r = R.ausLink(hash, daten);
       var s = r.szenario, verworfen = r.verworfen;
       if (modiDa.indexOf(s.modus) < 0) {
+        // Ersatz-Verkehrsmittel mit seiner eigenen Standardschwelle; eine Schwelle aus dem Link
+        // gehörte zum alten Verkehrsmittel und gilt nicht weiter.
         if (rohParam(hash, "m") !== null) verworfen++;
         s.modus = standardModus();
-        var sRoh = rohParam(hash, "s");
-        var sOk = sRoh !== null && /^\d+$/.test(sRoh) && R.SCHWELLEN_AUSWAHL.indexOf(Number(sRoh)) >= 0;
-        if (!sOk) s.schwelle = R.SCHWELLEN[s.modus];
+        s.schwelle = R.SCHWELLEN[s.modus];
       }
       return { szenario: s, verworfen: verworfen };
     });
@@ -541,8 +541,12 @@
     });
   }
 
+  function fehler() {
+    $("sim-ergebnis").textContent = "Die Daten ließen sich nicht laden. Bitte die Seite neu laden.";
+  }
+
   function start() {
-    if (!R) return;
+    if (!R) { fehler(); return; }
     Promise.all([ladeJson("zellen.json"), ladeJson("einrichtungen.json"), ladeJson("zeiten.json")])
       .then(function (j) {
         daten = { zellen: j[0], einrichtungen: j[1].einrichtungen, zeiten: j[2].modi || {}, ohneLinie: {} };
@@ -571,9 +575,7 @@
         verbinden();
         aendern(true);
       })
-      .catch(function () {
-        $("sim-ergebnis").textContent = "Die Daten ließen sich nicht laden. Bitte die Seite neu laden.";
-      });
+      .catch(fehler);
   }
 
   start();
