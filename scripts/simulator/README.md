@@ -8,7 +8,7 @@ Alles Gemeindebezogene steht in `region.py`. Die Seite ist in der Vorschau-Phase
 
 | Quelle | Lizenz | Stand der Prüfung |
 |---|---|---|
-| Zensus 2022, Gitterzellen 100 m (Einwohner, Anteil ab 65), Statistische Ämter des Bundes und der Länder | Open Data, freie Nutzung mit Quellenangabe (Wortlaut noch zu prüfen) | 16.12.2026 |
+| Zensus 2022, Gitterzellen 100 m (Einwohner; Alter in 5 Altersklassen, Spalte „65 und älter“ als Zahl), © Statistische Ämter des Bundes und der Länder | dl-de/by-2-0 (Datensatzbeschreibung), Stichtag 15.05.2022 | 16.12.2026 |
 | DELFI-Sollfahrplandaten (GTFS), opendata-oepnv.de, Anmeldung nötig | CC BY | 16.12.2026, Fahrpläne bis 31.03.2027 |
 | OpenStreetMap, Auszug Sachsen-Anhalt von Geofabrik und Overpass | © OpenStreetMap-Mitwirkende (ODbL) | 16.12.2026 |
 | Gemeindegrenze, VG250 | © GeoBasis-DE / BKG, dl-de/by-2-0 | Cache vom 21.11.2026 |
@@ -28,9 +28,10 @@ Genutzt werden `/api/v1/one-to-many` (zu Fuß, Rad, Auto) und `/api/experimental
 
 ## Offene Punkte
 
-- Zensus: Wortlaut des Quellenvermerks, Spaltennamen, Kennzeichen für gesperrte Werte und Koordinatensystem sind nur aus der
-  Datensatzbeschreibung (XLSX) oder dem ZIP zu bestätigen. Bisher nur Drittquellen (EPSG:3035).
-- Die Ab-65-Datei enthält einen Anteil, keine Zahl. Entscheidung nötig, ob eine Altersgruppen-Datei mit Zahlen besser passt.
+- Zensus: Lizenz (dl-de/by-2-0), Quellenvermerk, Spalten und EPSG:3035 sind aus den Datensatzbeschreibungen bestätigt.
+  „–“ in den Werte-Spalten heißt dort „genau Null oder auf Null geändert“ und wird als 0 gelesen. Gesperrte Werte
+  kommen in den Dateien nicht vor (andere Nicht-Zahlen würden als gesperrt gelesen). Offen: die Download-Adresse der
+  Bevölkerungszahl-Datei, und die amtliche Einwohnerzahl der Gemeinde (Zensus 2022) ist noch nicht aus einer Primärquelle belegt.
 - DELFI-GTFS: Anmeldung auf opendata-oepnv.de nötig; Download-URL, Dateiname und Version von CC BY sind offen.
 - Geofabrik-Auszug: nur von Hand laden (siehe oben).
 - MOTIS: Startbefehle und Serverwerte (z. B. Höchstzahl der Ziele) sind noch nicht geprüft.
@@ -38,7 +39,10 @@ Genutzt werden `/api/v1/one-to-many` (zu Fuß, Rad, Auto) und `/api/experimental
 
 ## Reihenfolge der Skripte
 
-Folgt mit den nächsten Aufgaben (Zensus-Zellen, Einrichtungen aus OSM, Wegezeiten, Ausgabe als JSON).
+1. `python scripts/simulator/zensus.py`: liest die Zensus-ZIPs aus `.cache/zensus/` und schreibt
+   `was-waere-wenn/niedere-boerde/zellen.json` (Zellen der Gemeinde mit Einwohnern, Ab-65 und Ortsteil).
+   Braucht die Caches `scripts/orte/.cache/` (Gemeindegrenze, Ortsteile, Ortspunkte).
+2. Folgt mit den nächsten Aufgaben (Einrichtungen aus OSM, Wegezeiten, Ausgabe als JSON).
 
 ## Neuberechnung
 

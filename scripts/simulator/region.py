@@ -29,19 +29,25 @@ MOTIS_URL = "http://localhost:8080"
 # Vorschau-Phase: noindex, keine Kachel, nicht in der Sitemap (öffentlich erst in Task 8)
 VORSCHAU = True
 
-# Dateinamen der Zensus-ZIPs in scripts/simulator/.cache/ (Gitter 100 m, EPSG:3035)
+# Dateinamen der Zensus-ZIPs in scripts/simulator/.cache/zensus/ (Gitter 100 m, EPSG:3035)
+# einwohner: Spalte „Einwohner“; ab65: Spalte „a65undaelter“ (Zahl der Personen ab 65, keine Anteilsdatei)
 ZENSUS_DATEIEN = {
     "einwohner": "Zensus2022_Bevoelkerungszahl.zip",
-    "ab65": "Anteil_ab_65-jaehrige_in_Gitterzellen.zip",
+    "ab65": "Alter_in_5_Altersklassen.zip",
 }
 
 QUELLEN = [
     {
-        "name": "Zensus 2022, Gitterzellen (Bevölkerungszahl, Anteil ab 65-Jährige)",
+        "name": "Zensus 2022, Gitterzellen 100 m (Bevölkerungszahl; Alter in 5 Altersklassen)",
         "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html",
-        # Lizenzwortlaut steht nur in der Datensatzbeschreibung (XLSX); hier der bestätigte Stand der Seite.
-        "lizenz": "Open Data, freie Nutzung mit Quellenangabe: Statistische Ämter des Bundes und der Länder (Wortlaut noch zu prüfen)",
-        "stand": "2026-12-16, Lizenzwortlaut offen",
+        # Wortlaut aus den Datensatzbeschreibungen (XLSX) beider ZIPs, geprüft 16.12.2026.
+        # Quellenvermerk dort: „© Statistische Ämter des Bundes und der Länder, 2024“ (Bevölkerungszahl)
+        # bzw. „… 2025“ (Altersklassen).
+        "lizenz": "© Statistische Ämter des Bundes und der Länder, Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+        "stand": "Stichtag 15.05.2022; Bevölkerungszahl Version 2 vom 30.09.2024, Altersklassen Version 2 vom 08.07.2025; geprüft 2026-12-16",
+        # Download der Altersklassen (laut Auftrag); die XLSX nennt keine URL. Die Adresse der Bevölkerungszahl
+        # ist nicht bestätigt, die Datei lag schon im Zwischenspeicher.
+        "download_alter": "https://www.destatis.de/static/DE/zensus/gitterdaten/Alter_in_5_Altersklassen.zip",
     },
     {
         "name": "DELFI Sollfahrplandaten (GTFS)",
