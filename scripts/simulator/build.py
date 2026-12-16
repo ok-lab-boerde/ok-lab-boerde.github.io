@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -55,6 +56,31 @@ def datum(iso: str) -> str:
     return f"{t[2]}.{t[1]}.{t[0]}" if len(t) == 3 and all(x.isdigit() for x in t) else iso
 
 
+WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+          "November", "Dezember"]
+
+
+def abfahrt_text(iso: str) -> str:
+    """2027-01-12T08:00:00+01:00 -> „Dienstag, 12. Januar 2027, 8:00 Uhr“."""
+    t = datetime.fromisoformat(iso)
+    return f"{WOCHENTAGE[t.weekday()]}, {t.day}. {MONATE[t.month - 1]} {t.year}, {t.hour}:{t.minute:02d} Uhr"
+
+
+def linien_ohne_wirkung(zeiten: dict) -> list[str]:
+    """Linien, deren Wegnehmen die Zeiten für Bus und Bahn gar nicht ändert (Datei gleich modi.oev)."""
+    oev = zeiten.get("modi", {}).get("oev")
+    pfad = DATEN / "linien.json"
+    if not oev or not pfad.exists():
+        return []
+    ohne = []
+    for linie in json.loads(pfad.read_text(encoding="utf-8")):
+        datei = DATEN / "ohne-linie" / f"{linie['route_id']}.json"
+        if datei.exists() and json.loads(datei.read_text(encoding="utf-8")).get("modi", {}).get("oev") == oev:
+            ohne.append(linie["route_id"])
+    return ohne
+
+
 def quellen_html(modi: set[str]) -> str:
     """Nur öffentliche Felder (name, url, lizenz, stand); „intern“ wird nie ausgegeben."""
     zeilen = []
@@ -71,17 +97,19 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
     n_zellen = len(zellen["zellen"])
     ortsteile = ", ".join(o["name"] for o in zellen["ortsteile"])
     begrenzt = zellen.get("ab65_begrenzt", 0)
-    abfahrt = region.OEV_ABFAHRT[:10]
     hat_oev = "oev" in zeiten.get("modi", {})
+    abfahrt = zeiten.get("abfahrt") or region.OEV_ABFAHRT
+    meta = json.dumps({"abfahrt_text": abfahrt_text(abfahrt) if hat_oev else "",
+                       "linien_ohne_wirkung": linien_ohne_wirkung(zeiten)}, ensure_ascii=False)
     arten_opt = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in ARTEN)
     schwellen_opt = "".join(f'<option value="{s}">{s} Minuten</option>' for s in region.SCHWELLEN_AUSWAHL)
     ot_opt = "".join(f'<option value="{i}">{e(o["name"])}</option>' for i, o in enumerate(zellen["ortsteile"]))
     modi_html = "".join(
         f'<label class="sim-radio"><input type="radio" name="sim-modus" value="{k}"> {e(t)}</label>'
         for k, t in VERKEHRSMITTEL)
-    oev_methode = (f"<li><strong>Bus und Bahn:</strong> Abfahrt an einem Dienstag um 8:00 Uhr an einem Schultag "
-                   f"außerhalb der Ferien ({e(datum(abfahrt))}), mit den Fußwegen zur Haltestelle und von dort "
-                   "zum Ziel.</li>\n" if hat_oev else "")
+    oev_methode = (f"<li><strong>Bus und Bahn:</strong> gerechnet für eine Abfahrt am {e(abfahrt_text(abfahrt))}, "
+                   "einem Schultag außerhalb der Ferien, mit den Fußwegen zur Haltestelle und von dort zum Ziel. "
+                   "Andere Tageszeiten rechnet der Simulator nicht.</li>\n" if hat_oev else "")
     oev_fehlt = ("" if hat_oev else
                  "<li><strong>Bus und Bahn</strong> sind noch nicht berechnet. Die Fahrpläne kommen als Nächstes "
                  "dazu, danach auch das Wegnehmen einzelner Buslinien.</li>\n")
@@ -94,6 +122,7 @@ def inhalt(zellen: dict, einr: dict, zeiten: dict) -> str:
 <p class="lead">Ein Gedankenspiel: Wie viele Menschen in der Gemeinde Niedere Börde erreichen eine Hausarztpraxis, eine Apotheke, ein Lebensmittelgeschäft, eine Grundschule oder eine Kita in kurzer Zeit? Und was ändert sich, wenn eine Einrichtung wegfällt oder eine dazukommt? Sie wählen selbst, was wegfällt. Beim Aufruf ist nichts weggenommen. Das ist keine echte Planung und keine angekündigte Schließung.</p>
 <p class="sim-vorschau"><strong>Vorschau.</strong> Diese Seite ist noch nicht öffentlich verlinkt. Die Liste der Einrichtungen wird noch geprüft.</p>
 <noscript><p class="sim-vorschau">Der Simulator rechnet im Browser und braucht dafür JavaScript.</p></noscript>
+<script type="application/json" id="sim-meta">{meta}</script>
 <p class="sim-hinweis" id="sim-hinweis" role="status" aria-live="polite" hidden></p>
 
 <form class="sim-bedienung" id="sim-form" aria-label="Gedankenspiel einstellen">

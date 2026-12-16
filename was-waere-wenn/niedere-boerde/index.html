@@ -51,6 +51,7 @@
 <p class="lead">Ein Gedankenspiel: Wie viele Menschen in der Gemeinde Niedere Börde erreichen eine Hausarztpraxis, eine Apotheke, ein Lebensmittelgeschäft, eine Grundschule oder eine Kita in kurzer Zeit? Und was ändert sich, wenn eine Einrichtung wegfällt oder eine dazukommt? Sie wählen selbst, was wegfällt. Beim Aufruf ist nichts weggenommen. Das ist keine echte Planung und keine angekündigte Schließung.</p>
 <p class="sim-vorschau"><strong>Vorschau.</strong> Diese Seite ist noch nicht öffentlich verlinkt. Die Liste der Einrichtungen wird noch geprüft.</p>
 <noscript><p class="sim-vorschau">Der Simulator rechnet im Browser und braucht dafür JavaScript.</p></noscript>
+<script type="application/json" id="sim-meta">{"abfahrt_text": "Dienstag, 12. Januar 2027, 8:00 Uhr", "linien_ohne_wirkung": ["630", "635", "638"]}</script>
 <p class="sim-hinweis" id="sim-hinweis" role="status" aria-live="polite" hidden></p>
 
 <form class="sim-bedienung" id="sim-form" aria-label="Gedankenspiel einstellen">
@@ -129,7 +130,7 @@
   <ul class="eintraege">
     <li><strong>Menschen:</strong> Zensus 2022, Gitter mit Zellen von 100 mal 100 Metern. Gezählt werden die 417 bewohnten Zellen in der Gemeinde, zusammen rund 6.900 Menschen. Ortsteile: Bleiche, Dahlenwarsleben, Groß Ammensleben, Gutenswegen, Jersleben, Klein Ammensleben, Meseberg, Samswegen, Vahldorf.</li>
     <li><strong>Wege:</strong> Für jede Zelle sind die Zeiten auf echten Wegen gerechnet, nicht in Luftlinie: zu Fuß, mit dem Rad und mit dem Auto über das Straßen- und Wegenetz aus OpenStreetMap. Gerechnet hat die freie Software MOTIS.</li>
-    <li><strong>Bus und Bahn:</strong> Abfahrt an einem Dienstag um 8:00 Uhr an einem Schultag außerhalb der Ferien (12.01.2027), mit den Fußwegen zur Haltestelle und von dort zum Ziel.</li>
+    <li><strong>Bus und Bahn:</strong> gerechnet für eine Abfahrt am Dienstag, 12. Januar 2027, 8:00 Uhr, einem Schultag außerhalb der Ferien, mit den Fußwegen zur Haltestelle und von dort zum Ziel. Andere Tageszeiten rechnet der Simulator nicht.</li>
     <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die 5 schnellsten Einrichtungen jeder Art. Sind alle 5 weggenommen, zählt die Zelle als nicht erreichbar.</li>
     <li><strong>Einrichtungen jenseits der Gemeindegrenze</strong> zählen mit, bis 25 Kilometer um die Gemeinde.</li>
     <li><strong>Neue Einrichtung:</strong> Sie steht an der Ortsmitte des gewählten Ortsteils. Es zählt die Zeit dorthin.</li>

@@ -22,6 +22,7 @@
   var sz = null;          // aktuelles Szenario
   var ortsteilName = {};  // Name -> Index
   var karte = null, zellLayer = [], markerLayer = null;
+  var meta = {};          // aus build.py: abfahrt_text, linien_ohne_wirkung
 
   // ---------- Hilfen ----------
 
@@ -72,6 +73,11 @@
 
   function ortVon(label) {
     return label.replace(/^\S+\s+/, "").replace(/\s+\d+$/, "");
+  }
+
+  function linienName(id) {
+    var l = (linien || []).filter(function (x) { return x.route_id === id; })[0];
+    return l ? l.kurzname : id;
   }
 
   function standardModus() {
@@ -139,7 +145,8 @@
     var lh = $("sim-linie-hinweis");
     if (!linien) lh.textContent = "Buslinien: Berechnung folgt.";
     else if (sz.modus !== "oev") lh.textContent = "Eine Buslinie wirkt nur bei Bus und Bahn.";
-    else lh.textContent = "Je Linie ist ein eigener Fahrplan ohne diese Linie gerechnet.";
+    else lh.textContent = "Je Linie ist ein eigener Fahrplan ohne diese Linie gerechnet" +
+      (meta.abfahrt_text ? ", mit Abfahrt " + meta.abfahrt_text + "." : ".");
   }
 
   // Einrichtungen, die für das gewählte Verkehrsmittel in irgendeiner Zelle zu den 5 schnellsten gehören.
@@ -287,10 +294,19 @@
 
     var x = vergleich(b);
     var leer = !sz.weg.length && !sz.neu.length && !sz.linie;
+    // Linie ohne jede Wirkung bei der gerechneten Abfahrt (in build.py aus den Daten bestimmt)
+    var linieOhne = sz.linie && sz.modus === "oev" && (meta.linien_ohne_wirkung || []).indexOf(sz.linie) >= 0;
+    var linieSatz = linieOhne ? "Ohne Linie " + linienName(sz.linie) + " ändern sich die Wegezeiten bei Abfahrt " +
+      (meta.abfahrt_text || "zur gerechneten Zeit") + " nicht. Zu anderen Tageszeiten kann die Linie wichtig sein; das rechnet der Simulator nicht." : "";
     if (leer) {
       box.appendChild(el("p", { class: "sim-satz" }, "Noch ist nichts weggenommen oder dazugekommen. Wählen Sie oben, was wegfallen oder dazukommen soll."));
     } else if (!x.weg.ew && !x.neu.ew) {
-      box.appendChild(el("p", { class: "sim-satz" }, "Keine Änderung: Wer vorher " + art.akk + " " + wie + " erreichen konnte, kann das auch nachher."));
+      if (linieOhne && !sz.weg.length && !sz.neu.length) {
+        box.appendChild(el("p", { class: "sim-satz" }, linieSatz));
+        linieSatz = "";
+      } else {
+        box.appendChild(el("p", { class: "sim-satz" }, "Keine Änderung: Wer vorher " + art.akk + " " + wie + " erreichen konnte, kann das auch nachher."));
+      }
     }
     if (x.weg.ew > 0) {
       box.appendChild(el("p", { class: "sim-satz" }, gross(menschen(x.weg.ew)) + " können " + art.akk + " nicht mehr " + wie + " erreichen" + ab65Teil(x.weg.ab65) + "."));
@@ -299,6 +315,10 @@
     if (x.neu.ew > 0) {
       box.appendChild(el("p", { class: "sim-satz" }, gross(menschen(x.neu.ew)) + " können " + art.akk + " neu " + wie + " erreichen" + ab65Teil(x.neu.ab65) + "."));
       box.appendChild(el("p", { class: "klein" }, "Sie wohnen in: " + ortsteilListe(x.neu.ot) + "."));
+    }
+    if (linieSatz) box.appendChild(el("p", { class: "klein" }, linieSatz));
+    if (sz.modus === "oev" && meta.abfahrt_text) {
+      box.appendChild(el("p", { class: "klein" }, "Gerechnet für Bus und Bahn mit Abfahrt " + meta.abfahrt_text + "."));
     }
     if (sz.linie && sz.modus !== "oev") {
       box.appendChild(el("p", { class: "klein" }, "Die gewählte Buslinie wirkt nur bei Bus und Bahn."));
@@ -547,6 +567,7 @@
 
   function start() {
     if (!R) { fehler(); return; }
+    try { meta = JSON.parse($("sim-meta").textContent) || {}; } catch (e) { meta = {}; }
     Promise.all([ladeJson("zellen.json"), ladeJson("einrichtungen.json"), ladeJson("zeiten.json")])
       .then(function (j) {
         daten = { zellen: j[0], einrichtungen: j[1].einrichtungen, zeiten: j[2].modi || {}, ohneLinie: {} };
