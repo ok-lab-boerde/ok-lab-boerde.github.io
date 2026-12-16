@@ -24,16 +24,4 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:vp-2864374@ok-lab-boerde.github.io
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Weinachtsfeier der Kinder
-LOCATION:Kindertagesstätte "Waldhäuschen" in Burgstall
-URL:https://www.elbe-heide.de/veranstaltungen/2864374/2026/12/15/weinachtsf
- eier-der-kinder
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2864374/2026/12/15/weinachtsfeier-der-kinder
-END:VEVENT
 END:VCALENDAR

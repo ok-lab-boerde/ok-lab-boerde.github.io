@@ -25,22 +25,54 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:si-5114@ok-lab-boerde.github.io
-DTSTAMP:20261214T000000Z
-DTSTART;TZID=Europe/Berlin:20261214T160000
-SUMMARY:Sitzung: Jugendstadtrat
-LOCATION:Stadt Wanzleben\, Raßbachplatz 1 (Beratungsraum Bibliothek)
-URL:https://ratsinfo.kitu-genossenschaft.de/wzl_bi/si0057.asp?__ksinr=5114
-DESCRIPTION:Quelle: Ratsinfo Wanzleben-Börde – https://ratsinfo.kitu-gen
- ossenschaft.de/wzl_bi/si0057.asp?__ksinr=5114
+UID:wz-2026-12-31t20-30-silvesterparty-auf-dem-dorfplatz-in-klein-wanzleben
+ @ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20261231T203000
+SUMMARY:Silvesterparty auf dem Dorfplatz in Klein Wanzleben
+LOCATION:Zuckerdorf Klein Wanzleben
+URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
+DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
+ .de/de/aktuelles/veranstaltungen.html
+END:VEVENT
+BEGIN:VEVENT
+UID:wz-2027-01-09t16-00-drei-k-nigs-gl-hen@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270109T160000
+DTEND;TZID=Europe/Berlin:20270109T210000
+SUMMARY:Drei – Königs -Glühen
+LOCATION:Auf dem Sportplatz Dreileben
+URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
+DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
+ .de/de/aktuelles/veranstaltungen.html
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t17-00-knutfest-klein-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 DTEND;TZID=Europe/Berlin:20270109T230000
 SUMMARY:Knutfest Klein Rodensleben
 LOCATION:An der Feuerwehr\, Klein Rodensleben
+URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
+DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
+ .de/de/aktuelles/veranstaltungen.html
+END:VEVENT
+BEGIN:VEVENT
+UID:wz-2027-01-16t19-00-karneval-in-domersleben@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270116T190000
+SUMMARY:Karneval in Domersleben
+LOCATION:Kulturhaus\, Domersleben
+URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
+DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
+ .de/de/aktuelles/veranstaltungen.html
+END:VEVENT
+BEGIN:VEVENT
+UID:wz-2027-01-30t19-00-karneval-in-gro-rodensleben@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270130T190000
+SUMMARY:Karneval in Groß Rodensleben
+LOCATION:Saal Groß Rodensleben Lange Straße 35 a
 URL:https://www.wanzleben-boerde.de/de/aktuelles/veranstaltungen.html
 DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
  .de/de/aktuelles/veranstaltungen.html
