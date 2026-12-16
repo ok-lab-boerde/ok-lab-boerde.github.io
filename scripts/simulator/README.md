@@ -48,7 +48,13 @@ sein als die Einwohnerzahl. Sie wird dann auf die Einwohnerzahl begrenzt; die Za
 1. `python scripts/simulator/zensus.py`: liest die Zensus-ZIPs aus `.cache/zensus/` und schreibt
    `was-waere-wenn/niedere-boerde/zellen.json` (Zellen der Gemeinde mit Einwohnern, Ab-65 und Ortsteil).
    Braucht die Caches `scripts/orte/.cache/` (Gemeindegrenze, Ortsteile, Ortspunkte).
-2. Folgt mit den nächsten Aufgaben (Einrichtungen aus OSM, Wegezeiten, Ausgabe als JSON).
+2. `python scripts/simulator/einrichtungen.py`: fragt Overpass (Gemeinde-Bounding-Box plus 25 km) nach Hausarztpraxen,
+   Apotheken, Lebensmittelgeschäften, Grundschulen und Kitas, behält alles bis 25 km um die Gemeindegrenze und schreibt
+   `was-waere-wenn/niedere-boerde/einrichtungen.json` (nur Label, keine Namen). Die Overpass-Antwort liegt in
+   `.cache/overpass_einrichtungen.json` und wird wiederverwendet; `--neu` fragt neu ab. Schreibt außerdem die private
+   Prüfliste `docs/auftraege/simulator-einrichtungen.md` im Hauptordner (nie committen). Hausarzt heißt:
+   Arztpraxis mit `healthcare:speciality` = `general`; Praxen ganz ohne Fachrichtung stehen nur in der Prüfliste.
+3. Folgt mit den nächsten Aufgaben (Wegezeiten, Ausgabe als JSON).
 
 ## Neuberechnung
 

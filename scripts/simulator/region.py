@@ -60,7 +60,7 @@ QUELLEN = [
         "name": "OpenStreetMap, Auszug Sachsen-Anhalt (Geofabrik) und Overpass",
         "url": "https://download.geofabrik.de/europe/germany/sachsen-anhalt.html",
         "lizenz": "© OpenStreetMap-Mitwirkende (ODbL)",
-        "stand": "2026-12-15 (Geofabrik-Auszug)",
+        "stand": "2026-12-15 (Geofabrik-Auszug); Einrichtungen per Overpass, OSM-Stand 2026-12-16",
     },
     {
         "name": "Gemeindegrenze Niedere Börde, VG250",
