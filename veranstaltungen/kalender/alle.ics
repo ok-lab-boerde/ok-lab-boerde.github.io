@@ -163,17 +163,6 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
  altungen/2990875/2026/12/20/weihnachtskonzert
 END:VEVENT
 BEGIN:VEVENT
-UID:vp-2883405@ok-lab-boerde.github.io
-DTSTAMP:20261216T000000Z
-DTSTART;TZID=Europe/Berlin:20261222T153000
-SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
-LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
-URL:https://www.elbe-heide.de/veranstaltungen/2883405/2026/12/22/lesenachmi
- ttag-fuer-kinder-mit-kaffeeklatsch
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2883405/2026/12/22/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-3000707@ok-lab-boerde.github.io
 DTSTAMP:20261216T000000Z
 DTSTART;TZID=Europe/Berlin:20261222T190000
@@ -352,15 +341,15 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
  nstaltungen/3021061/2027/01/10/traditionelle-dorfwanderung
 END:VEVENT
 BEGIN:VEVENT
-UID:vp-2996369@ok-lab-boerde.github.io
+UID:vp-2996363@ok-lab-boerde.github.io
 DTSTAMP:20261216T000000Z
 DTSTART;TZID=Europe/Berlin:20270112T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
-URL:https://www.elbe-heide.de/veranstaltungen/2996369/2027/01/12/lesenachmi
+URL:https://www.elbe-heide.de/veranstaltungen/2996363/2027/01/12/lesenachmi
  ttag-fuer-kinder-mit-kaffeeklatsch
 DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2996369/2027/01/12/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
+ ltungen/2996363/2027/01/12/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2848223@ok-lab-boerde.github.io
@@ -509,6 +498,28 @@ URL:https://www.landkreis-boerde.de/erleben/veranstaltungen/details/termin/
  das-andere-neujahrskonzert
 DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
  leben/veranstaltungen/details/termin/das-andere-neujahrskonzert
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-2833728@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270125T150000
+SUMMARY:Lesenachmittag für junggebliebene Frohnaturen
+LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
+URL:https://www.elbe-heide.de/veranstaltungen/2833728/2027/01/25/lesenachmi
+ ttag-fuer-junggebliebene-frohnaturen
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/2833728/2027/01/25/lesenachmittag-fuer-junggebliebene-frohnaturen
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-3031618@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270126T153000
+SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
+LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
+URL:https://www.elbe-heide.de/veranstaltungen/3031618/2027/01/26/lesenachmi
+ ttag-fuer-kinder-mit-kaffeeklatsch
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3031618/2027/01/26/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-holocaust-gedenktag-1@ok-lab-boerde.github.io
@@ -667,6 +678,17 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
  nstaltungen/3003382/2027/02/08/rosenmontagsumzug
 END:VEVENT
 BEGIN:VEVENT
+UID:vp-3031620@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270209T153000
+SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
+LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
+URL:https://www.elbe-heide.de/veranstaltungen/3031620/2027/02/09/lesenachmi
+ ttag-fuer-kinder-mit-kaffeeklatsch
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3031620/2027/02/09/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
+END:VEVENT
+BEGIN:VEVENT
 UID:lk-kulturcafe-13@ok-lab-boerde.github.io
 DTSTAMP:20261216T000000Z
 DTSTART;TZID=Europe/Berlin:20270210T140000
@@ -795,6 +817,17 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
  -serviert-von-unseren-schauspielschuelern
 END:VEVENT
 BEGIN:VEVENT
+UID:vp-3031621@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270223T153000
+SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
+LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
+URL:https://www.elbe-heide.de/veranstaltungen/3031621/2027/02/23/lesenachmi
+ ttag-fuer-kinder-mit-kaffeeklatsch
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3031621/2027/02/23/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
+END:VEVENT
+BEGIN:VEVENT
 UID:vp-3015389@ok-lab-boerde.github.io
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270226
@@ -883,6 +916,17 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
  ltungen/3011352/2027/03/07/zum-letzten-mal-manche-moegen-s-heisser-tickets
  -klicken-sie-hier-komoedie-von-sigrid-vorpahl-nach-b.-wilder-musik-d.-hoer
  old
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-3031622@ok-lab-boerde.github.io
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Berlin:20270309T153000
+SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
+LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
+URL:https://www.elbe-heide.de/veranstaltungen/3031622/2027/03/09/lesenachmi
+ ttag-fuer-kinder-mit-kaffeeklatsch
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3031622/2027/03/09/lesenachmittag-fuer-kinder-mit-kaffeeklatsch
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3026682@ok-lab-boerde.github.io
