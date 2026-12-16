@@ -66,6 +66,10 @@ Ergebnisse der Kommunal-, Landtags- und Bundestagswahlen auf Gemeindeebene, als 
 
 ---
 
+## 9. Meshtastic-Mesh in der Börde ✅ (Einstieg) 💡 (Abdeckungskarte)
+Textnachrichten per LoRa-Funk ohne Handynetz und Internet. Die Einstiegsseite `/mesh/` erklärt Technik, Nutzen und Einstellungen. Als Nächstes eine grobe Abdeckungskarte: wo in der Börde schon ein Mesh empfangen wird, nur als zusammengefasste Flächen, ohne Namen und genaue Standorte.
+- **Daten:** Empfangsdaten eigener Meshtastic-Geräte (Signalstärke, Hops), Meshtastic-Dokumentation.
+
 ## Wie geht's weiter?
 1. 2–3 Ideen auswählen, für die es Mitstreiter:innen gibt.
 2. Für jede gewählte Idee ein Issue mit Datenquelle, Ansprechpartner:in und nächstem Schritt anlegen.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meshtastic in der Börde: Nachrichten ohne Handynetz | OK Lab Börde</title>
+  <meta name="description" content="Was Meshtastic ist, wozu Funk-Mesh ohne Handynetz und Internet in der Börde taugt, wie Sie einsteigen und welche Einstellungen in Deutschland gelten.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oklab-boerde.de/mesh/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OK Lab Börde">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Meshtastic in der Börde: Nachrichten ohne Handynetz">
+  <meta property="og:description" content="Was Meshtastic ist, wozu Funk-Mesh ohne Handynetz und Internet in der Börde taugt, wie Sie einsteigen und welche Einstellungen in Deutschland gelten.">
+  <meta property="og:url" content="https://oklab-boerde.de/mesh/">
+  <meta property="og:image" content="https://oklab-boerde.de/assets/og-bild.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo und Schriftzug OK Lab Börde">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/orte.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Meshtastic in der Börde: Nachrichten ohne Handynetz", "inLanguage": "de", "url": "https://oklab-boerde.de/mesh/", "about": "Meshtastic, LoRa-Mesh-Funk im Landkreis Börde", "publisher": {"@type": "Organization", "name": "OK Lab Börde", "url": "https://oklab-boerde.de/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist Meshtastic in Deutschland erlaubt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Meshtastic nutzt ein Frequenzband, das in Europa ohne Lizenz und ohne Anmeldung genutzt werden darf. Dafür sind Sendeleistung und Sendezeit begrenzt. Mit der Region EU_868 hält die Firmware diese Grenzen ein."}}, {"@type": "Question", "name": "Wie weit reicht ein Gerät?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vor allem von der Höhe der Antenne ab. Zwischen zwei Geräten in Bodennähe sind es oft nur wenige Kilometer, in Häusern noch weniger. Von einem Dach, Turm oder Hügel aus reicht ein Gerät deutlich weiter. In der flachen Börde helfen schon wenige hoch angebrachte Geräte, die Nachrichten weitergeben."}}, {"@type": "Question", "name": "Brauche ich Internet, eine SIM-Karte oder einen Vertrag?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Geräte funken direkt miteinander. Das Smartphone verbindet sich nur per Bluetooth mit dem eigenen Gerät und dient als Tastatur und Bildschirm. Laufende Kosten gibt es nicht."}}, {"@type": "Question", "name": "Kann jemand meine Nachrichten mitlesen?", "acceptedAnswer": {"@type": "Answer", "text": "Auf dem voreingestellten Hauptkanal ja: Sein Schlüssel ist öffentlich bekannt, alle Geräte können ihn lesen. Direktnachrichten an ein bestimmtes Gerät sind dagegen Ende-zu-Ende verschlüsselt. Für eine Gruppe lässt sich ein eigener Kanal mit eigenem Schlüssel anlegen."}}, {"@type": "Question", "name": "Ersetzt Meshtastic den Notruf?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Meshtastic ist kein Notrufsystem, und niemand ist verpflichtet, Nachrichten zu lesen oder weiterzugeben. Wenn das Telefon funktioniert, wählen Sie im Notfall 112. Bei einem Stromausfall kann das Mesh helfen, Familie, Nachbarn oder den Verein zu erreichen."}}, {"@type": "Question", "name": "Was ist der Unterschied zu LoRaWAN und The Things Network?", "acceptedAnswer": {"@type": "Answer", "text": "Beide nutzen dieselbe Funktechnik LoRa. LoRaWAN bringt Messwerte von Sensoren über feste Gateways ins Internet. Meshtastic verbindet Geräte direkt miteinander, ohne Gateway und ohne Internet, und ist für Textnachrichten gedacht."}}, {"@type": "Question", "name": "Zeigt das OK Lab, wo Geräte in der Börde stehen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Namen und genaue Positionen der Geräte gehören oft zu Privatleuten. Wir planen höchstens eine grobe Abdeckungskarte, die zeigt, in welchen Gegenden schon ein Mesh empfangen wird, ohne Namen und ohne genaue Orte."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://oklab-boerde.de/"}, {"@type": "ListItem", "position": 2, "name": "Meshtastic", "item": "https://oklab-boerde.de/mesh/"}]}</script>
+  <link rel="stylesheet" href="/assets/mesh.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>OK Lab <b>Börde</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/betriebe/">Betriebe</a></li>
+          <li><a href="/orte/">Orte</a></li>
+          <li><a href="/#projekte">Projekte</a></li>
+          <li><a href="/#mitmachen">Mitmachen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap orte-main">
+    <nav class="krumen" aria-label="Brotkrümelnavigation"><a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Meshtastic</span></nav>
+<header class="ms-kopf">
+  <h1>Meshtastic in der Börde: Nachrichten ohne Handynetz</h1>
+  <p class="lead">Kleine Funkgeräte, die Textnachrichten von Gerät zu Gerät weiterreichen, ohne Mobilfunk, ohne Internet und ohne Vertrag. Diese Seite erklärt, was Meshtastic ist, wozu es im Landkreis Börde taugt und wie Sie einsteigen.</p>
+</header>
+
+<section class="ms-text" aria-labelledby="ms-was">
+  <h2 id="ms-was">Was ist Meshtastic?</h2>
+  <p>Meshtastic ist freie Software für kleine Funkplatinen. Die Geräte nutzen <strong>LoRa</strong>, eine Funktechnik für große Reichweite bei sehr wenig Strom. Dafür ist sie langsam: Es passen nur kurze Texte hindurch, keine Fotos und keine Sprache.</p>
+  <p>Jedes Gerät empfängt Nachrichten und gibt sie an andere Geräte in Reichweite weiter. So entsteht ein <strong>Mesh</strong>, ein Netz ohne Mittelpunkt: Fällt ein Gerät aus, laufen die Nachrichten über andere. Bedient wird das Gerät meist mit der Meshtastic-App auf dem Smartphone, verbunden per Bluetooth.</p>
+  <p>Die Firmware ist Open Source unter der Lizenz GPL-3.0 (<a href="https://github.com/meshtastic/firmware">Quellcode auf GitHub</a>). Hinter Meshtastic steht keine Firma, die Geld für den Betrieb verlangt.</p>
+</section>
+
+<section class="ms-text" aria-labelledby="ms-wozu">
+  <h2 id="ms-wozu">Wozu in der Börde?</h2>
+  <ul>
+    <li><strong>Funklöcher:</strong> Zwischen den Dörfern, in der Colbitz-Letzlinger Heide, im Flechtinger Höhenzug oder im Drömling ist das Handynetz nicht überall gut. Das Mesh braucht keinen Sendemast.</li>
+    <li><strong>Stromausfall:</strong> Die Geräte brauchen so wenig Strom, dass eine Powerbank oder ein kleines Solarmodul tagelang reicht. Wenn Handynetz und Internet ausfallen, bleibt das Mesh in Betrieb.</li>
+    <li><strong>Draußen unterwegs:</strong> Auf dem Feld, beim Wandern, Radfahren oder bei Veranstaltungen kann eine Gruppe auf einem eigenen Kanal Kontakt halten.</li>
+    <li><strong>Technik lernen:</strong> Funk, Antennen, Verschlüsselung und Netze lassen sich hier anfassen und ausprobieren, auch in der Schule oder im Verein.</li>
+  </ul>
+  <p>Die flache Börde ist für Funk günstig: Wenige Hindernisse, und ein Gerät auf einem Dach oder Turm erreicht viele Orte. Damit ein Mesh trägt, braucht es aber Menschen, die Geräte dauerhaft laufen lassen, am besten erhöht und mit Strom versorgt.</p>
+  <p>Auch das Land Sachsen-Anhalt hat die Idee entdeckt: Ein Notrufnetz auf Basis von Meshtastic aus dem Burgenlandkreis hat den CIO-Innovationswettbewerb des Landes 2026 gewonnen (<a href="https://mid.sachsen-anhalt.de/fileadmin/tsa_rssinclude/ministerium-fuer-infrastruktur-und-digitales_06_06_2026_pressemitteilung_sachsen-anhalter-gewinnt-cio-innovationswettbewerb-2026.pdf">Pressemitteilung des Ministeriums, PDF</a>).</p>
+</section>
+
+<section class="ms-text" aria-labelledby="ms-start">
+  <h2 id="ms-start">So steigen Sie ein</h2>
+  <ol class="ms-schritte">
+    <li><strong>Gerät besorgen.</strong> Meshtastic läuft auf vielen Platinen verschiedener Hersteller. Wichtig ist die Ausführung für 868 MHz und eine passende Antenne. Welche Geräte unterstützt werden, steht in der <a href="https://meshtastic.org/docs/hardware/devices/">Geräteliste von Meshtastic</a>.</li>
+    <li><strong>Firmware aufspielen.</strong> Das geht im Browser mit dem <a href="https://flasher.meshtastic.org/">Meshtastic Web Flasher</a>, über ein USB-Kabel. Viele Geräte werden schon mit Meshtastic verkauft.</li>
+    <li><strong>App verbinden.</strong> Die Meshtastic-App gibt es für Android und iPhone. Sie verbindet sich per Bluetooth mit dem Gerät.</li>
+    <li><strong>Region einstellen.</strong> Als Region <strong>EU_868</strong> wählen. Ohne Region sendet das Gerät nicht. Die Voreinstellung LongFast nicht ändern, sonst hören Sie die anderen Geräte nicht.</li>
+    <li><strong>Namen und Position festlegen.</strong> Einen Namen wählen, der nicht Ihren vollen Namen oder Ihre Adresse verrät. Steht das Gerät zu Hause, die Position ungenau stellen oder gar nicht senden (siehe unten).</li>
+  </ol>
+  <p>Sendet das Gerät zum ersten Mal, tauchen in der App nach und nach andere Geräte in Reichweite auf. Bleibt die Liste leer, hilft ein höherer Standort oder eine bessere Antenne.</p>
+</section>
+
+<section aria-labelledby="ms-werte">
+  <h2 id="ms-werte">Die Einstellungen für Deutschland</h2>
+  <p>Die Werte stammen aus der Meshtastic-Dokumentation (Stand Dezember 2026). Die Firmware hält sie mit der Region EU_868 von selbst ein.</p>
+  <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Tabelle: Meshtastic-Einstellungen für Deutschland">
+  <table class="daten links ms-tabelle"><thead><tr><th scope="col">Einstellung</th><th scope="col">Wert</th><th scope="col">Quelle</th></tr></thead><tbody><tr><th scope="row">Region</th><td><strong>EU_868</strong><span class="ms-hinweis">Für Deutschland vorgesehen. EU_433 ist auch erlaubt, darf aber nur mit viel weniger Leistung senden.</span></td><td><a href="https://meshtastic.org/docs/configuration/region-by-country/">Doku</a></td></tr><tr><th scope="row">Frequenz</th><td><strong>869,525 MHz</strong><span class="ms-hinweis">Die Mitte des Kanals, den die Voreinstellung LongFast in Europa nutzt. Alle Geräte mit Werkseinstellung treffen sich hier.</span></td><td><a href="https://meshtastic.org/docs/overview/radio-settings/">Doku</a></td></tr><tr><th scope="row">Frequenzbereich</th><td><strong>869,4 bis 869,65 MHz</strong><span class="ms-hinweis">Ein schmales Band, das in Europa ohne Lizenz genutzt werden darf.</span></td><td><a href="https://meshtastic.org/docs/configuration/radio/lora/">Doku</a></td></tr><tr><th scope="row">Sendeleistung</th><td><strong>höchstens 27 dBm (0,5 Watt)</strong><span class="ms-hinweis">Grenze für dieses Band. Viele Geräte senden mit weniger.</span></td><td><a href="https://meshtastic.org/docs/configuration/radio/lora/">Doku</a></td></tr><tr><th scope="row">Sendezeit</th><td><strong>höchstens 10 Prozent</strong><span class="ms-hinweis">Jedes Gerät darf in einer Stunde höchstens sechs Minuten senden. Die Firmware achtet selbst darauf.</span></td><td><a href="https://meshtastic.org/docs/configuration/radio/lora/">Doku</a></td></tr><tr><th scope="row">Voreinstellung</th><td><strong>LongFast</strong><span class="ms-hinweis">Gute Mischung aus Reichweite und Tempo, etwa 1 Kilobit pro Sekunde. Für kurze Textnachrichten reicht das.</span></td><td><a href="https://meshtastic.org/docs/overview/radio-settings/">Doku</a></td></tr><tr><th scope="row">Weiterleitungen</th><td><strong>3</strong><span class="ms-hinweis">So oft wird eine Nachricht höchstens von anderen Geräten weitergegeben (Hops).</span></td><td><a href="https://meshtastic.org/docs/configuration/radio/lora/">Doku</a></td></tr></tbody></table></div>
+</section>
+
+<section class="ms-text" aria-labelledby="ms-schutz">
+  <h2 id="ms-schutz">Datenschutz und Sicherheit</h2>
+  <ul>
+    <li><strong>Der Hauptkanal ist öffentlich.</strong> Sein Schlüssel ist bekannt, jedes Gerät kann mitlesen (<a href="https://meshtastic.org/docs/overview/encryption/">Doku zur Verschlüsselung</a>). Dort nichts Vertrauliches schreiben.</li>
+    <li><strong>Direktnachrichten sind verschlüsselt.</strong> Nachrichten an ein einzelnes Gerät kann nur dieses lesen. Für eine Gruppe lässt sich ein eigener Kanal mit eigenem Schlüssel anlegen.</li>
+    <li><strong>Die Position ist sichtbar.</strong> Viele Geräte senden regelmäßig ihren Standort, und alle in Reichweite sehen ihn. Für ein Gerät zu Hause die Genauigkeit der Position herabsetzen oder das Senden der Position abschalten.</li>
+    <li><strong>Geräte hören auch Fremde.</strong> Wer ein Gerät betreibt, sieht Namen und Signale anderer Geräte. Diese Angaben bitte nicht sammeln oder veröffentlichen.</li>
+  </ul>
+</section>
+
+<section class="ms-text" aria-labelledby="ms-wer">
+  <h2 id="ms-wer">Wer macht mit?</h2>
+  <p>Eine feste Meshtastic-Gruppe für die Börde oder Magdeburg kennen wir noch nicht. Regionale Gruppen in Deutschland stehen in der <a href="https://meshtastic.org/docs/community/local-groups">Liste der lokalen Gruppen</a> bei Meshtastic. Wer in der Börde ein Gerät betreibt oder aufstellen möchte, kann sich gern über unsere <a href="/feedback/">Feedback-Seite</a> melden. Wir veröffentlichen dabei keine Namen und keine Standorte.</p>
+  <p>Als Nächstes möchte das OK Lab eine grobe Abdeckungskarte bauen: In welchen Gegenden der Börde wird schon ein Mesh empfangen, und wo fehlt es noch? Dabei zeigen wir nur zusammengefasste Flächen, keine einzelnen Geräte.</p>
+</section>
+
+<section class="ms-text" aria-labelledby="ms-faq">
+  <h2 id="ms-faq">Häufige Fragen</h2>
+  <div class="ms-faq"><details><summary>Ist Meshtastic in Deutschland erlaubt?</summary><p>Ja. Meshtastic nutzt ein Frequenzband, das in Europa ohne Lizenz und ohne Anmeldung genutzt werden darf. Dafür sind Sendeleistung und Sendezeit begrenzt. Mit der Region EU_868 hält die Firmware diese Grenzen ein.</p></details><details><summary>Wie weit reicht ein Gerät?</summary><p>Das hängt vor allem von der Höhe der Antenne ab. Zwischen zwei Geräten in Bodennähe sind es oft nur wenige Kilometer, in Häusern noch weniger. Von einem Dach, Turm oder Hügel aus reicht ein Gerät deutlich weiter. In der flachen Börde helfen schon wenige hoch angebrachte Geräte, die Nachrichten weitergeben.</p></details><details><summary>Brauche ich Internet, eine SIM-Karte oder einen Vertrag?</summary><p>Nein. Die Geräte funken direkt miteinander. Das Smartphone verbindet sich nur per Bluetooth mit dem eigenen Gerät und dient als Tastatur und Bildschirm. Laufende Kosten gibt es nicht.</p></details><details><summary>Kann jemand meine Nachrichten mitlesen?</summary><p>Auf dem voreingestellten Hauptkanal ja: Sein Schlüssel ist öffentlich bekannt, alle Geräte können ihn lesen. Direktnachrichten an ein bestimmtes Gerät sind dagegen Ende-zu-Ende verschlüsselt. Für eine Gruppe lässt sich ein eigener Kanal mit eigenem Schlüssel anlegen.</p></details><details><summary>Ersetzt Meshtastic den Notruf?</summary><p>Nein. Meshtastic ist kein Notrufsystem, und niemand ist verpflichtet, Nachrichten zu lesen oder weiterzugeben. Wenn das Telefon funktioniert, wählen Sie im Notfall 112. Bei einem Stromausfall kann das Mesh helfen, Familie, Nachbarn oder den Verein zu erreichen.</p></details><details><summary>Was ist der Unterschied zu LoRaWAN und The Things Network?</summary><p>Beide nutzen dieselbe Funktechnik LoRa. LoRaWAN bringt Messwerte von Sensoren über feste Gateways ins Internet. Meshtastic verbindet Geräte direkt miteinander, ohne Gateway und ohne Internet, und ist für Textnachrichten gedacht.</p></details><details><summary>Zeigt das OK Lab, wo Geräte in der Börde stehen?</summary><p>Nein. Namen und genaue Positionen der Geräte gehören oft zu Privatleuten. Wir planen höchstens eine grobe Abdeckungskarte, die zeigt, in welchen Gegenden schon ein Mesh empfangen wird, ohne Namen und ohne genaue Orte.</p></details></div>
+</section>
+    <p class="quelle">Technische Angaben: <a href="https://meshtastic.org/docs/">Meshtastic-Dokumentation</a>, Stand Dezember 2026. Ohne Gewähr. Meshtastic® ist eine eingetragene Marke von Meshtastic LLC.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>OK Lab Börde</strong></p>
+        <p>Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten aus OpenStreetMap unter ODbL.</p>
+      </div>
+      <ul aria-label="Projekte"><li><a href="/veranstaltungen/">Veranstaltungen</a></li><li><a href="/feuerwehr/">Feuerwehren</a></li><li><a href="/duerre/">Dürremonitor</a></li><li><a href="/wahlen/">Wahlatlas</a></li><li><a href="/quiz/">Börde-Quiz</a></li><li><a href="/luecken/">Datenlücken</a></li><li><a href="/mesh/">Meshtastic</a></li><li><a href="/leben/">Leben in der Börde</a></li><li><a href="/regional/">Hofläden</a></li><li><a href="/zeitschichten/">Zeitschichten</a></li><li><a href="/unfallatlas/">Unfallatlas</a></li><li><a href="/energiewende/">Energiewende</a></li><li><a href="/ratskarte/">Ratskarte</a></li></ul>
+      <ul>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://github.com/ok-lab-boerde/ok-lab-boerde.github.io">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+  
+</body>
+</html>

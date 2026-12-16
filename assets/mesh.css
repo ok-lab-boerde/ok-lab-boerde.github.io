@@ -1,0 +1,12 @@
+/* Meshtastic in der Börde */
+.ms-kopf h1 { color: var(--blue); }
+.ms-kopf .lead { color: var(--muted); max-width: 46em; }
+.ms-text p, .ms-text ul, .ms-text ol { max-width: 46em; }
+.ms-text li { margin: 0 0 8px; }
+.ms-schritte { padding-left: 1.4em; }
+.ms-hinweis { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; font-weight: 400; }
+.ms-tabelle th[scope="row"] { min-width: 8em; }
+.ms-tabelle td:nth-child(2) { min-width: 16em; }
+.ms-faq details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+.ms-faq summary { font-weight: 600; cursor: pointer; }
+.ms-faq p { margin: 8px 0 2px; }

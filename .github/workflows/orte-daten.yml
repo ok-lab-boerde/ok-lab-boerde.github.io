@@ -32,6 +32,9 @@ jobs:
       - name: Datenlücken
         run: python scripts/luecken/build.py
 
+      - name: Meshtastic-Seite
+        run: python scripts/mesh/build.py
+
       - name: Ortsliste für den Veranstaltungskalender
         run: python scripts/veranstaltungen/build.py --nur-orte
 
@@ -50,7 +53,7 @@ jobs:
 
       - name: Änderungen committen
         run: |
-          git add -A betriebe orte leben regional feuerwehr ratskarte luecken sitemap.xml scripts/veranstaltungen/orte.json
+          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh sitemap.xml scripts/veranstaltungen/orte.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0
