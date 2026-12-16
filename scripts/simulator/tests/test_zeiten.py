@@ -27,6 +27,14 @@ class HilfenTest(unittest.TestCase):
         # Sekunden -> Minuten; leeres Objekt = keine Route
         self.assertEqual(zeiten.minuten_aus_antwort([{"duration": 600}, {}, {"duration": 91}]), [10.0, None, 91 / 60])
 
+    def test_antwortlaenge_falsch_gibt_klare_meldung(self):
+        with self.assertRaises(RuntimeError) as ctx:
+            zeiten.minuten_aus_antwort([{"duration": 60}], 3, "Zelle 7, Modus rad")
+        self.assertIn("Zelle 7, Modus rad", str(ctx.exception))
+        with self.assertRaises(RuntimeError) as ctx:
+            zeiten.minuten_aus_antwort({"error": "x"}, 3, "Zelle 2, Modus auto")
+        self.assertIn("Zelle 2, Modus auto", str(ctx.exception))
+
     def test_minuten_oev_minimum(self):
         antwort = {
             "street_durations": [{"duration": 1200}, {}, {}],

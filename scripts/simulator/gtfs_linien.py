@@ -15,6 +15,9 @@ import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "orte"))
+import geo  # scripts/orte/geo.py
+
 
 def _ist_bus(route_type: str) -> bool:
     """Bus: route_type 3 oder erweiterte Typen 700–799."""
@@ -51,9 +54,11 @@ def _tabelle(z: zipfile.ZipFile, name: str):
     return spalten, felder()
 
 
-def linien_im_gebiet(gtfs_zip: Path, bbox) -> list[dict]:
+def linien_im_gebiet(gtfs_zip: Path, bbox, polys=None) -> list[dict]:
     """Bus-Routen mit mindestens einer Haltestelle in bbox = (lon_min, lat_min, lon_max, lat_max).
 
+    polys (optional, Gemeindegrenze als Liste von Polygonen): zählt nur Haltestellen, die wirklich
+    darin liegen; die bbox bleibt als schneller Vorfilter.
     Rückgabe: [{"route_id", "kurzname", "haltestellen_im_gebiet"}], sortiert nach route_id.
     """
     lon0, lat0, lon1, lat1 = bbox
@@ -65,14 +70,17 @@ def linien_im_gebiet(gtfs_zip: Path, bbox) -> list[dict]:
                 lat, lon = float(f[sp["stop_lat"]]), float(f[sp["stop_lon"]])
             except (ValueError, IndexError):
                 continue
-            if lon0 <= lon <= lon1 and lat0 <= lat <= lat1:
+            if lon0 <= lon <= lon1 and lat0 <= lat <= lat1 and \
+                    (polys is None or geo.punkt_in_multipolygon(lon, lat, polys)):
                 drin.add(f[sp["stop_id"]])
 
         sp, zeilen = _tabelle(z, "routes.txt")
         bus = {}
         for f, _ in zeilen:
             if _ist_bus(f[sp["route_type"]]):
-                bus[f[sp["route_id"]]] = f[sp["route_short_name"]] if "route_short_name" in sp else ""
+                kurz = f[sp["route_short_name"]].strip() if "route_short_name" in sp and len(f) > sp["route_short_name"] else ""
+                lang = f[sp["route_long_name"]].strip() if "route_long_name" in sp and len(f) > sp["route_long_name"] else ""
+                bus[f[sp["route_id"]]] = kurz or lang
 
         sp, zeilen = _tabelle(z, "trips.txt")
         trip_route = {f[sp["trip_id"]]: f[sp["route_id"]] for f, _ in zeilen if f[sp["route_id"]] in bus}
@@ -122,7 +130,8 @@ def main() -> int:
     sub = ap.add_subparsers(dest="befehl", required=True)
     a = sub.add_parser("linien", help="Buslinien im Gebiet als JSON ausgeben")
     a.add_argument("gtfs", type=Path)
-    a.add_argument("--bbox", type=float, nargs=4, metavar=("LON0", "LAT0", "LON1", "LAT1"), required=True)
+    a.add_argument("--bbox", type=float, nargs=4, metavar=("LON0", "LAT0", "LON1", "LAT1"),
+                   help="Vorfilter; ohne Angabe die Box der Gemeindegrenze")
     a.add_argument("--out", type=Path)
     b = sub.add_parser("ohne", help="GTFS ohne eine Linie schreiben")
     b.add_argument("gtfs", type=Path)
@@ -130,7 +139,10 @@ def main() -> int:
     b.add_argument("out", type=Path)
     args = ap.parse_args()
     if args.befehl == "linien":
-        text = json.dumps(linien_im_gebiet(args.gtfs, tuple(args.bbox)), ensure_ascii=False, indent=1)
+        import zensus  # Gemeindegrenze wie in zensus.py laden
+        polys = zensus.gemeinde_laden()
+        bbox = tuple(args.bbox) if args.bbox else tuple(geo.bbox(polys))
+        text = json.dumps(linien_im_gebiet(args.gtfs, bbox, polys), ensure_ascii=False, indent=1)
         if args.out:
             args.out.write_text(text, encoding="utf-8")
         else:

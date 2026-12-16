@@ -53,6 +53,24 @@ class GtfsLinienTest(unittest.TestCase):
         self.assertEqual([l["route_id"] for l in linien], ["A", "D"])
         self.assertEqual(linien[0], {"route_id": "A", "kurzname": "100", "haltestellen_im_gebiet": 1})
 
+    def test_polygon_schliesst_haltestelle_in_box_aus(self):
+        # Dreieck in der Box, das s1 (52.20, 11.50) nicht enthält
+        poly = [[[[11.41, 52.11], [11.45, 52.11], [11.45, 52.15], [11.41, 52.11]]]]
+        self.assertEqual(gtfs_linien.linien_im_gebiet(self.gtfs, BBOX, poly), [])
+        # Viereck um s1 zählt wieder
+        poly = [[[[11.45, 52.15], [11.55, 52.15], [11.55, 52.25], [11.45, 52.25], [11.45, 52.15]]]]
+        self.assertEqual([l["route_id"] for l in gtfs_linien.linien_im_gebiet(self.gtfs, BBOX, poly)], ["A", "D"])
+
+    def test_kurzname_faellt_auf_langnamen_zurueck(self):
+        d = self.dir / "lang.zip"
+        mod = dict(DATEIEN)
+        mod["routes.txt"] = ("route_id,agency_id,route_short_name,route_long_name,route_type\n"
+                             "A,x,,Linie Lang,3\n")
+        with zipfile.ZipFile(d, "w") as z:
+            for n, t in mod.items():
+                z.writestr(n, t)
+        self.assertEqual(gtfs_linien.linien_im_gebiet(d, BBOX)[0]["kurzname"], "Linie Lang")
+
     def test_ohne_linie(self):
         aus = self.dir / "ohne.zip"
         gtfs_linien.gtfs_ohne_linie(self.gtfs, "A", aus)

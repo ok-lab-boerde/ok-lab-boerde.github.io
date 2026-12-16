@@ -13,13 +13,14 @@ Der Fortschritt liegt in .cache/zeiten-<name>.json; ein abgebrochener Lauf setzt
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
 
@@ -60,8 +61,15 @@ def ort_param(lon: float, lat: float) -> str:
     return f"{lat};{lon}"
 
 
-def minuten_aus_antwort(antwort: list) -> list:
-    """one-to-many: [{duration: s} | {}] -> Minuten oder None, Reihenfolge wie `many`."""
+def minuten_aus_antwort(antwort, erwartet: int | None = None, wo: str = "") -> list:
+    """one-to-many: [{duration: s} | {}] -> Minuten oder None, Reihenfolge wie `many`.
+
+    Prüft Typ und Länge (erwartet) und nennt bei Abweichung `wo` (Zelle und Modus) in der Meldung.
+    """
+    if not isinstance(antwort, list):
+        raise RuntimeError(f"MOTIS-Antwort ist keine Liste ({wo}): {str(antwort)[:200]}")
+    if erwartet is not None and len(antwort) != erwartet:
+        raise RuntimeError(f"MOTIS-Antwort hat {len(antwort)} statt {erwartet} Einträge ({wo})")
     return [a["duration"] / 60 if a and a.get("duration") is not None else None for a in antwort]
 
 
@@ -112,25 +120,34 @@ def _anfrage(req, versuche: int = 4):
             time.sleep(2 * (v + 1))
 
 
-def abfrage_strasse(modus: str, zelle: tuple, ziele: list) -> list:
+def abfrage_strasse(modus: str, zelle: tuple, ziele: list, zellen_nr: int | str = "?") -> list:
     """Zeiten (Minuten|None) von der Zelle zu allen Zielen für fuss/rad/auto."""
     antwort = _post("/api/v1/one-to-many", {
         "one": ort_param(*zelle), "many": [ort_param(*z) for z in ziele], "mode": MODUS_MOTIS[modus],
         "max": HOCHSTZEIT_MIN * 60, "maxMatchingDistance": MATCHING_M, "arriveBy": False})
-    return minuten_aus_antwort(antwort)
+    return minuten_aus_antwort(antwort, len(ziele), f"Zelle {zellen_nr}, Modus {modus}")
 
 
-def abfrage_oev(zelle: tuple, ziele: list) -> list:
+def abfrage_oev(zelle: tuple, ziele: list, zellen_nr: int | str = "?") -> list:
     """Bus und Bahn (UNGETESTET gegen echten Server, nur nach der API-Beschreibung gebaut)."""
     antwort = _post("/api/experimental/one-to-many-intermodal", {
         "one": ort_param(*zelle), "many": [ort_param(*z) for z in ziele],
         "time": region.OEV_ABFAHRT, "arriveBy": False, "maxTravelTime": HOCHSTZEIT_MIN,
         "maxMatchingDistance": MATCHING_M, "preTransitModes": ["WALK"], "postTransitModes": ["WALK"],
         "directMode": "WALK"})
+    if not isinstance(antwort, dict) or "street_durations" not in antwort and "transit_durations" not in antwort:
+        raise RuntimeError(f"MOTIS-Antwort ohne Dauern (Zelle {zellen_nr}, Modus oev): {str(antwort)[:200]}")
     return minuten_aus_oev(antwort, len(ziele))
 
 
 # ---------- Lauf ----------
+
+def eingabe_hash() -> str:
+    h = hashlib.sha256()
+    for n in ("zellen.json", "einrichtungen.json"):
+        h.update((DATEN / n).read_bytes())
+    return h.hexdigest()[:16]
+
 
 def lade_eingaben():
     z = json.loads((DATEN / "zellen.json").read_text(encoding="utf-8"))
@@ -145,10 +162,12 @@ def rechne_modus(modus: str, zellen: dict, einr: dict, cache_pfad: Path, limit: 
     kat_idx = {k: [i for i, e in enumerate(liste) if e["kat"] == k] for k in region.KATEGORIEN}
     schluessel = {"zellen": len(zellen["zellen"]), "einrichtungen": len(liste), "stand": einr.get("stand"),
                   "abfahrt": region.OEV_ABFAHRT if modus == "oev" else None}
+    eingabe = eingabe_hash()
     fertig: dict[str, dict] = {}
     if cache_pfad.exists():
         c = json.loads(cache_pfad.read_text(encoding="utf-8"))
-        if c.get("schluessel") == schluessel:
+        # Alter Cache ohne "eingabe" (vor dem Hash) wird einmalig übernommen und dann mit Hash gespeichert.
+        if c.get("schluessel") == schluessel and c.get("eingabe", eingabe) == eingabe:
             fertig = c["zeilen"]
         else:
             print(f"  Cache {cache_pfad.name} passt nicht zu den Eingaben und wird verworfen")
@@ -158,24 +177,33 @@ def rechne_modus(modus: str, zellen: dict, einr: dict, cache_pfad: Path, limit: 
     def einzel(i: int):
         zl = zellen["zellen"][i]
         pos = (zl[0], zl[1])
-        m = abfrage_oev(pos, ziele) if modus == "oev" else abfrage_strasse(modus, pos, ziele)
+        m = abfrage_oev(pos, ziele, i) if modus == "oev" else abfrage_strasse(modus, pos, ziele, i)
         return i, zeile(m, kat_idx, len(liste), region.TOP_K)
 
     def sichern():
         cache_pfad.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache_pfad.with_suffix(".tmp")
-        tmp.write_text(json.dumps({"schluessel": schluessel, "zeilen": fertig}), encoding="utf-8")
+        tmp.write_text(json.dumps({"schluessel": schluessel, "eingabe": eingabe, "zeilen": fertig}), encoding="utf-8")
         tmp.replace(cache_pfad)
 
     t0 = time.time()
-    with ThreadPoolExecutor(arbeiter) as pool:
-        for n, (i, z) in enumerate(pool.map(einzel, todo), 1):
-            fertig[str(i)] = z
-            if n % 20 == 0:
-                sichern()
-                print(f"  {modus}: {n}/{len(todo)} nach {time.time() - t0:.0f} s", flush=True)
-    if todo:
-        sichern()
+    try:
+        with ThreadPoolExecutor(arbeiter) as pool:
+            futures = [pool.submit(einzel, i) for i in todo]
+            try:
+                for n, f in enumerate(as_completed(futures), 1):
+                    i, z = f.result()
+                    fertig[str(i)] = z
+                    if n % 20 == 0:
+                        sichern()
+                        print(f"  {modus}: {n}/{len(todo)} nach {time.time() - t0:.0f} s", flush=True)
+            except BaseException:
+                for f in futures:
+                    f.cancel()
+                raise
+    finally:
+        if todo:
+            sichern()  # auch nach Abbruch: fertige Zellen nicht verlieren
     return [fertig[str(i)] for i in range(len(zellen["zellen"][:limit]))]
 
 
