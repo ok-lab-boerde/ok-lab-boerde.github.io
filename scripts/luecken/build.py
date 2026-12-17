@@ -62,6 +62,13 @@ DATENLAGE = [
     ("Freie Kita-Plätze", "Gemeinden und Träger", "fehlt", "", None),
     ("Sperrungen auf Landes- und Kreisstraßen", "Landesstraßenbaubehörde und Landkreis", "fehlt",
      "Für die Autobahnen A2 und A14 gibt es offene Daten der Autobahn GmbH.", None),
+    ("Bevölkerungsprognose je Gemeinde bis 2040", "Statistisches Landesamt Sachsen-Anhalt", "fehlt",
+     "Die 8. regionalisierte Bevölkerungsprognose gibt es je Gemeinde nur gegen Gebühr (16,75 € je Landkreis). "
+     "Hilfreich wäre eine offene Veröffentlichung, zum Beispiel unter dl-de/by-2-0.", None),
+    ("Praxisstandorte der Vertragsärzte, Altersstruktur der Hausärzte", "Kassenärztliche Vereinigung Sachsen-Anhalt (KVSA)",
+     "fehlt",
+     "Die Praxen lassen sich nur einzeln in der Arztsuche abfragen, einen offenen Datensatz gibt es nicht. Hilfreich wäre "
+     "eine offene Veröffentlichung von Standorten und Fachrichtungen sowie der Altersgruppen gesammelt.", None),
 ]
 STATUS = {"offen": "Offen", "teilweise": "Teilweise", "pdf": "Nur als PDF", "fehlt": "Keine offene Quelle bekannt"}
 

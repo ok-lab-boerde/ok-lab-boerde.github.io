@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was wäre, wenn …? Erreichbarkeit in der Niederen Börde | OK Lab Börde</title>
+  <meta name="description" content="Gedankenspiel für die Niedere Börde: Wie viele Menschen erreichen Hausarzt, Apotheke, Laden, Grundschule oder Kita noch in kurzer Zeit, wenn etwas wegfällt?">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://oklab-boerde.de/was-waere-wenn/niedere-boerde/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OK Lab Börde">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Was wäre, wenn …? Erreichbarkeit in der Niederen Börde">
+  <meta property="og:description" content="Gedankenspiel für die Niedere Börde: Wie viele Menschen erreichen Hausarzt, Apotheke, Laden, Grundschule oder Kita noch in kurzer Zeit, wenn etwas wegfällt?">
+  <meta property="og:url" content="https://oklab-boerde.de/was-waere-wenn/niedere-boerde/">
+  <meta property="og:image" content="https://oklab-boerde.de/assets/og-bild.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo und Schriftzug OK Lab Börde">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/orte.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/vendor/markercluster/MarkerCluster.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://oklab-boerde.de/"}, {"@type": "ListItem", "position": 2, "name": "Was wäre, wenn …?", "item": "https://oklab-boerde.de/was-waere-wenn/niedere-boerde/"}]}</script>
+  <link rel="stylesheet" href="/assets/simulator.css?v=5777c7d1a8">
+  <script src="/assets/simulator-rechnen.js?v=596fd0981d" defer></script>
+  <script src="/assets/simulator.js?v=607cb1790d" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>OK Lab <b>Börde</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/betriebe/">Betriebe</a></li>
+          <li><a href="/orte/">Orte</a></li>
+          <li><a href="/#projekte">Projekte</a></li>
+          <li><a href="/#mitmachen">Mitmachen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap orte-main">
+    <nav class="krumen" aria-label="Brotkrümelnavigation"><a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Was wäre, wenn …?</span></nav>
+<h1>Was wäre, wenn …? Erreichbarkeit in der Niederen Börde</h1>
+<p class="lead">Ein Gedankenspiel: Wie viele Menschen in der Gemeinde Niedere Börde erreichen eine Hausarztpraxis, eine Apotheke, ein Lebensmittelgeschäft, eine Grundschule oder eine Kita in kurzer Zeit? Und was ändert sich, wenn eine Einrichtung wegfällt oder eine dazukommt? Sie wählen selbst, was wegfällt. Beim Aufruf ist nichts weggenommen. Das ist keine echte Planung und keine angekündigte Schließung.</p>
+<p class="sim-vorschau"><strong>Vorschau.</strong> Diese Seite ist noch nicht öffentlich verlinkt. Die Liste der Einrichtungen wird noch geprüft.</p>
+<noscript><p class="sim-vorschau">Der Simulator rechnet im Browser und braucht dafür JavaScript.</p></noscript>
+<script type="application/json" id="sim-meta">{"abfahrt_text": "Dienstag, 12. Januar 2027, 8:00 Uhr", "linien_ohne_wirkung": ["630", "635", "638"], "k": 5}</script>
+<p class="sim-hinweis" id="sim-hinweis" role="status" aria-live="polite" hidden></p>
+
+<form class="sim-bedienung" id="sim-form" aria-label="Gedankenspiel einstellen">
+  <fieldset class="sim-feld">
+    <legend>Was soll man erreichen?</legend>
+    <label class="sim-label" for="sim-kat">Art der Einrichtung</label>
+    <select id="sim-kat"><option value="hausarzt">Hausarztpraxis</option><option value="apotheke">Apotheke</option><option value="lebensmittel">Lebensmittelgeschäft</option><option value="grundschule">Grundschule</option><option value="kita">Kita</option></select>
+  </fieldset>
+
+  <fieldset class="sim-feld">
+    <legend>Unterwegs</legend>
+    <div class="sim-modi" id="sim-modi"><label class="sim-radio"><input type="radio" name="sim-modus" value="fuss"> zu Fuß</label><label class="sim-radio"><input type="radio" name="sim-modus" value="rad"> Rad</label><label class="sim-radio"><input type="radio" name="sim-modus" value="oev"> Bus und Bahn</label><label class="sim-radio"><input type="radio" name="sim-modus" value="auto"> Auto</label></div>
+    <p class="klein" id="sim-oev-hinweis" hidden>Bus und Bahn: Berechnung folgt.</p>
+    <label class="sim-label" for="sim-schwelle">Höchstens</label>
+    <select id="sim-schwelle"><option value="10">10 Minuten</option><option value="15">15 Minuten</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option><option value="45">45 Minuten</option><option value="60">60 Minuten</option></select>
+  </fieldset>
+
+  <fieldset class="sim-feld sim-weg">
+    <legend>Was fällt weg?</legend>
+    <p class="klein" id="sim-weg-info"></p>
+    <label class="sim-label" for="sim-filter">Liste durchsuchen</label>
+    <input type="search" id="sim-filter" autocomplete="off" placeholder="Ort, z. B. Samswegen">
+    <label class="sim-schalter"><input type="checkbox" id="sim-alle"> <span id="sim-alle-text">Alle zeigen</span></label>
+    <div class="sim-liste" id="sim-liste" role="group" aria-label="Einrichtungen zum Wegnehmen"></div>
+    <div class="sim-linie" id="sim-linie-feld">
+      <label class="sim-label" for="sim-linie">Buslinie wegnehmen</label>
+      <select id="sim-linie" disabled><option value="">keine</option></select>
+      <p class="klein" id="sim-linie-hinweis">Buslinien: Berechnung folgt.</p>
+    </div>
+  </fieldset>
+
+  <fieldset class="sim-feld">
+    <legend>Was kommt dazu?</legend>
+    <p class="klein">Eine neue Einrichtung der gewählten Art in der Ortsmitte eines Ortsteils.</p>
+    <label class="sim-label" for="sim-ot">Ortsteil</label>
+    <div class="sim-zeile">
+      <select id="sim-ot"><option value="0">Bleiche</option><option value="1">Dahlenwarsleben</option><option value="2">Groß Ammensleben</option><option value="3">Gutenswegen</option><option value="4">Jersleben</option><option value="5">Klein Ammensleben</option><option value="6">Meseberg</option><option value="7">Samswegen</option><option value="8">Vahldorf</option></select>
+      <button type="button" class="mehr" id="sim-neu">Dazunehmen</button>
+    </div>
+  </fieldset>
+</form>
+
+<section class="sim-auswahl" id="sim-auswahl-bereich" aria-labelledby="h-auswahl">
+  <h2 id="h-auswahl" tabindex="-1">Ihr Gedankenspiel</h2>
+  <ul class="eintraege" id="sim-auswahl"></ul>
+  <p class="sim-zeile"><button type="button" class="mehr" id="sim-zurueck">Alles zurücksetzen</button>
+  <button type="button" class="mehr" id="sim-kopieren">Link kopieren</button></p>
+  <p class="klein" id="sim-kopiert" role="status" aria-live="polite"></p>
+</section>
+
+<section class="sim-ergebnis" aria-labelledby="h-ergebnis">
+  <h2 id="h-ergebnis">Ergebnis</h2>
+  <div id="sim-ergebnis" aria-live="polite" aria-atomic="true"><p class="klein">Die Daten werden geladen …</p></div>
+  <h3 id="sim-arten-titel">Alle Arten von Einrichtungen</h3>
+  <div class="tabelle-scroll" id="sim-arten-bereich" tabindex="0" role="region" aria-label="Ergebnis je Art der Einrichtung">
+    <table class="daten" id="sim-arten"></table>
+  </div>
+</section>
+
+<section id="sim-karte-bereich" aria-labelledby="h-karte">
+  <h2 id="h-karte">Karte</h2>
+  <p class="klein">Jedes Quadrat ist eine bewohnte Zensus-Zelle von 100 mal 100 Metern.</p>
+  <div class="ok-karte sim-karte" id="sim-karte" role="region" aria-label="Karte der bewohnten Zellen"></div>
+  <ul class="sim-legende" id="sim-legende" aria-label="Legende"></ul>
+</section>
+
+<section id="sim-ortsteile-bereich" aria-labelledby="h-ortsteile">
+  <h2 id="h-ortsteile">Je Ortsteil</h2>
+  <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Ergebnis je Ortsteil">
+    <table class="daten" id="sim-ortsteile"></table>
+  </div>
+</section>
+
+<section aria-labelledby="h-rechnen">
+  <h2 id="h-rechnen">So wird gerechnet</h2>
+  <ul class="eintraege">
+    <li><strong>Menschen:</strong> Zensus 2022, Gitter mit Zellen von 100 mal 100 Metern. Gezählt werden die 417 bewohnten Zellen in der Gemeinde, zusammen rund 6.900 Menschen. Ortsteile: Bleiche, Dahlenwarsleben, Groß Ammensleben, Gutenswegen, Jersleben, Klein Ammensleben, Meseberg, Samswegen, Vahldorf.</li>
+    <li><strong>Wege:</strong> Für jede Zelle sind die Zeiten auf echten Wegen gerechnet, nicht in Luftlinie: zu Fuß, mit dem Rad und mit dem Auto über das Straßen- und Wegenetz aus OpenStreetMap. Gerechnet hat die freie Software MOTIS.</li>
+    <li><strong>Bus und Bahn:</strong> gerechnet für eine Abfahrt am Dienstag, 12. Januar 2027, 8:00 Uhr, einem Schultag außerhalb der Ferien, mit den Fußwegen zur Haltestelle und von dort zum Ziel. Andere Tageszeiten rechnet der Simulator nicht.</li>
+    <li><strong>Erreichbar</strong> heißt: Die schnellste noch vorhandene Einrichtung liegt innerhalb der gewählten Zeit. Gespeichert sind je Zelle die 5 schnellsten Einrichtungen jeder Art. Sind alle 5 weggenommen und lag schon die langsamste davon über der gewählten Zeit, zählt die Zelle als nicht mehr erreichbar. Lag sie noch innerhalb der Zeit, kann es eine weitere Einrichtung geben, die die Rechnung nicht kennt. Diese Menschen weist die Seite getrennt als „nicht sicher“ aus.</li>
+    <li><strong>Einrichtungen jenseits der Gemeindegrenze</strong> zählen mit, bis 25 Kilometer um die Gemeinde.</li>
+    <li><strong>Neue Einrichtung:</strong> Sie steht an der Ortsmitte des gewählten Ortsteils. Es zählt die Zeit dorthin.</li>
+    <li><strong>Gerundet:</strong> Der Zensus verändert kleine Werte leicht, damit niemand erkennbar ist. Deshalb sind alle Zahlen gerundet: unter 1.000 auf 10, ab 1.000 auf 100.</li>
+    <li><strong>Ab 65:</strong> Sehr kleine Werte setzt der Zensus auf null. Die Zahl der Menschen ab 65 ist darum eher zu niedrig, wir schreiben „mindestens“. In 1 Zelle war die Zahl ab 65 größer als die Einwohnerzahl, weil der Zensus kleine Werte zufällig verändert. Dort zählen wir höchstens so viele Menschen ab 65, wie in der Zelle wohnen.</li>
+    <li><strong>Schulen und Kitas:</strong> Welche Schule ein Kind besucht, regelt der Schulbezirk. Einen Kita-Platz vergeben Gemeinde und Träger. Schulbezirke und Plätze zählen hier nicht, gerechnet wird nur die Erreichbarkeit.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-fehlt">
+  <h2 id="h-fehlt">Was fehlt</h2>
+  <ul class="eintraege">
+        <li><strong>Keine Prognose:</strong> Wie sich die Bevölkerung bis 2040 je Gemeinde entwickelt, ist nicht als offene Daten verfügbar.</li>
+    <li><strong>Keine Daten der Kassenärztlichen Vereinigung:</strong> Praxisstandorte und das Alter der Hausärztinnen und Hausärzte sind nicht offen. Die Praxen stammen deshalb aus OpenStreetMap.</li>
+    <li><strong>Hofläden und Automaten</strong> zählen nicht als Lebensmittelgeschäft.</li>
+    <li><strong>Prüfung der Einrichtungen:</strong> Die Einrichtungen stammen aus OpenStreetMap (Stand 16.12.2026). Ob die Liste vollständig ist, prüfen wir noch.</li>
+  </ul>
+  <p class="klein">Mehr zu fehlenden offenen Daten steht auf der Seite <a href="/luecken/">Datenlücken</a>.</p>
+</section>
+
+<section class="korrektur" aria-labelledby="h-eintragen">
+  <h2 id="h-eintragen">Einrichtung fehlt?</h2>
+  <p>Die Einrichtungen kommen aus <a href="https://www.openstreetmap.org">OpenStreetMap</a>, der freien Karte, die alle bearbeiten können. Fehlt eine Praxis, eine Apotheke, ein Laden, eine Schule oder eine Kita, oder gibt es eine nicht mehr, lässt sich das dort ändern:</p>
+  <ol class="schritte">
+    <li>Mit <a href="https://mapcomplete.org/">MapComplete</a> eintragen. Das geht im Browser und auf dem Handy, ein kostenloses OpenStreetMap-Konto genügt.</li>
+    <li>Nur eintragen, was man selbst gesehen hat, zum Beispiel am Schild. Keine privaten Angaben.</li>
+    <li>Ohne Konto geht es über einen <a href="https://www.openstreetmap.org/note/new#map=13/52.235/11.53" rel="nofollow">Hinweis an der Karte</a>.</li>
+  </ol>
+  <p class="klein">Neue Einträge erscheinen hier erst nach der nächsten Neuberechnung.</p>
+</section>
+
+<section aria-labelledby="h-kv">
+  <h2 id="h-kv">Einstufung der Kassenärztlichen Vereinigung</h2>
+  <p>Die Kassenärztliche Vereinigung (KV) plant die Zahl der Hausarztsitze in Planungsgebieten, den Mittelbereichen. Laut <a href="https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/deutschland/regionen/bbsr-mittelbereiche/Mittelbereiche.html">Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)</a> gehört die Niedere Börde zum Mittelbereich Magdeburg. In den <a href="https://www.kvsa.de/fileadmin/user_upload/PDF/Praxis/Vertragsaerztliche_Taetigkeiten/Zulassung/Bedarfsplanung/Beschluss_2026-12-14_Lesefassung.pdf">Beschlüssen der KV Sachsen-Anhalt</a>, die ab 1. Januar 2027 gelten, steht für die Magdeburger Planungsbereiche bei Hausärzten weder Unterversorgung noch drohende Unterversorgung.</p>
+  <p>Diese Einstufung vergleicht die Zahl der Ärztinnen und Ärzte mit der Zahl der Einwohner im ganzen Bereich. Der Simulator rechnet dagegen Wegezeiten. Beides misst etwas anderes.</p>
+  <p class="klein">Quellen: <a href="https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/deutschland/regionen/bbsr-mittelbereiche/Mittelbereiche.html">BBSR, Mittelbereiche</a> (Stand: Referenztabelle 2025); <a href="https://www.kvsa.de/fileadmin/user_upload/PDF/Praxis/Vertragsaerztliche_Taetigkeiten/Zulassung/Bedarfsplanung/Beschluss_2026-12-14_Lesefassung.pdf">KV Sachsen-Anhalt, Beschluss vom 14.12.2026 (Lesefassung, PDF)</a>, verlinkt auf der Seite <a href="https://www.kvsa.de/praxis/zulassung/bedarfsplanung/unterversorgung-2027">Unterversorgung 2027</a>.</p>
+</section>
+
+<section aria-labelledby="h-quellen">
+  <h2 id="h-quellen">Quellen</h2>
+  <ul class="eintraege"><li><a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html">Zensus 2022, Gitterzellen 100 m (Bevölkerungszahl; Alter in 5 Altersklassen)</a>. Lizenz: © Statistische Ämter des Bundes und der Länder, Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0). Stand: Stichtag 15.05.2022; Bevölkerungszahl Version 2 vom 30.09.2024, Altersklassen Version 2 vom 08.07.2025.</li><li><a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite?tx_vrrkit_view%5Bdataset_name%5D=deutschlandweite-sollfahrplandaten-gtfs&amp;tx_vrrkit_view%5Baction%5D=details&amp;tx_vrrkit_view%5Bcontroller%5D=View">DELFI Sollfahrplandaten (GTFS)</a>. Lizenz: CC BY (DELFI e.V.). Stand: Fahrplan 28.11.2026–31.03.2027, Export 12.12.2026.</li><li><a href="https://download.geofabrik.de/europe/germany/sachsen-anhalt.html">OpenStreetMap, Auszug Sachsen-Anhalt (Geofabrik) und Overpass</a>. Lizenz: © OpenStreetMap-Mitwirkende (ODbL). Stand: Geofabrik-Auszug vom 15.12.2026; Einrichtungen per Overpass, Stand 16.12.2026.</li><li><a href="https://sgx.geodatenzentrum.de/wfs_vg250">Gemeindegrenze Niedere Börde, VG250</a>. Lizenz: © GeoBasis-DE / BKG (VG250), dl-de/by-2-0. Stand: 21.11.2026.</li><li><a href="https://github.com/motis-project/motis">MOTIS (Routing-Software, lokal betrieben)</a>. Lizenz: MIT. Stand: Version 2.11.4 vom 21.10.2026.</li></ul>
+  <p class="klein">Alle Angaben ohne Gewähr. Rechenwege und Skripte stehen im <a href="https://github.com/ok-lab-boerde/ok-lab-boerde.github.io/tree/main/scripts/simulator">Quellcode</a>.</p>
+</section>
+    <p class="quelle">Daten: © Statistische Ämter des Bundes und der Länder (Zensus 2022, dl-de/by-2-0); © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL); DELFI-Sollfahrplandaten (CC BY); © GeoBasis-DE / BKG (VG250), dl-de/by-2-0. Ohne Gewähr.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>OK Lab Börde</strong></p>
+        <p>Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten aus OpenStreetMap unter ODbL.</p>
+      </div>
+      <ul aria-label="Projekte"><li><a href="/veranstaltungen/">Veranstaltungen</a></li><li><a href="/feuerwehr/">Feuerwehren</a></li><li><a href="/duerre/">Dürremonitor</a></li><li><a href="/wahlen/">Wahlatlas</a></li><li><a href="/quiz/">Börde-Quiz</a></li><li><a href="/luecken/">Datenlücken</a></li><li><a href="/leben/">Leben in der Börde</a></li><li><a href="/regional/">Hofläden</a></li><li><a href="/zeitschichten/">Zeitschichten</a></li><li><a href="/unfallatlas/">Unfallatlas</a></li><li><a href="/energiewende/">Energiewende</a></li><li><a href="/ratskarte/">Ratskarte</a></li></ul>
+      <ul>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://github.com/ok-lab-boerde/ok-lab-boerde.github.io">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script src="/assets/vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="/assets/orte-karte.js"></script>
+</body>
+</html>

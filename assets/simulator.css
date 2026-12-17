@@ -1,0 +1,62 @@
+/* Simulator „Was wäre, wenn …?“. Baut auf css/style.css und assets/orte.css auf (Variablen, .daten, .mehr, .korrektur). */
+/* hidden gilt immer, auch bei Elementen mit eigenem display (z. B. das Formular als Grid) */
+[hidden] { display: none !important; }
+.sim-vorschau, .sim-hinweis { background: var(--wheat-soft); border-left: 5px solid var(--wheat); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.sim-hinweis { border-left-color: var(--blue); background: var(--blue-soft); }
+
+.sim-bedienung { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+.sim-feld { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 0; min-width: 0; }
+.sim-feld legend { font-weight: 700; padding: 0 4px; }
+.sim-weg { grid-column: 1 / -1; }
+.sim-label { display: block; font-size: .9rem; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+.sim-feld select, .sim-feld input[type=search] { font: inherit; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); max-width: 100%; }
+.sim-feld input[type=search] { width: min(320px, 100%); }
+.sim-modi { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sim-radio, .sim-schalter { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; }
+.sim-schalter { display: flex; margin-top: 8px; }
+.sim-radio input, .sim-schalter input, .sim-eintrag input { width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
+.sim-aus { color: var(--muted); cursor: not-allowed; text-decoration: line-through; }
+.sim-zeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.sim-liste { max-height: 22rem; overflow-y: auto; margin-top: 8px; border-top: 1px solid var(--border); }
+.sim-gruppe-titel { font-weight: 700; margin: 10px 0 4px; }
+.sim-eintrag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.sim-eintrag label { cursor: pointer; flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.sim-osm { font-size: .85rem; }
+.sim-linie { margin-top: 6px; }
+.sim-linie select:disabled { opacity: .6; cursor: not-allowed; }
+
+.sim-auswahl-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: center; }
+.sim-klein-knopf { font: inherit; font-size: .9rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--blue); background: none; color: var(--blue); cursor: pointer; }
+.sim-klein-knopf:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#h-auswahl:focus { outline: none; }
+#h-auswahl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.sim-ergebnis #sim-ergebnis { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; }
+.sim-titel { font-weight: 700; font-size: 1.1rem; margin: 0 0 6px; }
+.sim-zahlen { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.sim-zahlen dt { color: var(--muted); }
+.sim-zahlen dd { margin: 0; font-weight: 600; }
+.sim-satz { font-size: 1.05rem; font-weight: 600; margin: 10px 0 4px; }
+table.daten tr.sim-gewaehlt th, table.daten tr.sim-gewaehlt td, table.daten tr.sim-summe th, table.daten tr.sim-summe td { font-weight: 700; }
+table.daten tr.sim-summe th, table.daten tr.sim-summe td { border-top: 2px solid var(--border); }
+
+.sim-karte { height: min(60vh, 480px); }
+/* Zellen: Form (Muster) und Farbe zusammen, nie Farbe allein */
+.sim-z { stroke-width: 1; }
+.sim-z-ja { fill: #0d4a8f; fill-opacity: .45; stroke: #0d4a8f; stroke-opacity: .8; }
+.sim-z-weg { fill: url(#sim-schraffur); fill-opacity: 1; stroke: #1a2230; stroke-opacity: 1; }
+.sim-z-neu { fill: url(#sim-punkte); fill-opacity: 1; stroke: #1e5c1b; stroke-opacity: 1; }
+.sim-z-nein { fill: #ffffff; fill-opacity: .15; stroke: #5a6575; stroke-opacity: .9; stroke-dasharray: 3 2; }
+.sim-z-unklar { fill: url(#sim-kreuz); fill-opacity: 1; stroke: #5a6575; stroke-opacity: 1; }
+.sim-muster { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.sim-legende { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+.sim-legende li { display: flex; align-items: center; gap: 6px; }
+.sim-legende svg { flex: none; background: #fff; border-radius: 3px; }
+.sim-symbol { display: inline-flex !important; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-weight: 700; line-height: 1; box-sizing: border-box; flex: none; }
+.sim-s-da { background: #0d4a8f; border: 2px solid #fff; box-shadow: 0 0 0 1px #0d4a8f; }
+.sim-s-weg { background: #fff; color: #1a2230; border: 2px solid #1a2230; border-radius: 3px; font-size: 16px; }
+.sim-s-neu { background: #2f8a2a; color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px #1e5c1b; font-size: 16px; }
+
+.sim-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
