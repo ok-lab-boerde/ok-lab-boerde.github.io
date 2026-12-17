@@ -47,6 +47,7 @@ jobs:
 
       - name: Ratskarte Wanzleben-Börde (Prototyp)
         continue-on-error: true      # Ausfall des Ratsinfos soll die übrigen Daten nicht blockieren
+        timeout-minutes: 15          # hängt das Ratsinfo, laufen Steine und Commit trotzdem
         run: |
           python scripts/ratskarte/fetch.py
           python scripts/ratskarte/build.py
