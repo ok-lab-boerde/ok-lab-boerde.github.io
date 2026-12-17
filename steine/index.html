@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steinerne Zeugen in der Börde: Denkmale, Kreuze, Grenzsteine</title>
+  <meta name="description" content="215 Steine: Kriegerdenkmale, Gedenksteine, Sühnekreuze, Meilen- und Grenzsteine im Landkreis Börde auf einer Karte, mit Material, Inschrift und Entstehungszeit.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oklab-boerde.de/steine/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OK Lab Börde">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Steinerne Zeugen in der Börde: Denkmale, Kreuze, Grenzsteine">
+  <meta property="og:description" content="215 Steine: Kriegerdenkmale, Gedenksteine, Sühnekreuze, Meilen- und Grenzsteine im Landkreis Börde auf einer Karte, mit Material, Inschrift und Entstehungszeit.">
+  <meta property="og:url" content="https://oklab-boerde.de/steine/">
+  <meta property="og:image" content="https://oklab-boerde.de/assets/og-bild.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo und Schriftzug OK Lab Börde">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/orte.css">
+  
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://oklab-boerde.de/"}, {"@type": "ListItem", "position": 2, "name": "Steinerne Zeugen", "item": "https://oklab-boerde.de/steine/"}]}</script>
+  <link rel="stylesheet" href="/assets/steine.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>OK Lab <b>Börde</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/betriebe/">Betriebe</a></li>
+          <li><a href="/orte/">Orte</a></li>
+          <li><a href="/#projekte">Projekte</a></li>
+          <li><a href="/#mitmachen">Mitmachen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap orte-main">
+    <nav class="krumen" aria-label="Brotkrümelnavigation"><a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Steinerne Zeugen</span></nav>
+    <h1>Steinerne Zeugen in der Börde</h1>
+    <p class="lead">Kriegerdenkmale, Gedenksteine, Sühnekreuze, Meilen- und Grenzsteine aus OpenStreetMap. Für alle, die solche Steine pflegen, restaurieren oder erforschen, und für alle, die wissen wollen, was in ihrem Ort steht.</p>
+    
+    <div class="st-raster">
+      <form id="st-filter" role="search" aria-label="Steine filtern">
+        <label>Gemeinde
+          <select id="st-gebiet"><option value="">Alle 34 Gemeinden</option></select>
+        </label>
+        <label>Suche in Name und Inschrift
+          <input type="search" id="st-suche" placeholder="z. B. Sühnekreuz, 1870, Bismarck">
+        </label>
+        <label>Material
+          <select id="st-material"><option value="">Alle</option><option value="-">Nicht eingetragen</option></select>
+        </label>
+        <fieldset id="st-arten"><legend>Art</legend></fieldset>
+        <fieldset><legend>Nur mit …</legend>
+          <label><input type="checkbox" id="st-foto"> Foto auf Wikimedia Commons</label>
+          <label><input type="checkbox" id="st-jahr"> Entstehungszeit</label>
+          <label><input type="checkbox" id="st-denkmal"> Denkmalschutz-Vermerk in OSM</label>
+        </fieldset>
+        <button type="button" id="st-zurueck">Filter zurücksetzen</button>
+      </form>
+      <div>
+        <div id="st-karte" role="region" aria-label="Karte der Steine"></div>
+        <p id="st-anzahl" aria-live="polite">215 Steine. Die Karte braucht JavaScript.</p>
+      </div>
+    </div>
+    <h2>Liste</h2>
+    <p class="st-klein" id="st-listinfo"></p>
+    <ul id="st-liste"></ul>
+
+    <h2>Was hier zu sehen ist</h2>
+    <p>Die Karte zeigt kleine Denkmale aus Stein, so wie sie in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>
+      eingetragen sind: Kriegerdenkmale, Gedenksteine, Kreuze, Meilen- und Grenzsteine. Gebäude, Stolpersteine und
+      Objekte aus Metall oder Holz sind nicht dabei.</p>
+    <ul>
+      <li><b>Sühnekreuze</b> sind alte Steinkreuze, meist aus dem Mittelalter. Oft wurden sie als Buße für einen
+        Totschlag aufgestellt.</li>
+      <li><b>Meilensteine</b> zeigten an Landstraßen die Entfernung zum nächsten Ort an. Viele stammen aus dem
+        18. und 19. Jahrhundert.</li>
+      <li><b>Grenzsteine</b> markieren Grenzen von Ländern, Gemeinden, Feldern oder Wäldern.</li>
+    </ul>
+    <p>Der Vermerk zum Denkmalschutz stammt aus OpenStreetMap. Maßgeblich ist das Denkmalverzeichnis des Landes.</p>
+
+    <h2>Lücken füllen</h2>
+    <p>Bei den meisten Steinen fehlen Material oder Entstehungszeit. Wer einen Stein kennt, kann die Angaben selbst in
+      OpenStreetMap ergänzen. Der Link „Ergänzen“ im Infofenster öffnet den Editor. Hilfreich sind diese Merkmale:</p>
+    <ul>
+      <li><code>material</code>, z. B. <code>sandstone</code> (Sandstein), <code>granite</code> (Granit) oder
+        <code>limestone</code> (Kalkstein)</li>
+      <li><code>start_date</code>: das Jahr der Aufstellung, z. B. <code>1872</code></li>
+      <li><code>inscription</code>: die Inschrift, so wie sie auf dem Stein steht</li>
+    </ul>
+    <p>Wer keinen Zugang anlegen möchte, kann mit „Fehler melden“ einen Hinweis auf der Karte hinterlassen. Die
+      Änderungen erscheinen hier nach dem nächsten wöchentlichen Abgleich.</p>
+    <p class="st-klein">Fotos werden nur verlinkt, nicht eingebettet. So schickt diese Seite keine Daten an Wikimedia.
+      Stand der OSM-Daten: 17.12.2026.</p>
+
+    <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/assets/vendor/markercluster/MarkerCluster.css">
+    <link rel="stylesheet" href="/assets/vendor/markercluster/MarkerCluster.Default.css">
+    <script src="/assets/vendor/leaflet/leaflet.js"></script>
+    <script src="/assets/vendor/markercluster/leaflet.markercluster.js"></script>
+    <script src="/assets/steine.js"></script>
+    <p class="quelle">Daten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>), Entstehungszeit teils aus <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Ohne Gewähr.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>OK Lab Börde</strong></p>
+        <p>Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten aus OpenStreetMap unter ODbL.</p>
+      </div>
+      <ul aria-label="Projekte"><li><a href="/veranstaltungen/">Veranstaltungen</a></li><li><a href="/feuerwehr/">Feuerwehren</a></li><li><a href="/duerre/">Dürremonitor</a></li><li><a href="/wahlen/">Wahlatlas</a></li><li><a href="/quiz/">Börde-Quiz</a></li><li><a href="/luecken/">Datenlücken</a></li><li><a href="/mesh/">Meshtastic</a></li><li><a href="/leben/">Leben in der Börde</a></li><li><a href="/regional/">Hofläden</a></li><li><a href="/zeitschichten/">Zeitschichten</a></li><li><a href="/steine/">Steinerne Zeugen</a></li><li><a href="/unfallatlas/">Unfallatlas</a></li><li><a href="/energiewende/">Energiewende</a></li><li><a href="/ratskarte/">Ratskarte</a></li></ul>
+      <ul>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://github.com/ok-lab-boerde/ok-lab-boerde.github.io">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+  
+</body>
+</html>

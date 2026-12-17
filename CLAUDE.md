@@ -24,7 +24,7 @@ Kreisbezogene in `scripts/region.py`. Hier in der Börde sind diese Werte noch f
 ## Erzeugte Seiten
 
 Große Teile der Website erzeugen Skripte: `betriebe/`, `orte/`, `regional/`, `feuerwehr/`, `leben/`, `luecken/`,
-`quiz/`, `wahlen/`, `duerre/`, `veranstaltungen/`, `ratskarte/`, `sitemap.xml`.
+`quiz/`, `wahlen/`, `duerre/`, `veranstaltungen/`, `ratskarte/`, `steine/`, `sitemap.xml`.
 **Diese Dateien nicht von Hand ändern.** Stattdessen das Skript ändern, sonst überschreibt der nächste
 Workflow-Lauf die Änderung. Den Generator nennt die README.
 
@@ -50,7 +50,7 @@ Google hat daraufhin die ganze Domain abgewertet. Seitdem gilt:
 |---|---|
 | Veranstaltungen | täglich 04:17 UTC |
 | Dürremonitor (DWD) | täglich 10:40 UTC |
-| Betriebe, Orte, Datenlücken, Ratskarte (OSM, VG250) | montags 03:41 UTC |
+| Betriebe, Orte, Datenlücken, Ratskarte, Steinerne Zeugen (OSM, VG250, Wikidata) | montags 03:41 UTC |
 | Energiewende (MaStR) | am 3. jedes Monats |
 | Unfallatlas | jährlich am 15. August |
 

@@ -1,0 +1,39 @@
+/* Steinerne Zeugen: Karte mit Filtern (erzeugte Seite unter /steine/) */
+.st-raster { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+@media (max-width: 800px) { .st-raster { grid-template-columns: minmax(0, 1fr); } }
+#st-filter { display: grid; gap: 12px; align-content: start; }
+#st-filter label { display: block; font-weight: 600; }
+#st-filter fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px 8px; margin: 0; }
+#st-filter legend { font-weight: 600; padding: 0 4px; }
+#st-filter fieldset label { display: flex; gap: 8px; align-items: center; min-height: 34px; font-weight: 400; }
+#st-filter select, #st-filter input[type=search] {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; padding: 8px;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--card); color: var(--text);
+}
+#st-filter input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+#st-filter button {
+  justify-self: start; font: inherit; padding: 8px 14px; min-height: 40px; cursor: pointer;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--card); color: var(--text);
+}
+.st-zahl { margin-left: auto; font-size: .85rem; color: var(--muted); }
+#st-karte { height: min(70vh, 620px); border: 1px solid var(--border); border-radius: 8px; }
+#st-anzahl { font-weight: 600; margin: 8px 0 0; }
+#st-liste { list-style: none; padding: 0; margin: 0; columns: 2 300px; column-gap: 28px; }
+#st-liste li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--border); }
+#st-liste button {
+  border: 0; background: none; padding: 0; font: inherit; color: var(--blue); text-decoration: underline;
+  text-align: left; cursor: pointer;
+}
+.st-klein { font-size: .9rem; color: var(--muted); }
+.st-privat { background: var(--wheat-soft); border: 1px solid var(--wheat); padding: 8px 12px; border-radius: 8px; }
+.st-pop h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.st-pop dl { margin: 6px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .9rem; }
+.st-pop dt { color: #5a6575; }
+.st-pop dd { margin: 0; }
+.st-pop .st-inschrift {
+  font-style: italic; white-space: pre-line; max-height: 120px; overflow: auto; font-size: .9rem;
+  border-left: 3px solid #dfe5dc; padding-left: 8px;
+}
+.st-pop .st-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9rem; margin: 8px 0 0; }
+.st-fehlt { color: #5a6575; font-style: italic; }
+#st-liste .st-fehlt { color: var(--muted); }

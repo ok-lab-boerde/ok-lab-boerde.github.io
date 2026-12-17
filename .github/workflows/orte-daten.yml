@@ -51,9 +51,15 @@ jobs:
           python scripts/ratskarte/fetch.py
           python scripts/ratskarte/build.py
 
+      - name: Steinerne Zeugen
+        continue-on-error: true      # Ausfall von Overpass oder Wikidata soll die übrigen Daten nicht blockieren
+        run: |
+          python scripts/steine/fetch.py
+          python scripts/steine/build.py
+
       - name: Änderungen committen
         run: |
-          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh sitemap.xml scripts/veranstaltungen/orte.json
+          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh steine sitemap.xml scripts/veranstaltungen/orte.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0

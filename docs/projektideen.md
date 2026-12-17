@@ -70,6 +70,11 @@ Ergebnisse der Kommunal-, Landtags- und Bundestagswahlen auf Gemeindeebene, als 
 Textnachrichten per LoRa-Funk ohne Handynetz und Internet. Die Einstiegsseite `/mesh/` erklärt Technik, Nutzen und Einstellungen. Als Nächstes eine grobe Abdeckungskarte: wo in der Börde schon ein Mesh empfangen wird, nur als zusammengefasste Flächen, ohne Namen und genaue Standorte.
 - **Daten:** Empfangsdaten eigener Meshtastic-Geräte (Signalstärke, Hops), Meshtastic-Dokumentation.
 
+## 10. Steinerne Zeugen ✅
+Kleine Denkmale aus Stein auf einer Karte: Kriegerdenkmale, Gedenksteine, Sühnekreuze, Meilen- und Grenzsteine. Für Steinmetze, Restauratorinnen, Heimatvereine und alle, die wissen wollen, was in ihrem Ort steht. Bei den meisten Steinen fehlen Material und Entstehungszeit. Die Seite `/steine/` zeigt das offen und führt zum Ergänzen in OpenStreetMap.
+- **Daten:** OpenStreetMap (`historic=memorial`, `wayside_cross`, `milestone`, `boundary_stone` u. a.), Wikidata für Entstehungszeit und Fotos.
+- **Später:** Abgleich mit dem Denkmalverzeichnis Sachsen-Anhalt, falls es offen und maschinenlesbar wird.
+
 ## Wie geht's weiter?
 1. 2–3 Ideen auswählen, für die es Mitstreiter:innen gibt.
 2. Für jede gewählte Idee ein Issue mit Datenquelle, Ansprechpartner:in und nächstem Schritt anlegen.
