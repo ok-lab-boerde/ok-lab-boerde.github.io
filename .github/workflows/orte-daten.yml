@@ -52,21 +52,31 @@ jobs:
           python scripts/ratskarte/fetch.py
           python scripts/ratskarte/build.py
 
+      # Steine und Burgen hängen nicht von den Orte-Daten ab. Sie laufen deshalb auch, wenn ein Schritt
+      # davor gescheitert ist (z. B. VG250 oder Overpass beim Betriebe-Abruf nicht erreichbar).
       - name: Steinerne Zeugen
+        if: ${{ !cancelled() }}
         continue-on-error: true      # Ausfall von Overpass oder Wikidata soll die übrigen Daten nicht blockieren
         run: |
           python scripts/steine/fetch.py
           python scripts/steine/build.py
 
       - name: Burgen und Schlösser
+        if: ${{ !cancelled() }}
         continue-on-error: true      # Ausfall von Overpass oder Wikidata soll die übrigen Daten nicht blockieren
         run: |
           python scripts/burgen/fetch.py
           python scripts/burgen/build.py
 
       - name: Änderungen committen
+        if: ${{ !cancelled() }}
         run: |
-          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh steine burgen sitemap.xml scripts/veranstaltungen/orte.json
+          if [ "${{ job.status }}" = "success" ]; then
+            git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh steine burgen sitemap.xml scripts/veranstaltungen/orte.json
+          else
+            # Ein früherer Schritt ist gescheitert: nur Steine und Burgen, keine halb erzeugten Orte-Seiten
+            git add -A steine burgen
+          fi
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0
