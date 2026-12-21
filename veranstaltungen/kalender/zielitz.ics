@@ -25,23 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vp-2797297@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
-DTSTART;TZID=Europe/Berlin:20261220T103000
-SUMMARY:AUSVERKAUFT -- Dornröschen - ganz schön ausgeschlafen - Tickets? 
- Klicken Sie hier -- Märchenkomödie von Sigrid Vorpahl nach Grimm
-LOCATION:Holzhaustheater Zielitz e.V.
-URL:https://www.elbe-heide.de/veranstaltungen/2797297/2026/12/20/ausverkauf
- t-dornroeschen-ganz-schoen-ausgeschlafen-tickets-klicken-sie-hier-maerchen
- komoedie-von-sigrid-vorpahl-nach-grimm
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
- ltungen/2797297/2026/12/20/ausverkauft-dornroeschen-ganz-schoen-ausgeschla
- fen-tickets-klicken-sie-hier-maerchenkomoedie-von-sigrid-vorpahl-nach-grim
- m
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-2904883@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20261231T183000
 SUMMARY:AUSVERKAUFT: Das Gespenst von Canterville - romantischer Theaterspu
  k von Sigrid Vorpahl nach der Erzählung von Oscar Wilde eingerichtet für
@@ -58,7 +43,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2996369@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270112T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -69,7 +54,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011366@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270117T150000
 SUMMARY:„Aber bitte mit Sahne“ – Kaffee\, Kuchen und Theater serviert
   von unseren Schauspielschülern
@@ -83,7 +68,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2916833@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270122T190000
 SUMMARY:Konzert mit "Melankomiker" Jürgen Denkewitz als "Schlimmer Schlawi
  ner"
@@ -96,7 +81,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011033@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270124T103000
 SUMMARY:Bei der Feuerwehr wird der Kaffee kalt -- Tickets? Klicken Sie hier
   -- Schauspiel nach dem Buch von Hannes Hüttner gespielt von Kindern für
@@ -112,7 +97,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2833728@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270125T150000
 SUMMARY:Lesenachmittag für junggebliebene Frohnaturen
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -123,7 +108,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3031618@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270126T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -134,7 +119,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3031620@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270209T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -145,7 +130,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011354@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270213T193000
 SUMMARY:"Je öller\, je döller - Pension Schöller" -- Tickets? Klicken Si
  e hier -- Komödie von Sigrid Vorpahl nach Jacoby/Lauf Musik Dietmar Höro
@@ -161,7 +146,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2678307@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270220T140000
 SUMMARY:Frauenmarkt in der Bibliothek - Klappe\, die Dritte
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -172,7 +157,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011367@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270221T150000
 SUMMARY:„Aber bitte mit Sahne“ – Kaffee\, Kuchen und Theater serviert
   von unseren Schauspielschülern
@@ -186,7 +171,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3031621@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270223T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -197,7 +182,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2928850@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270226T190000
 SUMMARY:Satirische Lesung mit U. S. Levin "Geld ist unbezahlbar und andere 
  bestechende Satiren"
@@ -211,7 +196,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011346@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270228T103000
 SUMMARY:Der gestiefelte Kater Tickets? Klicken Sie hier -- Märchenkomödie
   von Sigrid Vorpahl nach Grimm
@@ -225,7 +210,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011314@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270306T180000
 SUMMARY:Ehemaligentreffen der Zielitzer Schule
 LOCATION:Ganztagsschule/Sekundarschule 'Werner Seelenbinder' Zielitz
@@ -236,7 +221,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011352@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270307T153000
 SUMMARY:Zum letzten Mal: Manche mögen's heißer -- Tickets? Klicken Sie hi
  er -- Komödie von Sigrid Vorpahl nach B. Wilder\, Musik D. Hörold
@@ -251,7 +236,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3031622@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270309T153000
 SUMMARY:Lesenachmittag für Kinder mit Kaffeeklatsch
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -262,7 +247,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3026682@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270312T190000
 SUMMARY:Lesung mit Burkhard „Sir Erik“ Goers
 LOCATION:Bibliothek Zielitz & Bibliotheks- und Kulturverein Zielitz e.V.
@@ -273,7 +258,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3011368@ok-lab-boerde.github.io
-DTSTAMP:20261220T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;TZID=Europe/Berlin:20270314T150000
 SUMMARY:„Aber bitte mit Sahne“ – Kaffee\, Kuchen und Theater serviert
   von unseren Schauspielschülern
