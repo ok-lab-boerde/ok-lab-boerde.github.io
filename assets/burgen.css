@@ -1,0 +1,30 @@
+/* Burgen und Schlösser (erzeugte Seite unter /burgen/). Raster, Filter und Infofenster kommen aus steine.css. */
+#bu-filter { display: grid; gap: 12px; align-content: start; }
+#bu-filter fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px 8px; margin: 0; }
+#bu-filter legend { font-weight: 600; padding: 0 4px; }
+#bu-filter fieldset label { display: flex; gap: 8px; align-items: center; min-height: 34px; }
+#bu-filter input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+#bu-filter p { margin: 0; }
+#bu-karte { height: min(70vh, 620px); border: 1px solid var(--border); border-radius: 8px; }
+#bu-anzahl { font-weight: 600; margin: 8px 0 0; }
+
+/* Zeichen: Buchstabe statt Farbe allein, Ruinen zusätzlich gestrichelt. Feste Farben, damit der Kontrast
+   auch im dunklen Modus reicht. */
+.bu-marker, .bu-zeichen, .leaflet-marker-icon.bu-marker {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 24px; height: 24px; border-radius: 50%; background: #0d4a8f; color: #fff;
+  border: 2px solid #fff; font: 700 13px/1 system-ui, sans-serif; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.bu-marker.bu-ruine { background: #fff; color: #0d4a8f; border: 2px dashed #0d4a8f; }
+.bu-zeichen { flex: none; }
+.bu-legende { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .9rem; }
+.bu-legende li { display: flex; gap: 8px; align-items: center; }
+
+.bu-liste { list-style: none; padding: 0; margin: 0 0 12px; columns: 2 300px; column-gap: 28px; }
+.bu-liste li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.bu-zeige {
+  border: 0; background: none; padding: 0 0 0 6px; font: inherit; font-size: .9rem; color: var(--blue);
+  text-decoration: underline; cursor: pointer;
+}
+.bu-links { font-size: .9rem; }
+.bu-luecke { color: var(--muted); font-style: italic; }

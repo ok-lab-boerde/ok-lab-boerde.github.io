@@ -75,6 +75,11 @@ Kleine Denkmale aus Stein auf einer Karte: Kriegerdenkmale, Gedenksteine, Sühne
 - **Daten:** OpenStreetMap (`historic=memorial`, `wayside_cross`, `milestone`, `boundary_stone` u. a.), Wikidata für Entstehungszeit und Fotos.
 - **Später:** Abgleich mit dem Denkmalverzeichnis Sachsen-Anhalt, falls es offen und maschinenlesbar wird.
 
+## 11. Burgen und Schlösser ✅
+Burgen, Schlösser, Herrenhäuser und Burgstellen im Landkreis auf einer Karte und als Liste nach Gemeinde, mit Ruinen und Denkmalstatus. Bei den meisten fehlt die Entstehungszeit, einige stehen nur in Wikidata und fehlen in OpenStreetMap. Die Seite `/burgen/` zeigt das offen. Später auch für den Harz mit seinen vielen Burgen.
+- **Daten:** OpenStreetMap (`historic=castle`, `manor`, Burgruinen), Wikidata für Burgstellen, Entstehungszeit, Denkmalstatus und Fotos.
+- **Nicht genutzt:** Das Denkmalverzeichnis Sachsen-Anhalt, weil es keine offene Lizenz hat.
+
 ## Wie geht's weiter?
 1. 2–3 Ideen auswählen, für die es Mitstreiter:innen gibt.
 2. Für jede gewählte Idee ein Issue mit Datenquelle, Ansprechpartner:in und nächstem Schritt anlegen.

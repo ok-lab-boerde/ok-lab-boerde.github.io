@@ -14,3 +14,4 @@ scripts/wahlen/.cache/
 __pycache__/
 scripts/simulator/.cache/
 scripts/steine/.cache/
+scripts/burgen/.cache/

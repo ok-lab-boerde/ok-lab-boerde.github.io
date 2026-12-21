@@ -58,9 +58,15 @@ jobs:
           python scripts/steine/fetch.py
           python scripts/steine/build.py
 
+      - name: Burgen und Schlösser
+        continue-on-error: true      # Ausfall von Overpass oder Wikidata soll die übrigen Daten nicht blockieren
+        run: |
+          python scripts/burgen/fetch.py
+          python scripts/burgen/build.py
+
       - name: Änderungen committen
         run: |
-          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh steine sitemap.xml scripts/veranstaltungen/orte.json
+          git add -A betriebe orte leben regional feuerwehr ratskarte luecken mesh steine burgen sitemap.xml scripts/veranstaltungen/orte.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0
