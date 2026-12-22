@@ -27,7 +27,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:wz-2026-12-31t20-30-silvesterparty-auf-dem-dorfplatz-in-klein-wanzleben
  @ok-lab-boerde.github.io
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;TZID=Europe/Berlin:20261231T203000
 SUMMARY:Silvesterparty auf dem Dorfplatz in Klein Wanzleben
 LOCATION:Zuckerdorf Klein Wanzleben
@@ -37,7 +37,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t16-00-drei-k-nigs-gl-hen@ok-lab-boerde.github.io
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T160000
 DTEND;TZID=Europe/Berlin:20270109T210000
 SUMMARY:Drei – Königs -Glühen
@@ -48,7 +48,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-09t17-00-knutfest-klein-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 DTEND;TZID=Europe/Berlin:20270109T230000
 SUMMARY:Knutfest Klein Rodensleben
@@ -59,7 +59,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-16t19-00-karneval-in-domersleben@ok-lab-boerde.github.io
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;TZID=Europe/Berlin:20270116T190000
 SUMMARY:Karneval in Domersleben
 LOCATION:Kulturhaus\, Domersleben
@@ -69,7 +69,7 @@ DESCRIPTION:Quelle: Stadt Wanzleben-Börde – https://www.wanzleben-boerde
 END:VEVENT
 BEGIN:VEVENT
 UID:wz-2027-01-30t19-00-karneval-in-gro-rodensleben@ok-lab-boerde.github.io
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;TZID=Europe/Berlin:20270130T190000
 SUMMARY:Karneval in Groß Rodensleben
 LOCATION:Saal Groß Rodensleben Lange Straße 35 a
