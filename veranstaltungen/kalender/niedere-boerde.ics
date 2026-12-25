@@ -25,19 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vp-2851376@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
-DTSTART;TZID=Europe/Berlin:20261224T200000
-SUMMARY:Heiliger Abend - Christmette
-LOCATION:Kirche\, Groß Ammensleben
-URL:https://www.niedere-boerde.de/veranstaltungen/2851376/2026/12/24/heilig
- er-abend-christmette
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
- nstaltungen/2851376/2026/12/24/heiliger-abend-christmette
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-3006323@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Sternensinger besuchen die Häuser (nur nach Voranmeldung
@@ -50,7 +39,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851378@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270109T170000
 SUMMARY:offenes Adventssingen/Kirchenmusik zum Abschluss der Weihnachtszeit
 LOCATION:Kirche\, Groß Ammensleben
@@ -62,7 +51,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3021061@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270110T103000
 SUMMARY:Traditionelle Dorfwanderung
 LOCATION:Vahldorf
@@ -73,7 +62,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2848223@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Weihnachtsbaumverbrennung
@@ -85,7 +74,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3021563@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270115T190000
 SUMMARY:Kinoabend - Am Jersleber See
 LOCATION:Camping & Erlebnis Resort\, Jersleber See\, Jersleben
@@ -96,7 +85,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003509@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270116T100000
 SUMMARY:Grünkohlwanderung
 LOCATION:Dahlenwarsleben
@@ -107,7 +96,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-2851379@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270116T170000
 SUMMARY:Weihnachstbaumverbrennung
 LOCATION:Domäne\, Groß Ammensleben
@@ -118,7 +107,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015382@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Neujahrsempfang und Mitgliederversammlung
@@ -130,7 +119,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003372@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Fackelumzug + Wotansball
@@ -142,7 +131,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003373@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Prunksitzung
@@ -154,7 +143,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003375@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Seniorenkarneval
@@ -166,7 +155,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003376@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Kostümball
@@ -178,7 +167,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002812@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270206T150000
 SUMMARY:MCV Kinderkarneval
 LOCATION:Turnhalle\, Meseberg
@@ -189,7 +178,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3021565@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270206T190000
 SUMMARY:Kinoabend - Am Jersleber See
 LOCATION:Camping & Erlebnis Resort\, Jersleber See\, Jersleben
@@ -200,7 +189,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002813@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270206T201100
 SUMMARY:MCV Karnevalsparty
 LOCATION:Turnhalle\, Meseberg
@@ -211,7 +200,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003378@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Kinder- und Jugendkarneval
@@ -223,7 +212,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003381@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Rot-Weiß-Ball
@@ -235,7 +224,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003382@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Rosenmontagsumzug
@@ -247,7 +236,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015388@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Reiterball
@@ -259,7 +248,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015389@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Spielenachmittag
@@ -271,7 +260,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3021564@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270226T190000
 SUMMARY:Kinoabend - Am Jersleber See
 LOCATION:Camping & Erlebnis Resort\, Jersleber See\, Jersleben
@@ -282,7 +271,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3026390@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270227T100000
 SUMMARY:Wolle-Festival Magdeburg-Barleben\, der Handarbeitsmarkt
 LOCATION:Mittellandhalle Barleben\, Dahlenwarsleber Straße 3\, 39179 Barle
@@ -295,7 +284,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015390@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Ostermarkt
@@ -307,7 +296,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003510@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Suppenverkauf aus der Gulaschkanone
@@ -319,7 +308,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002512@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Dorfputz der Ortschaft Groß Ammensleben
@@ -331,7 +320,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003366@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Osterbasteln
@@ -343,7 +332,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003512@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Ostereier färben
@@ -355,7 +344,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003367@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Osterfeuer
@@ -367,7 +356,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002515@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:Traditionelles Osterfeuer
@@ -379,7 +368,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015393@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:Eiertrudeln
@@ -391,7 +380,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015396@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Frühlingserwachen
@@ -403,7 +392,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003513@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:„Der Dreck muss weg“ - Frühjahrsputz
@@ -415,7 +404,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002517@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Fackelumzug mit anschließendem Ausklang an der Gaststätte „Zur 
@@ -429,7 +418,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003515@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Tanz in den Mai
@@ -441,7 +430,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015398@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Reitertag und Ringreiten / Hähnekrähen
@@ -453,7 +442,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002519@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Wecken durch die Schalmeienkapelle und Aufstellung des Maibaums an 
@@ -468,7 +457,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015399@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:Fahrertag
@@ -480,7 +469,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003517@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Muttertagsbrunch
@@ -492,7 +481,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015403@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:Kindertag
@@ -504,7 +493,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015402@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:Simsontreffen
@@ -516,7 +505,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003518@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:Nachtflohmarkt auf den Höfen
@@ -528,7 +517,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3019794@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270623
 DTEND;VALUE=DATE:20270628
 SUMMARY:1090 Jahre Vahldorf
@@ -540,7 +529,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003368@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:Mittsommernachtsfest
@@ -552,7 +541,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3020290@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;TZID=Europe/Berlin:20270625T150000
 SUMMARY:Mitsommernachtsfest
 LOCATION:Förderverein "Gersdorfer Kessel/Niedere Börde" e.V.\, Gersdorf
@@ -563,7 +552,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3032823@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:Schools Out Party
@@ -575,7 +564,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015405@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:Sommerkonzert
@@ -587,7 +576,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002521@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 SUMMARY:Fest der Vereine
@@ -599,7 +588,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015408@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 SUMMARY:Sommerkonzert mit anschließendem Tanz auf dem Kirchplatz
@@ -612,7 +601,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015409@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:Wanderkino
@@ -624,7 +613,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3032827@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:Radparade
@@ -637,7 +626,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003519@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:Sommercafé – evtl. mit der Band „Planxty Irwin“
@@ -650,7 +639,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002523@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Radwegfest
@@ -662,7 +651,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002524@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Klostertage und Tag des offenen Denkmals Kirche / Domäne
@@ -675,7 +664,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003524@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Tag des offenen Denkmals – Museumshof Colbitz Fahrradtour
@@ -688,7 +677,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015410@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Erntedankfest
@@ -700,7 +689,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015412@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 SUMMARY:Kartoffelfeuer
@@ -712,7 +701,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003369@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 SUMMARY:Erntedankfest
@@ -724,7 +713,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015414@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 SUMMARY:Oktoberfest
@@ -736,7 +725,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003528@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
 SUMMARY:Spuk in den Höfen
@@ -748,7 +737,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015416@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Halloween-Ausfahrt
@@ -760,7 +749,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015420@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271108
 SUMMARY:Kleintier- und Geflügelausstellung
@@ -772,7 +761,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015423@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:Kranzniederlegung
@@ -784,7 +773,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015755@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:Martinsfest
@@ -796,7 +785,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003370@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Weihnachtsbasteln
@@ -808,7 +797,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015756@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271123
 SUMMARY:Adventsglühen
@@ -820,7 +809,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003532@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Weihnachtsbasteln
@@ -832,7 +821,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003371@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
 SUMMARY:Weihnachtsmarkt
@@ -844,7 +833,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015757@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271129
 SUMMARY:Adventsglühen
@@ -856,7 +845,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3002527@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 SUMMARY:Adventsmarkt auf der Domäne
@@ -868,7 +857,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3003534@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 SUMMARY:Weihnachtsmarkt
@@ -880,7 +869,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.niedere-boerde.de/vera
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3015759@ok-lab-boerde.github.io
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20271219
 DTEND;VALUE=DATE:20271220
 SUMMARY:Weihnachtsausfahrt
