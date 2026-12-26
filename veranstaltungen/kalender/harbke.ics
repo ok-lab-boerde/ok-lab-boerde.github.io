@@ -25,19 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vp-2968473@ok-lab-boerde.github.io
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Europe/Berlin:20261225T200000
-SUMMARY:Weihnachtsdisco
-LOCATION:Kulturhaus\, Harbke
-URL:https://www.obere-aller.de/veranstaltungen/2968473/2026/12/25/weihnacht
- sdisco
-DESCRIPTION:Quelle: Gemeinde-Website – https://www.obere-aller.de/veranst
- altungen/2968473/2026/12/25/weihnachtsdisco
-END:VEVENT
-BEGIN:VEVENT
 UID:vp-2991578@ok-lab-boerde.github.io
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Europe/Berlin:20270110T100000
 SUMMARY:Braunkohlwanderung
 LOCATION:Kulturhaus\, Harbke
