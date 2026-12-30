@@ -24,4 +24,48 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:vp-3041142@ok-lab-boerde.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Berlin:20270220T133000
+SUMMARY:Winterwanderung mit Einkehr
+LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
+URL:https://www.elbe-heide.de/veranstaltungen/3041142/2027/02/20/winterwand
+ erung-mit-einkehr
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3041142/2027/02/20/winterwanderung-mit-einkehr
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-3041143@ok-lab-boerde.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Berlin:20270222T150000
+SUMMARY:Klönrunde Fbruar
+LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
+URL:https://www.elbe-heide.de/veranstaltungen/3041143/2027/02/22/kloenrunde
+ -fbruar
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3041143/2027/02/22/kloenrunde-fbruar
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-3041144@ok-lab-boerde.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Berlin:20270315T190000
+SUMMARY:Jahreshauptversammlung des Vereins
+LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
+URL:https://www.elbe-heide.de/veranstaltungen/3041144/2027/03/15/jahreshaup
+ tversammlung-des-vereins
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3041144/2027/03/15/jahreshauptversammlung-des-vereins
+END:VEVENT
+BEGIN:VEVENT
+UID:vp-3041145@ok-lab-boerde.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Berlin:20270329T150000
+SUMMARY:Klönrunde März
+LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
+URL:https://www.elbe-heide.de/veranstaltungen/3041145/2027/03/29/kloenrunde
+ -maerz
+DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
+ ltungen/3041145/2027/03/29/kloenrunde-maerz
+END:VEVENT
 END:VCALENDAR
