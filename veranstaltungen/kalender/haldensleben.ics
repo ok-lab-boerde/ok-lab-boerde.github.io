@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:lk-das-andere-neujahrskonzert@ok-lab-boerde.github.io
-DTSTAMP:20261230T000000Z
+DTSTAMP:20261231T000000Z
 DTSTART;TZID=Europe/Berlin:20270124T170000
 DTEND;TZID=Europe/Berlin:20270124T193000
 SUMMARY:Das andere Neujahrskonzert
@@ -39,7 +39,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-winter-comedy-mit-felix-reuter@ok-lab-boerde.github.io
-DTSTAMP:20261230T000000Z
+DTSTAMP:20261231T000000Z
 DTSTART;TZID=Europe/Berlin:20270214T170000
 DTEND;TZID=Europe/Berlin:20270214T190000
 SUMMARY:Winter-Comedy mit Felix Reuter
@@ -52,7 +52,7 @@ DESCRIPTION:Quelle: Landkreis Börde – https://www.landkreis-boerde.de/er
 END:VEVENT
 BEGIN:VEVENT
 UID:lk-leichte-muse-mit-dem-orchester-franzl@ok-lab-boerde.github.io
-DTSTAMP:20261230T000000Z
+DTSTAMP:20261231T000000Z
 DTSTART;TZID=Europe/Berlin:20270321T170000
 DTEND;TZID=Europe/Berlin:20270321T190000
 SUMMARY:Leichte Muse mit dem Orchester Franz'L.
