@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:vp-3041142@ok-lab-boerde.github.io
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;TZID=Europe/Berlin:20270220T133000
 SUMMARY:Winterwanderung mit Einkehr
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
@@ -37,7 +37,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3041143@ok-lab-boerde.github.io
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;TZID=Europe/Berlin:20270222T150000
 SUMMARY:Klönrunde Fbruar
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
@@ -48,7 +48,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3041144@ok-lab-boerde.github.io
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;TZID=Europe/Berlin:20270315T190000
 SUMMARY:Jahreshauptversammlung des Vereins
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
@@ -59,7 +59,7 @@ DESCRIPTION:Quelle: Gemeinde-Website – https://www.elbe-heide.de/veransta
 END:VEVENT
 BEGIN:VEVENT
 UID:vp-3041145@ok-lab-boerde.github.io
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;TZID=Europe/Berlin:20270329T150000
 SUMMARY:Klönrunde März
 LOCATION:Heimat- und Kulturfreunde Rogätz e. V.
